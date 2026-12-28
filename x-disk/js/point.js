@@ -57,6 +57,7 @@ function vPointCliente(c){
     <div class="campi"><label class="campo"><span>Stato</span><select data-ric-stato="${x.id}">${stati.map(s => `<option ${s === x.stato ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
     <label class="campo pieno"><span>Risposta al cliente (la vede nella sua area)</span><textarea rows="2" id="risp-${x.id}">${esc(x.risposta || '')}</textarea></label></div>
     <div style="margin-top:8px"><button type="button" class="btn btn-piccolo" data-az="rispondi" data-id="${x.id}">Invia la risposta</button></div></div>`).join('')}</div>` : '<p class="vuoto">Nessuna richiesta per ora.</p>'}
+  ${(() => { let u = ''; try { u = localStorage.getItem('se_lista_' + c.pin) || ''; } catch {} return `<h3 class="sezione-t">Lista regali del cliente</h3>${u ? `<p><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></p>` : '<p class="vuoto">Il cliente non ha ancora collegato una lista regali.</p>'}`; })()}
   <h3 class="sezione-t">Appuntamenti chiesti dal cliente</h3>
   ${a.length ? `<ul class="lista">${a.map(x => `<li><span><b>${esc(x.modo)}</b> · ${dLungo(x.data)} alle ${esc(x.ora)}${x.nota ? ' · ' + esc(x.nota) : ''}</span>${x.stato === 'Richiesto' ? `<button type="button" class="btn btn-piccolo" data-az="confermaApp" data-id="${x.id}">Conferma</button>` : `<span class="chip verde">${esc(x.stato)}</span>`}</li>`).join('')}</ul>` : '<p class="vuoto">Nessun appuntamento chiesto.</p>'}`;
 }
@@ -78,6 +79,7 @@ function creaPointProva(){
   togliPointProva(true);
   const fai = (dati) => {
     const c = nuovoCliente(); DB.clienti.shift(); c.esempio = true; c.pointProva = true; c.pin = dati.pin; c.planner = dati.planner;
+    c.point = {id:dati.point, creato:Date.now(), attivo:true};
     Object.assign(c.cliente, dati.cliente); Object.assign(c.festa, dati.festa); c.stile = dati.stile; c.servizi = dati.servizi;
     Object.assign(c.budget, dati.budget); c.scalettaDes = dati.scaletta.map(([ora, cosa]) => ({ora, cosa})); c.scalettaProp = c.scalettaDes.map(r => ({...r}));
     c.domande = dati.domande || {}; c.appunti.testo = dati.appunti || '';
@@ -98,7 +100,7 @@ function creaPointProva(){
     c.storia.push({t:Date.now(), testo:'Point di prova creato'});
     DB.clienti.unshift(c); return c;
   };
-  const a = fai({pin:'404040', planner:'G', numero:'PROVA-040', sconto:5, rata2:15, firmato:20, fatti:6,
+  const a = fai({pin:'404040', point:'provacompleanno', planner:'G', numero:'PROVA-040', sconto:5, rata2:15, firmato:20, fatti:6,
     cliente:{nome:'Esempio · Giulia Romano', fonte:'Instagram', decide:'Il marito Andrea', cf:'RMNGLI86A41H501X', indirizzo:'Via dei Gelsomini 12, 00100 Roma', email:'giulia.romano@esempio.it', tel:'+39 333 000 0040'},
     festa:{tipo:'Compleanno', data:piuGiorni(40), ospiti:60, bambini:6, zona:'Roma', location:'Già scelta', locNome:'Terrazza sul lago (esempio)', momento:'Sera', aperto:true, pianoB:'Veranda chiusa della terrazza, già prenotata'},
     stile:{s:['Elegante', 'Luci e stelle'], c:['Oro', 'Avorio', 'Verde salvia'], note:'Numeri 4 e 0 in palloncini oro, arco organico avorio e salvia all\'ingresso, candele sui tavoli'},
@@ -112,7 +114,7 @@ function creaPointProva(){
     scalettaDef:[['18:00', 'Allestimento palloncini e tavoli', 'Staff Suprema'], ['19:30', 'Prova luci e musica', 'DJ'], ['20:00', 'Arrivo degli ospiti e aperitivo', 'Catering'], ['21:00', 'Apericena a buffet', 'Catering'], ['22:30', 'Video a sorpresa degli amici', 'Event planner'], ['23:00', 'Torta e brindisi', 'Pasticceria'], ['23:30', 'DJ set', 'DJ'], ['01:30', 'Fine festa e ritiro allestimenti', 'Staff Suprema']],
     ospiti:[['Andrea Romano', 'Sì', 1, 'Standard'], ['Marta Gentile', 'Sì', 1, 'Vegetariano'], ['Luca Ferri', 'In attesa', 2, 'Standard'], ['Sara Conti', 'Sì', 2, 'Senza glutine', 'Celiachia']],
     agg:[[-1, 'La pasticceria ci manda domani le prove di colore per la torta.'], [-6, 'Catering confermato: apericena con angolo crudi.'], [-12, 'Location confermata. Abbiamo bloccato anche la veranda come piano B se piove.'], [-19, 'Preventivo firmato e acconto ricevuto. Benvenuti in Suprema Event!']]});
-  const b = fai({pin:'181818', planner:'A', numero:'PROVA-018', sconto:0, rata2:25, firmato:14, fatti:4,
+  const b = fai({pin:'181818', point:'provadiciottesimo', planner:'A', numero:'PROVA-018', sconto:0, rata2:25, firmato:14, fatti:4,
     cliente:{nome:'Esempio · Famiglia Russo per Matteo', fonte:'Passaparola', decide:'Matteo sceglie musica e tema', cf:'RSSPLA75C10H501Y', indirizzo:'Viale delle Magnolie 8, 00100 Roma', email:'famiglia.russo@esempio.it', tel:'+39 333 000 0018'},
     festa:{tipo:'Diciottesimo', data:piuGiorni(75), ospiti:110, bambini:0, zona:'Castelli Romani', location:'Già scelta', locNome:'Villa con piscina (esempio)', momento:'Sera', aperto:true, pianoB:'Tensostruttura trasparente sul prato'},
     stile:{s:['Moderno', 'Festa in piscina'], c:['Blu notte', 'Oro', 'Argento'], note:'Tema «Notte di stelle»: palloncini blu notte, oro e argento, scritta MATTEO 18 luminosa'},
@@ -126,10 +128,10 @@ function creaPointProva(){
     scalettaDef:[['17:00', 'Allestimento palloncini e luci', 'Staff Suprema'], ['20:00', 'Prova audio e luci', 'DJ e tecnico luci'], ['21:00', 'Ingresso, braccialetti e benvenuto', 'Hostess e sicurezza'], ['21:30', 'Finger food e postazione pizza', 'Catering'], ['23:30', 'Taglio della torta e video dei 18 anni', 'Event planner'], ['00:00', 'DJ e vocalist', 'DJ'], ['02:00', 'Fine festa e navetta per gli ospiti', 'Event planner']],
     ospiti:[['Matteo Russo', 'Sì', 1, 'Standard'], ['Giorgia Leone', 'Sì', 1, 'Vegetariano'], ['Davide Marino', 'In attesa', 2, 'Standard'], ['Elisa Fontana', 'Sì', 2, 'Senza lattosio', 'Intolleranza al lattosio']],
     agg:[[-2, 'DJ e vocalist confermati. Matteo ci manda la sua playlist entro due settimane.'], [-8, 'Villa confermata: piscina illuminata e tensostruttura pronta se piove.'], [-13, 'Preventivo firmato e acconto ricevuto. Benvenuti in Suprema Event!']]});
-  // Due richieste di prova sul diciottesimo: una già risolta, una nuova
-  const l = leggiLS(K_RIC).filter(r => !PIN_PROVA.includes(r.pin));
-  l.push({id:uid(), pin:b.pin, t:Date.now() - 5 * 864e5, tipo:'Modifica', sezione:'Le vostre scelte', testo:'Possiamo aggiungere l\'argento ai colori dei palloncini?', stato:'Fatta', risposta:'Fatto! Abbiamo aggiunto l\'argento: lo vedete nelle vostre scelte.'},
-    {id:uid(), pin:b.pin, t:Date.now() - 1 * 864e5, tipo:'Richiesta', sezione:'La giornata', testo:'Vorremmo una navetta a fine festa per gli amici che non guidano.', stato:'Presa in carico', risposta:'Stiamo chiedendo due preventivi, vi aggiorniamo entro venerdì.'});
+  // Due richieste di prova sul diciottesimo: una già risolta, una presa in carico. Quelle scritte dai clienti restano.
+  const l = leggiLS(K_RIC), prova = [{id:'prova-r1', pin:b.pin, t:Date.now() - 5 * 864e5, tipo:'Modifica', sezione:'Stile e colori', testo:'Possiamo aggiungere l\'argento ai colori dei palloncini?', stato:'Fatta', risposta:'Fatto! Abbiamo aggiunto l\'argento: lo vedete nelle vostre scelte.', letta:true},
+    {id:'prova-r2', pin:b.pin, t:Date.now() - 1 * 864e5, tipo:'Richiesta', sezione:'La giornata', testo:'Vorremmo una navetta a fine festa per gli amici che non guidano.', stato:'Presa in carico', risposta:'Stiamo chiedendo due preventivi, vi aggiorniamo entro venerdì.'}];
+  prova.forEach(r => { if (!l.some(x => x.id === r.id)) l.push(r); });
   scriviLS(K_RIC, l);
   scriviLS(K_NASC, leggiLS(K_NASC).filter(p => !PIN_PROVA.includes(p)));
   salva(); [a, b].forEach(syncArea);
@@ -139,9 +141,11 @@ function togliPointProva(silenzioso){
   DB.clienti = DB.clienti.filter(c => !c.pointProva);
   let l; try { l = JSON.parse(localStorage.getItem('se_pin_clienti') || '[]'); } catch { l = []; }
   try { localStorage.setItem('se_pin_clienti', JSON.stringify(l.filter(x => !PIN_PROVA.includes(x.pin)))); } catch {}
-  scriviLS(K_RIC, leggiLS(K_RIC).filter(r => !PIN_PROVA.includes(r.pin)));
-  scriviLS(K_APP, leggiLS(K_APP).filter(r => !PIN_PROVA.includes(r.pin)));
-  if (!silenzioso) scriviLS(K_NASC, [...new Set([...leggiLS(K_NASC), ...PIN_PROVA])]);
+  if (!silenzioso) {
+    scriviLS(K_RIC, leggiLS(K_RIC).filter(r => !PIN_PROVA.includes(r.pin)));
+    scriviLS(K_APP, leggiLS(K_APP).filter(r => !PIN_PROVA.includes(r.pin)));
+    scriviLS(K_NASC, [...new Set([...leggiLS(K_NASC), ...PIN_PROVA])]);
+  }
   salva();
 }
 

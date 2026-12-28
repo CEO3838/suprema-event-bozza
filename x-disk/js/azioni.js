@@ -215,4 +215,7 @@ addEventListener('storage', e => {
   render();
 });
 
+/* I Point di prova ci sono sempre, come nell'area clienti, finché non li cancellate */
+if (!DB.clienti.some(c => c.pointProva) && !PIN_PROVA.some(p => leggiLS(K_NASC).includes(p))) creaPointProva();
+
 render();
