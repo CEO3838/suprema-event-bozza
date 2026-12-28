@@ -831,39 +831,18 @@ $('tiAllega').onclick = () => allega('Tecnologie per la festa', 'Ci interessano 
 }
 
 
-/* ============ Pacchetti: otto proposte con sottoschede ============ */
-const PK = [
-  {k: 'essenziale', nome: 'Essenziale', per: 'Aperitivi e feste piccole, fino a 40 ospiti', cat: ['feste'], voci: [['Event planner presente il giorno della festa'], ['Scelta della location', '#location'], ['Catering e bevande'], ['Arco o colonne di palloncini', '#palloncini'], ['Invito digitale con la busta animata', '#inviti'], ['Carta punti e regalo benessere', '#punti']]},
-  {k: 'allestimento', nome: 'Sala e palloncini', per: 'Avete già la location: la trasformiamo noi', cat: ['allestimenti'], voci: [['Progetto della sala in 3D con le luci', '#sala3d'], ['Pianta dei tavoli su misura', '#sala'], ['Una composizione a scelta fra undici', '#palloncini'], ['Prova sulla vostra sala con la fotocamera', '#palloncini'], ['Montaggio e smontaggio'], ['La sala prima e dopo, da confrontare', '#sala3d']]},
-  {k: 'digitale', nome: 'Festa digitale', per: 'Tutta la tecnologia, da aggiungere a qualsiasi festa', cat: ['tecnologia'], voci: [['Invito con la busta, conferme, allergie e canzoni', '#inviti'], ['QR di ogni ospite e galleria di foto e video', '#digitale'], ['Parete di foto in diretta in sala', '#diretta'], ['Trova il tuo tavolo', '#tableau'], ['Giochi e votazioni dal telefono', '#giochi'], ['Video ricordo montato da noi', '#digitale']]},
-  {k: 'signature', nome: 'Signature', per: 'Compleanni, anniversari e feste private', cat: ['feste'], consiglio: 1, voci: [['Tutto l\'Essenziale'], ['Sala in 3D con luci, prima e dopo', '#sala3d'], ['Scenografia di palloncini per le foto', '#palloncini'], ['Musica, foto e video'], ['Invito con la busta e galleria degli ospiti', '#inviti'], ['Moodboard e festa in 30 secondi', '#moodboard']]},
-  {k: 'diciotto', nome: 'Diciottesimo Experience', per: 'Diciottesimi e feste da ballare', cat: ['feste', 'tecnologia'], voci: [['Tutto il Signature'], ['Muro di palloncini con il nome o il 18', '#palloncini'], ['Video a 360° e specchio selfie', '#digitale'], ['Giochi, quiz e votazioni in sala', '#giochi'], ['Parete di foto in diretta', '#diretta'], ['Playlist scelta dagli ospiti nell\'invito', '#inviti']]},
-  {k: 'business', nome: 'Business', per: 'Eventi aziendali, lanci e cene di gala', cat: ['aziende'], voci: [['Regia dell\'evento e scaletta', '#giorno'], ['Allestimento con i colori del vostro marchio', '#palloncini'], ['Accoglienza con QR e trova il tuo tavolo', '#tableau'], ['Cabina fotografica con stampa e logo', '#digitale'], ['Diretta privata per chi è lontano', '#tecno-info'], ['Foto e video pronti per la comunicazione', '#digitale']]},
-  {k: 'sigillo', nome: 'Sigillo d\'oro', per: 'Matrimoni e gala', cat: ['matrimoni'], voci: [['Tutto il Signature'], ['Regia completa e tutti i fornitori'], ['Ingresso, tunnel o scenografia di palloncini', '#palloncini'], ['Segnaposto con chip NFC', '#tecno-info'], ['Diretta privata per i nonni lontani', '#tecno-info'], ['Prove, sopralluoghi e scaletta minuto per minuto', '#giorno']]},
-  {k: 'totale', nome: 'Suprema Totale', per: 'Tutto quello che sappiamo fare, senza limiti', cat: ['matrimoni', 'aziende', 'tecnologia'], voci: [['Tutto il Sigillo d\'oro'], ['Tutta la Festa digitale', '#digitale'], ['Tutte le stazioni foto', '#digitale'], ['Due event planner dedicati'], ['La sala in 3D rivista insieme in videochiamata', '#sala3d'], ['Area clienti con documenti e scaletta', '#area']]}
-];
-const SCHEDE = [['tutti', 'Tutti'], ['feste', 'Feste e compleanni'], ['matrimoni', 'Matrimoni e gala'], ['aziende', 'Aziende'], ['allestimenti', 'Solo allestimento'], ['tecnologia', 'Tecnologia']];
-$('pkSchede').innerHTML = SCHEDE.map(([k, n], i) => `<button type="button" role="tab" data-s="${k}" aria-selected="${!i}">${n}</button>`).join('');
-$('pkGriglia').innerHTML = PK.map(p => `<article class="pk${p.consiglio ? ' consiglio' : ''}" id="pk-${p.k}" data-cat="${p.cat.join(' ')}">
-  ${p.consiglio ? '<span class="pk-bollo">Il nostro consiglio per iniziare</span>' : ''}
-  <h3>${esc(p.nome)}</h3><p class="pk-per">${esc(p.per)}</p>
-  <p class="pk-prezzo"><span>da</span> ${euro(PACCHETTI[p.k][0])}</p>
-  <ul>${p.voci.map(([t, h]) => h ? `<li><a href="${h}">${esc(t)}<em>Provalo</em></a></li>` : `<li>${esc(t)}</li>`).join('')}</ul>
-  <div class="pk-azioni"><button type="button" class="esp-btn oro" data-pkcalc="${p.k}">Calcola con questo</button><button type="button" class="esp-btn chiaro" data-pkprev="${p.k}">Chiedi un preventivo</button></div>
-</article>`).join('');
-function scheda(s){
-  $('pkSchede').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.s === s));
-  $('pkGriglia').querySelectorAll('.pk').forEach(a => a.hidden = s !== 'tutti' && !a.dataset.cat.split(' ').includes(s));
-}
-$('pkSchede').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { scheda(b.dataset.s); traccia('pacchetti_scheda', b.dataset.s); } };
-$('pkGriglia').addEventListener('click', e => {
-  const c = e.target.closest('[data-pkcalc]'), r = e.target.closest('[data-pkprev]');
-  if (c) { const x = document.querySelector(`[name=cPac][value=${c.dataset.pkcalc}]`); if (x) { x.checked = true; calcola(); } vaiA('calcola') || $('calcola')?.scrollIntoView({behavior: fermo ? 'auto' : 'smooth'}); }
-  if (r) { const p = PK.find(x => x.k === r.dataset.pkprev); allega('Pacchetto ' + p.nome, `Ci interessa il pacchetto ${p.nome} (${p.per.toLowerCase()}).`); }
-});
-const vaiPk = h => { const el = $(h); if (!el) return; scheda('tutti'); el.scrollIntoView({behavior: fermo ? 'auto' : 'smooth', block: 'center'}); el.classList.remove('lampo'); void el.offsetWidth; el.classList.add('lampo'); };
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#pk-"]'); if (!a) return; e.preventDefault(); vaiPk(a.getAttribute('href').slice(1)); });
-if (location.hash.startsWith('#pk-')) setTimeout(() => vaiPk(location.hash.slice(1)), 300);
+/* ============ Pacchetti: ora vivono nelle loro pagine (pacchetti/) ============ */
+/* I vecchi link #pacchetti e #pk-nome portano alle pagine nuove */
+{ const h = location.hash.slice(1);
+  if (h === 'pacchetti') location.replace('pacchetti/index.html');
+  else if (h.startsWith('pk-') && PACCHETTI[h.slice(3)]) location.replace('pacchetti/' + h.slice(3) + '.html'); }
+/* Dalla pagina di un pacchetto: ?pac=nome sceglie il pacchetto nel calcolatore o lo allega al preventivo */
+{ const k = new URLSearchParams(location.search).get('pac');
+  if (k && PACCHETTI[k]) {
+    const r = document.querySelector(`[name=cPac][value=${k}]`); if (r) { r.checked = true; calcola(); }
+    if (location.hash === '#racconta') setTimeout(() => allega(PACCHETTI[k][2], `Ci interessa il ${PACCHETTI[k][2].replace('Pacchetto', 'pacchetto')}.`), 0);
+    traccia('pacchetto_da_pagina', k);
+  } }
 
 /* Il link #nome apre il foglio anche al primo caricamento */
 const h0 = location.hash.slice(1); if (h0 && $('f-' + h0)) vaiA(h0);
