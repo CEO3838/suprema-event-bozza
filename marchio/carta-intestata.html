@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Carta intestata</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Dati dell'agenzia: cambiali solo qui */
+  :root{--blu:#142A4E;--oro:#C9A45C;--avorio:#F6F1E7;--nero:#0E0E10}
+  @page{size:A4;margin:0}
+  body{margin:0;background:#d9d4cb;font-family:Montserrat,sans-serif;color:var(--nero)}
+  .foglio{width:210mm;min-height:297mm;margin:10mm auto;background:var(--avorio);position:relative;display:flex;flex-direction:column;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+  .testa{background:var(--blu);color:var(--avorio);display:flex;align-items:center;gap:18px;padding:14mm 18mm 10mm;border-bottom:3px solid var(--oro)}
+  .testa img{width:30mm;height:30mm}
+  .testa .nome{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;letter-spacing:.28em}
+  .testa .sotto{font-size:9.5px;letter-spacing:.38em;color:var(--oro);margin-top:6px}
+  .corpo{flex:1;padding:16mm 18mm;font-size:12.5px;line-height:1.7}
+  .corpo .data{text-align:right;margin-bottom:12mm}
+  .corpo h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:20px;color:var(--blu);margin:0 0 6mm}
+  .piede{border-top:1px solid var(--oro);margin:0 18mm;padding:5mm 0 10mm;font-size:9px;letter-spacing:.06em;color:#5a4a3a;display:flex;justify-content:space-between;gap:10px}
+  .da{background:#f3dfa6;padding:0 3px}
+  @media print{body{background:none}.foglio{margin:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="foglio">
+  <div class="testa">
+    <img src="sigillo-su-blu.svg" alt="">
+    <div>
+      <div class="nome" data-nome>SUPREMA EVENT</div>
+      <div class="sotto">DALL'APERITIVO AL MATRIMONIO</div>
+    </div>
+  </div>
+  <div class="corpo">
+    <div class="data">Montelanico, 28 dicembre 2026</div>
+    <h3>Oggetto: proposta per il vostro evento</h3>
+    <p>Gentile cliente,</p>
+    <p>qui va il testo del documento: preventivo, contratto, conferma o ricevuta. Ogni documento dell'agenzia userà questa stessa intestazione.</p>
+    <p>Cordiali saluti,<br><b data-nome>Suprema Event</b></p>
+  </div>
+  <div class="piede">
+    <span><b data-nome>SUPREMA EVENT</b> · un marchio Suprema</span>
+    <span>supremaofficial.com · eventi@supremaofficial.com</span>
+    <span>Suprema Future X di Giuliano Caratelli · P. IVA 17548131006 · Via Mazzini 47, 00030 Montelanico (RM)</span>
+  </div>
+</div>
+<script>
+  const NOME = "Suprema Event"; // cambia qui il nome: si aggiorna ovunque
+  document.querySelectorAll('[data-nome]').forEach(e =>
+    e.textContent = e.closest('.testa,.piede') && e.tagName !== 'B' ? NOME.toUpperCase() : (e.closest('.piede') ? NOME.toUpperCase() : NOME));
+</script>
+</body>
+</html>

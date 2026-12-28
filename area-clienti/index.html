@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Area clienti · Suprema Event</title>
-<meta name="claude:search" content="Area clienti di un'agenzia di eventi: si entra con un PIN personale e si vedono conto alla rovescia, avanzamento dei preparativi, aggiornamenti, scaletta, fornitori, pagamenti e documenti della propria festa. Pannello in blu notte, oro e avorio.">
+<meta name="claude:search" content="Area clienti di un'agenzia di eventi: si entra con un PIN personale e si vedono conto alla rovescia, avanzamento dei preparativi, aggiornamenti, scaletta, fornitori, pagamenti, documenti e lista regali della propria festa. Pannello in blu notte, oro e avorio.">
 <link rel="icon" href="../marchio/icona.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,6 +118,14 @@
     <div class="box"><h2>Fornitori</h2><ul class="righe" id="forn"></ul></div>
     <div class="box"><h2>Pagamenti</h2><ul class="righe" id="pag"></ul></div>
     <div class="box"><h2>Documenti</h2><ul class="righe" id="docs"></ul></div>
+    <div class="box largo"><h2>Lista regali</h2>
+      <p style="margin:0 0 14px">Avete una lista nozze o una lista regali? Incollate qui il link: lo condividiamo con i vostri ospiti insieme agli inviti.</p>
+      <form id="formLista" style="display:flex;flex-wrap:wrap;gap:10px" onsubmit="return false">
+        <input type="url" id="listaUrl" placeholder="https://..." style="flex:1 1 260px;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #c9c2b2;border-radius:8px">
+        <button class="btn btn-oro" type="submit">Salva il link</button>
+      </form>
+      <p id="listaEsito" style="margin:12px 0 0;font-size:15px"></p>
+    </div>
     <div class="box largo"><h2>Il vostro event planner</h2>
       <div class="planner"><div class="ini" id="plIni"></div><div><b id="plNome"></b><br><span id="plTel"></span></div>
         <div class="btns"><a class="btn" id="plWa" href="#">WhatsApp</a><a class="btn" id="plChiama" href="#">Chiama</a></div></div>
@@ -175,6 +183,10 @@ function mostra(c){
   $('plIni').textContent = pn[0]; $('plNome').textContent = pn; $('plTel').textContent = vis;
   $('plWa').href = `https://wa.me/${num}?text=${encodeURIComponent('Ciao, sono ' + c.nome + ': ho una domanda sulla nostra festa')}`;
   $('plChiama').href = 'tel:+' + num;
+  const kL = 'se_lista_' + c.pin;
+  const mostraL = u => $('listaEsito').innerHTML = u ? `Lista collegata: <a href="${esc(u)}">${esc(u)}</a>` : 'Nessuna lista collegata.';
+  try { const u = localStorage.getItem(kL); $('listaUrl').value = u || ''; mostraL(u); } catch { mostraL(''); }
+  $('formLista').onsubmit = e => { e.preventDefault(); const u = $('listaUrl').value.trim(); if (u && !/^https?:\/\//.test(u)) { $('listaEsito').textContent = 'Il link deve iniziare con https://'; return; } try { u ? localStorage.setItem(kL, u) : localStorage.removeItem(kL); } catch {} mostraL(u); };
   scrollTo(0,0);
 }
 
