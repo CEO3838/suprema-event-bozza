@@ -26,7 +26,7 @@ function rigaListino(voce, ospiti, nota){
   return {voce:voce + (nota ? ': ' + nota : ''), qta:l.unita === 'a ospite' ? (+ospiti || 1) : 1, prezzo:l.prezzo, costo:l.costo};
 }
 function righeDalListino(c){
-  const pac = c.budget.pacchetto === 'Essenziale' ? 'Essenziale' : c.budget.pacchetto === "Sigillo d'oro" ? "Sigillo d'oro" : 'Signature';
+  const pac = listino('Coordinamento ' + c.budget.pacchetto) ? c.budget.pacchetto : 'Signature';
   const r = [{...rigaListino('Coordinamento ' + pac, 1), voce:`Coordinamento ${pac} ed event planner presente il giorno della festa`}];
   SERVIZI.filter(s => c.servizi[s]?.on).forEach(s => r.push(rigaListino(s, c.festa.ospiti, c.servizi[s].note)));
   return r;

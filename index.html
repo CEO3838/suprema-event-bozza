@@ -539,10 +539,23 @@
     </details>
     <a href="#area">La vostra area clienti</a>
     <a href="#percorso">Un caffè con noi</a>
-    <a href="#pacchetti">Pacchetti</a>
+    <details class="sub">
+      <summary>Pacchetti</summary>
+      <a href="#pacchetti">Tutti i pacchetti</a>
+      <a href="#pk-essenziale">Essenziale</a>
+      <a href="#pk-allestimento">Sala e palloncini</a>
+      <a href="#pk-digitale">Festa digitale</a>
+      <a href="#pk-signature">Signature</a>
+      <a href="#pk-diciotto">Diciottesimo Experience</a>
+      <a href="#pk-business">Business</a>
+      <a href="#pk-sigillo">Sigillo d'oro</a>
+      <a href="#pk-totale">Suprema Totale</a>
+      <a href="#confronto">Confrontateli riga per riga</a>
+    </details>
     <details class="sub">
       <summary>Provate la vostra festa</summary>
       <a href="#sala">Disegnate la sala</a>
+      <a href="#sala3d">La sala in 3D con le luci</a>
       <a href="#palloncini">Provate i palloncini</a>
       <a href="#moodboard">La vostra moodboard</a>
       <a href="#anteprima">La festa in 30 secondi</a>
@@ -554,6 +567,9 @@
       <a href="#inviti">Inviti con la busta animata</a>
       <a href="#digitale">Pacchetto digitale e stazioni foto</a>
       <a href="#diretta">Il giorno della festa in diretta</a>
+      <a href="#tableau">Trova il tuo tavolo</a>
+      <a href="#giochi">Giochi e votazioni</a>
+      <a href="#tecno-info">Segnaposto NFC e diretta privata</a>
       <a href="#alison">Chiedi ad Alison</a>
     </details>
     <details class="sub">
@@ -720,25 +736,18 @@
   <!-- ===== Pacchetti ===== -->
   <section class="pacchetti" id="pacchetti">
     <div class="wrap">
-      <h2>Tre modi di lavorare insieme</h2>
-      <p class="sotto">In tutti e tre c'è il vostro event planner, anche il giorno della festa. Il preventivo arriva dopo il briefing, su quello che vi serve davvero. Volete un'idea della spesa? <a href="#calcola">Calcola la tua festa</a>.</p>
-      <div class="tris">
-        <div class="pacco"><h3>Essenziale</h3><div class="per">Aperitivi e feste piccole</div>
-          <ul><li>Scelta della location</li><li>Catering e bevande</li><li>Allestimento semplice</li><li>Event planner presente il giorno della festa</li></ul>
-          <a class="btn" href="#racconta">Chiedi un preventivo</a></div>
-        <div class="pacco"><h3>Signature</h3><div class="per">Compleanni, feste ed eventi aziendali</div>
-          <ul><li>Tutto l'Essenziale</li><li>Progetto di allestimento e fiori</li><li>Musica, foto e video</li><li>Inviti e grafica coordinati</li></ul>
-          <a class="btn" href="#racconta">Chiedi un preventivo</a></div>
-        <div class="pacco"><h3>Sigillo d'oro</h3><div class="per">Matrimoni e gala</div>
-          <ul><li>Tutto il Signature</li><li>Regia completa dell'evento</li><li>Gestione di tutti i fornitori</li><li>Prove, sopralluoghi e scaletta minuto per minuto</li></ul>
-          <a class="btn btn-oro" href="#racconta">Chiedi un preventivo</a></div>
+      <div class="pk-testa">
+        <h2>Otto pacchetti. Uno è già la vostra festa.</h2>
+        <p class="sotto">In ognuno c'è il vostro event planner, anche il giorno della festa, e la tecnologia che nessun'altra agenzia vi fa provare prima. Toccate una voce per vederla funzionare. Il preventivo vero arriva dopo il briefing.</p>
       </div>
+      <div class="pk-schede" id="pkSchede" role="tablist" aria-label="Scegliete il tipo di festa"></div>
+      <div class="pk-griglia" id="pkGriglia"></div>
+      <p class="pk-nota">Prezzi base indicativi, di esempio: cambiano con ospiti, data e location. <a href="#calcola">Calcolate la vostra festa</a> oppure <a href="#confronto">confrontateli riga per riga</a>.</p>
       <div class="in-ogni">
         <div><b>In regalo, in ogni pacchetto</b><span>Uno sconto del 50% su un momento di benessere presso i nostri partner, per riposarvi prima o dopo la festa. Partner in definizione.</span></div>
         <div><b>Carta punti Suprema</b><span>Un punto ogni 10 € spesi con noi nell'anno. <a href="#punti">Come funziona</a></span></div>
-        <div><b>Allestimenti con palloncini</b><span>Archi, colonne e composizioni in ogni pacchetto, oppure da soli per allestire una sala.</span></div>
+        <div><b>Allestimenti con palloncini</b><span>Undici composizioni, dall'arco al tunnel. <a href="#palloncini">Provatele sulla vostra sala</a></span></div>
       </div>
-      <p style="margin-top:22px"><a class="btn btn-linea" href="#confronto">Confrontateli riga per riga</a></p>
       <div class="recensioni-v"><div class="bollo">✓</div><div><h3 style="font-size:26px;color:var(--blu)">Recensioni verificate</h3><p style="margin:6px 0 0">Le scrivono solo i clienti veri, dal loro Point, dopo la festa: nessuna recensione comprata o inventata. Le prime arriveranno con le prime feste.</p></div></div>
     </div>
   </section>
@@ -764,6 +773,9 @@
         <a href="#inviti">Inviti con la busta animata</a>
         <a href="#digitale">Pacchetto digitale e stazioni foto</a>
         <a href="#diretta">Il giorno della festa in diretta</a>
+        <a href="#sala3d">La sala in 3D</a>
+        <a href="#tableau">Trova il tuo tavolo</a>
+        <a href="#giochi">Giochi e votazioni</a>
         <a href="#calcola">Stima in PDF</a>
         <a href="#punti">Carta punti digitale</a>
         <a href="#" data-installa>Installa l'app</a>
@@ -1066,8 +1078,13 @@
           <label>Ospiti: <b id="cOspitiV">60</b><input type="range" id="cOspiti" min="10" max="300" step="5" value="60"></label>
           <fieldset><legend>Il vostro pacchetto</legend>
             <label class="radio"><input type="radio" name="cPac" id="cPac1" value="essenziale"> Essenziale</label>
-            <label class="radio"><input type="radio" name="cPac" id="cPac2" value="signature" checked> Signature</label>
-            <label class="radio"><input type="radio" name="cPac" id="cPac3" value="sigillo"> Sigillo d'oro</label>
+            <label class="radio"><input type="radio" name="cPac" id="cPac2" value="allestimento"> Sala e palloncini</label>
+            <label class="radio"><input type="radio" name="cPac" id="cPac3" value="digitale"> Festa digitale</label>
+            <label class="radio"><input type="radio" name="cPac" id="cPac4" value="signature" checked> Signature</label>
+            <label class="radio"><input type="radio" name="cPac" id="cPac5" value="diciotto"> Diciottesimo Experience</label>
+            <label class="radio"><input type="radio" name="cPac" id="cPac6" value="business"> Business</label>
+            <label class="radio"><input type="radio" name="cPac" id="cPac7" value="sigillo"> Sigillo d'oro</label>
+            <label class="radio"><input type="radio" name="cPac" id="cPac8" value="totale"> Suprema Totale</label>
           </fieldset>
           <fieldset><legend>Servizi da includere</legend><div id="cServizi"></div></fieldset>
         </form>
@@ -1495,7 +1512,7 @@ $('formMeet').addEventListener('submit', () => {
 
 /* ============ Calcola la tua festa ============ */
 /* Cifre di esempio: sostituirle con i listini veri (poi arriveranno dalla X-DISK). */
-const PACCHETTI = { essenziale:[600,1200,"Event planner · Essenziale"], signature:[1500,2800,"Event planner · Signature"], sigillo:[3000,5500,"Event planner · Sigillo d'oro"] };
+const PACCHETTI = { essenziale:[600,1200,"Pacchetto Essenziale"], allestimento:[390,1500,"Pacchetto Sala e palloncini"], digitale:[450,1200,"Pacchetto Festa digitale"], signature:[1500,2800,"Pacchetto Signature"], diciotto:[2200,3800,"Pacchetto Diciottesimo Experience"], business:[2500,5000,"Pacchetto Business"], sigillo:[3000,5500,"Pacchetto Sigillo d'oro"], totale:[6000,12000,"Pacchetto Suprema Totale"] };
 const SERVIZI = [
   ["catering","Catering",35,80,"ospite",1],["location","Location",15,45,"ospite",1],["fiori","Fiori e allestimento",8,25,"ospite",1],
   ["musica","Musica o DJ",500,1800,"",0],["foto","Foto e video",800,2800,"",0],["torta","Torta e confettata",4,10,"ospite",0],

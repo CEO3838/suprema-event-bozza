@@ -166,7 +166,7 @@ foglio('meteo', 'Il meteo della vostra data', `<h2>Che tempo fa, di solito, quel
   <div id="meEsito" aria-live="polite"></div>
   <p class="esp-nota">Dati storici di Open-Meteo (archivio meteo europeo). Al servizio inviamo solo la zona scelta, nessun dato personale. Sono medie del passato, non una previsione.</p>`),
 
-foglio('confronto', 'Confronta i pacchetti', `<h2>I tre pacchetti a confronto</h2><p class="sotto">Tutto quello che c'è in ognuno, riga per riga. Il preventivo vero arriva dopo il briefing.</p>
+foglio('confronto', 'Confronta i pacchetti', `<h2>Gli otto pacchetti a confronto</h2><p class="sotto">Tutto quello che c'è in ognuno, riga per riga. Il preventivo vero arriva dopo il briefing.</p>
   <div class="tab-scorri"><table class="confronto" id="coTab"></table></div>
   <p class="esp-nota">Le cifre sono il compenso indicativo dell'event planner; location, catering e fornitori si aggiungono in base alla festa. Provate il <a href="#calcola">calcolatore</a>.</p>`),
 
@@ -219,7 +219,8 @@ document.querySelectorAll('dialog.foglio').forEach(f => { if (f.dataset.legato) 
 /* Apertura dei fogli: avvisa lo strumento giusto */
 const ALL_APERTURA = {};
 const allApri = (id, fn) => ALL_APERTURA[id] = fn;
-document.querySelectorAll('dialog.foglio').forEach(d => new MutationObserver(() => { if (d.open) ALL_APERTURA[d.id.slice(2)]?.(); }).observe(d, {attributes: true, attributeFilter: ['open']}));
+const ALL_CHIUSURA = {};
+document.querySelectorAll('dialog.foglio').forEach(d => new MutationObserver(() => { if (d.open) ALL_APERTURA[d.id.slice(2)]?.(); else ALL_CHIUSURA[d.id.slice(2)]?.(); }).observe(d, {attributes: true, attributeFilter: ['open']}));
 
 /* ============ 1 · Sala virtuale ============ */
 function disegnaSala(){
@@ -242,11 +243,12 @@ function disegnaSala(){
   const tondi = tav.filter(t => t === 't').length, imp = tav.filter(t => t === 'i').length;
   const cellT = 78, colsT = Math.floor((x1 - x0) / cellT), cellIw = 180, colsI = Math.floor((x1 - x0) / cellIw);
   for (let i = 0; i < imp; i++) { const c = i % colsI, r = Math.floor(i / colsI), cx = x0 + c * cellIw + cellIw / 2, cy = y + r * 74 + 30;
-    el += `<rect x="${cx - 70}" y="${cy - 13}" width="140" height="26" rx="4" fill="${tov}" stroke="#b9ad92"/>`; for (let k = 0; k < 6; k++) { el += `<circle cx="${cx - 58 + k * 23.2}" cy="${cy - 22}" r="5.5" fill="#142A4E"/><circle cx="${cx - 58 + k * 23.2}" cy="${cy + 22}" r="5.5" fill="#142A4E"/>`; } el += centrino(cx, cy); }
+    el += `<g class="tav" data-t="${i + 1}"><rect x="${cx - 70}" y="${cy - 13}" width="140" height="26" rx="4" fill="${tov}" stroke="#b9ad92"/>`; for (let k = 0; k < 6; k++) { el += `<circle cx="${cx - 58 + k * 23.2}" cy="${cy - 22}" r="5.5" fill="#142A4E"/><circle cx="${cx - 58 + k * 23.2}" cy="${cy + 22}" r="5.5" fill="#142A4E"/>`; } el += centrino(cx, cy) + `<text x="${cx + 52}" y="${cy + 5}" text-anchor="middle" font-size="9" fill="#4a5263">${i + 1}</text></g>`; }
   if (imp) y += Math.ceil(imp / colsI) * 74 + 6;
   for (let i = 0; i < tondi; i++) { const c = i % colsT, r = Math.floor(i / colsT), cx = x0 + c * cellT + cellT / 2, cy = y + r * cellT + cellT / 2;
+    el += `<g class="tav" data-t="${i + 1 + imp}">`;
     for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; el += `<circle cx="${(cx + Math.cos(a) * 31).toFixed(1)}" cy="${(cy + Math.sin(a) * 31).toFixed(1)}" r="5.5" fill="#142A4E"/>`; }
-    el += `<circle cx="${cx}" cy="${cy}" r="23" fill="${tov}" stroke="#b9ad92"/>${centrino(cx, cy)}<text x="${cx}" y="${cy + 20}" text-anchor="middle" font-size="8" fill="#4a5263">${i + 1 + imp}</text>`; }
+    el += `<circle cx="${cx}" cy="${cy}" r="23" fill="${tov}" stroke="#b9ad92"/>${centrino(cx, cy)}<text x="${cx}" y="${cy + 20}" text-anchor="middle" font-size="8" fill="#4a5263">${i + 1 + imp}</text></g>`; }
   if (tondi) y += Math.ceil(tondi / colsT) * cellT;
   const H = y + 50;
   $('sTela').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pianta della sala con ${tav.length} tavoli"><defs><pattern id="parquet" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#efe4cc"/><path d="M0 8h16M8 0v8M0 16V8" stroke="#dccaa4" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="10" fill="#fbf8f2" stroke="#142A4E" stroke-width="3"/><rect x="${W / 2 - 40}" y="${H - 13}" width="80" height="6" fill="#fbf8f2"/><text x="${W / 2}" y="${H - 18}" text-anchor="middle" font-size="11" fill="#4a5263">Ingresso</text>${el}</svg>`;
@@ -490,11 +492,21 @@ $('meVai').onclick = meteo;
 
 /* ============ 11 e 14 · Confronto pacchetti e WhatsApp ============ */
 {
-  const P = [['essenziale', 'Essenziale'], ['signature', 'Signature'], ['sigillo', "Sigillo d'oro"]];
-  const R = [['Per chi', 'Aperitivi e feste piccole', 'Compleanni, feste ed eventi aziendali', 'Matrimoni e gala'], ['Event planner il giorno della festa', 1, 1, 1], ['Scelta della location', 1, 1, 1], ['Catering e bevande', 1, 1, 1], ['Allestimento', 'Semplice', 'Progetto con fiori', 'Progetto completo'], ['Musica, foto e video', 0, 1, 1], ['Inviti e grafica coordinati', 0, 1, 1], ['Regia completa dell\'evento', 0, 0, 1], ['Gestione di tutti i fornitori', 0, 0, 1], ['Prove, sopralluoghi e scaletta minuto per minuto', 0, 0, 1], ['Area clienti con il vostro Point', 1, 1, 1], ['Carta punti e regalo benessere', 1, 1, 1], ['Allestimenti con palloncini', 'Su richiesta', 'Su richiesta', 'Su richiesta']];
+  const P = [['essenziale', 'Essenziale'], ['allestimento', 'Sala e palloncini'], ['digitale', 'Festa digitale'], ['signature', 'Signature'], ['diciotto', 'Diciottesimo Experience'], ['business', 'Business'], ['sigillo', "Sigillo d'oro"], ['totale', 'Suprema Totale']];
+  const R = [['Per chi', 'Aperitivi e feste piccole', 'Chi ha già la location', 'Da aggiungere a ogni festa', 'Compleanni e feste private', 'Diciottesimi', 'Aziende', 'Matrimoni e gala', 'Senza limiti'],
+    ['Event planner il giorno della festa', 1, 'Al montaggio', 'Tecnico in sala', 1, 1, 1, 1, 'Due'],
+    ['Location, catering e bevande', 1, 0, 0, 1, 1, 1, 1, 1],
+    ['<a href="#palloncini">Palloncini</a>', 'Arco o colonne', 'Una composizione', 0, 'Scenografia', 'Muro con il nome', 'Con il vostro marchio', 'Ingresso o tunnel', 'Tutte'],
+    ['<a href="#sala3d">Sala in 3D con le luci</a>', 0, 1, 0, 1, 1, 1, 1, 1],
+    ['<a href="#inviti">Invito con la busta animata</a>', 1, 0, 1, 1, 1, 'Invito aziendale', 1, 1],
+    ['<a href="#digitale">Galleria degli ospiti e video ricordo</a>', 0, 0, 1, 'Galleria', 1, 1, 1, 1],
+    ['<a href="#giochi">Parete foto, giochi e tavoli</a>', 0, 0, 1, 0, 1, 'Accoglienza con QR', 'Trova il tuo tavolo', 1],
+    ['<a href="#digitale">Stazioni foto</a>', 0, 0, 0, 0, '360° e specchio selfie', 'Cabina con stampa', 'A scelta', 'Tutte'],
+    ['<a href="#tecno-info">Diretta privata e segnaposto NFC</a>', 0, 0, 0, 0, 0, 'Diretta', 1, 1],
+    ['Regia completa e tutti i fornitori', 0, 0, 0, 0, 0, 1, 1, 1]];
   const v = x => x === 1 ? '<td class="si">Incluso</td>' : x === 0 ? '<td>—</td>' : `<td>${x}</td>`;
   $('coTab').innerHTML = `<thead><tr><th></th>${P.map(p => `<th>${p[1]}</th>`).join('')}</tr></thead><tbody>${R.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(v).join('')}</tr>`).join('')}
-  <tr><th scope="row">Compenso event planner, indicativo</th>${P.map(p => `<td><b>${euro(PACCHETTI[p[0]][0])} – ${euro(PACCHETTI[p[0]][1])}</b></td>`).join('')}</tr>
+  <tr><th scope="row">Prezzo base indicativo</th>${P.map(p => `<td><b>${euro(PACCHETTI[p[0]][0])} – ${euro(PACCHETTI[p[0]][1])}</b></td>`).join('')}</tr>
   <tr><th scope="row"></th>${P.map(p => `<td><button type="button" class="esp-btn" data-pac="${p[0]}" style="margin-bottom:6px">Calcola con questo</button><br><a class="esp-btn chiaro" target="_blank" rel="noopener" href="${waLink(NUM_G, 'Ciao, vorrei informazioni sul pacchetto ' + p[1])}">Chiedi su WhatsApp</a></td>`).join('')}</tr></tbody>`;
   $('coTab').onclick = e => { const b = e.target.closest('[data-pac]'); if (!b) return; const r = document.querySelector(`[name=cPac][value=${b.dataset.pac}]`); if (r) { r.checked = true; calcola(); } vaiA('calcola'); };
 }
@@ -602,6 +614,256 @@ document.addEventListener('click', async e => {
   alert(/iphone|ipad/i.test(navigator.userAgent) ? 'Su iPhone: toccate il tasto Condividi in basso e poi «Aggiungi alla schermata Home».' : 'Aprite il menu del browser e scegliete «Installa app» o «Aggiungi alla schermata Home».');
 });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ============ Tecnologie avanzate: fogli nuovi ============ */
+function nuoviFogli(html){
+  const t = document.createElement('div'); t.innerHTML = html;
+  [...t.children].forEach(d => {
+    document.body.appendChild(d);
+    if (!d.matches('dialog.foglio')) return;
+    d.querySelector('.foglio-x').onclick = () => d.close();
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    new MutationObserver(() => { const k = d.id.slice(2); if (d.open) ALL_APERTURA[k]?.(); else ALL_CHIUSURA[k]?.(); }).observe(d, {attributes: true, attributeFilter: ['open']});
+  });
+}
+
+nuoviFogli([
+foglio('sala3d', 'La sala in 3D', `<h2>La vostra sala in 3D</h2><p class="sotto">Girate la sala con il dito e cambiate le luci: giorno, tramonto, candele, luci calde o faretti. Trascinate la barra per vedere la sala prima e dopo l'allestimento.</p>
+  <div class="tre-d" id="d3Box"><canvas id="d3Dopo" aria-label="La sala allestita in 3D" role="img"></canvas><canvas id="d3Prima" aria-hidden="true"></canvas><div class="d3-taglio" id="d3Taglio"></div></div>
+  <label class="d3-range"><span>Prima e dopo: trascinate per vedere la sala vuota</span><input type="range" id="d3Wipe" min="0" max="100" value="0"></label>
+  <div class="esp-pannello" style="margin-top:12px"><label>Luci${chips('d3Luce', ['Giorno', 'Tramonto', 'Candele', 'Luci calde', 'Faretti'], 'Giorno')}</label>
+  <div class="esp-azioni" style="margin:0"><a class="esp-btn chiaro" href="#sala">Cambia ospiti e tavoli</a><a class="esp-btn chiaro" href="#palloncini">Cambia i colori dei palloncini</a><button type="button" class="esp-btn" id="d3Allega">Allega alla richiesta</button></div></div>
+  <p class="esp-nota">Vista di esempio costruita dalle vostre scelte nella sala virtuale: le misure vere le prendiamo al sopralluogo.</p>`),
+
+foglio('tableau', 'Trova il tuo tavolo', `<h2>Trova il tuo tavolo</h2><p class="sotto">All'ingresso l'ospite scrive il suo nome, oppure inquadra il QR dell'invito, e vede il suo tavolo illuminato sulla pianta della sala. Niente cartelloni da cercare.</p>
+  <div class="due-demo"><div class="esp-pannello">
+    <label>Gli ospiti, uno per riga<textarea id="tbNomi" rows="5"></textarea></label>
+    <p class="esp-nota" style="margin:0">Si sistemano da soli. Per scegliere il tavolo scrivete «Nome; 3».</p>
+  </div><div class="esp-pannello"><label>Scrivete il vostro nome<input id="tbCerca" placeholder="Es. Zia Paola" autocomplete="off"></label><div id="tbEsito" class="tb-esito" aria-live="polite"></div></div></div>
+  <div class="esp-tela" id="tbTela" style="margin-top:14px"></div>
+  <p class="esp-nota">La pianta è quella della vostra <a href="#sala">sala virtuale</a>. Il giorno della festa la usa lo staff all'ingresso e la trovano gli ospiti nell'invito.</p>`),
+
+foglio('giochi', 'Giochi e votazioni', `<h2>Giochi e votazioni dal telefono</h2><p class="sotto">Gli ospiti votano e giocano dal proprio telefono, e la classifica compare in diretta sullo schermo della sala. Provate voi.</p>
+  <div class="due-demo"><div class="esp-pannello">
+    <label>Il premio della serata<input id="gvTitolo" value="Miglior ballerino della festa"></label>
+    <label>I candidati, uno per riga<textarea id="gvNomi" rows="4">Zio Franco
+Marco
+Elena
+Nonna Rita</textarea></label>
+    <div id="gvVoti" class="gv-voti"></div>
+    <div class="esp-azioni" style="margin:0"><button type="button" class="esp-btn" id="gvSala">Fai votare la sala</button><button type="button" class="esp-btn chiaro" id="gvAzzera">Ricomincia</button></div>
+  </div>
+  <div class="esp-pannello"><b style="font-family:var(--serif);font-weight:400;font-size:22px;color:var(--blu)">Quanto conoscete i festeggiati?</b><div id="gqBox"></div></div></div>
+  <p class="esp-nota">Dimostrazione con nomi di esempio. I voti di tutti gli ospiti in diretta arrivano con il collegamento online.</p>`),
+
+foglio('tecno-info', 'Segnaposto NFC e diretta privata', `<h2>Segnaposto con chip NFC e diretta privata</h2>
+  <div class="stazioni"><div><b>Segnaposto con chip NFC</b><span>Dentro il segnaposto c'è un chip: l'ospite avvicina il telefono e si apre l'invito, la galleria delle foto o un messaggio dei festeggiati. Funziona con quasi tutti i telefoni, senza app.</span></div>
+  <div><b>Diretta privata</b><span>Per i nonni lontani o gli amici all'estero: cerimonia e momenti principali in diretta su un link riservato, che non compare su internet.</span></div></div>
+  <div class="esp-azioni"><button type="button" class="esp-btn" id="tiAllega">Aggiungi alla richiesta di preventivo</button></div>`)
+].join(''));
+
+/* ---- 1 e 2 · Sala in 3D con luci, prima e dopo ---- */
+const D3 = {yaw: -.55, pitch: .82, raf: 0, t0: 0};
+const LUCI = {Giorno: {amb: 1, tinta: null, k: 0, fondo: ['#efe8da', '#f7f2e8']}, Tramonto: {amb: .82, tinta: [230, 185, 122], k: .28, fondo: ['#e5c48f', '#f3dcb2']}, Candele: {amb: .3, tinta: [201, 164, 92], k: .12, fondo: ['#0b1220', '#141d33']}, 'Luci calde': {amb: .48, tinta: [230, 203, 139], k: .22, fondo: ['#1a2132', '#2a2c33']}, Faretti: {amb: .26, tinta: [20, 42, 78], k: .25, fondo: ['#070c18', '#101a30']}};
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function tono(h, L, extra = 1){ const c = rgb(h), a = L.amb * extra; return 'rgb(' + c.map((v, i) => Math.min(255, Math.round((L.tinta ? v * (1 - L.k) + L.tinta[i] * L.k : v) * a))).join(',') + ')'; }
+function scena3d(){
+  const o = +$('sOsp').value, forma = chipScelto('sForma'), tov = presi('sTov')[0] || '#F6F1E7', centro = chipScelto('sCentro'), pista = $('sPista').checked, onore = $('sOnore').checked;
+  const col = presi('pCol').length ? presi('pCol') : ['#C9A45C', '#F6F1E7', '#142A4E'];
+  const posti = onore ? Math.max(0, o - 8) : o, tondi = [], imp = [];
+  let nt = 0, ni = 0;
+  if (forma === 'Tondi') nt = Math.ceil(posti / 8); else if (forma === 'Imperiali') ni = Math.ceil(posti / 12); else { ni = Math.min(4, Math.ceil(posti / 24)); nt = Math.ceil(Math.max(0, posti - ni * 12) / 8); }
+  const W = Math.max(14, Math.min(32, 8 + Math.sqrt(o) * 1.6));
+  let z = 1.1; const og = [];
+  og.push({t: 'arco', x: W / 2, z: .35});
+  if (onore) { og.push({t: 'imp', x: W / 2, z: 2.3, w: 4, onore: 1}); z = 3.6; } else z = 2.2;
+  if (pista) { const pw = Math.min(9, 3.5 + o / 35), pd = Math.min(6.5, 3 + o / 60); og.push({t: 'pista', x: W / 2, z: z + pd / 2, w: pw, d: pd}); z += pd + 1.4; }
+  const cI = Math.max(1, Math.floor((W - 1.5) / 4.8));
+  for (let i = 0; i < ni; i++) og.push({t: 'imp', x: 1.6 + 2.4 + (i % cI) * 4.8, z: z + Math.floor(i / cI) * 2.8 + .9, w: 3.6});
+  if (ni) z += Math.ceil(ni / cI) * 2.8;
+  const cT = Math.max(1, Math.floor((W - 1.2) / 2.8));
+  for (let i = 0; i < nt; i++) og.push({t: 'tondo', x: 1.2 + 1.4 + (i % cT) * 2.8, z: z + Math.floor(i / cT) * 2.8 + 1.3});
+  if (nt) z += Math.ceil(nt / cT) * 2.8;
+  const D = Math.max(W * .62, z + 1.2);
+  return {W, D, og, tov, centro, col};
+}
+function disegna3d(cv, S, L, vuota, t){
+  const dpr = Math.min(2, devicePixelRatio || 1), cw = cv.clientWidth, chh = cv.clientHeight; if (!cw) return;
+  if (cv.width !== Math.round(cw * dpr)) { cv.width = Math.round(cw * dpr); cv.height = Math.round(chh * dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const {W, D} = S, cx = W / 2, cz = D / 2, dist = Math.max(W, D) * 1.35, f = Math.min(cw, chh * 1.5) * dist / (Math.max(W, D) * 1.5);
+  const cy0 = chh * .54, cyw = Math.cos(D3.yaw), syw = Math.sin(D3.yaw), cp = Math.cos(D3.pitch), sp = Math.sin(D3.pitch);
+  const P = (x, y, z) => { const dx = x - cx, dz = z - cz, X = dx * cyw - dz * syw, Z = dx * syw + dz * cyw, Y = y * cp - Z * sp, Z2 = y * sp + Z * cp, d = dist - Z2; return [cw / 2 + f * X / d, cy0 - f * (Y - 1.2 * cp) / d, d]; };
+  const bg = g.createLinearGradient(0, 0, 0, chh); bg.addColorStop(0, L.fondo[0]); bg.addColorStop(1, L.fondo[1]); g.fillStyle = bg; g.fillRect(0, 0, cw, chh);
+  const poli = (pts, fill, stroke) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fillStyle = fill; g.fill(); if (stroke) { g.strokeStyle = stroke; g.lineWidth = .6; g.stroke(); } };
+  const prof = pts => pts.reduce((s, p) => s + p[2], 0) / pts.length;
+  // pareti dietro
+  const H = 3.4, muri = [[[0, 0], [W, 0]], [[W, 0], [W, D]], [[W, D], [0, D]], [[0, D], [0, 0]]].map(([a, b]) => { const pts = [P(a[0], 0, a[1]), P(b[0], 0, b[1]), P(b[0], H, b[1]), P(a[0], H, a[1])]; return {pts, d: prof(pts)}; });
+  const dC = P(cx, 0, cz)[2];
+  muri.filter(m => m.d > dC).forEach(m => poli(m.pts, tono('#F2EBDD', L, .92), tono('#d8cdb6', L)));
+  poli([P(0, 0, 0), P(W, 0, 0), P(W, 0, D), P(0, 0, D)], tono('#E7DCC6', L), null);
+  if (L === LUCI['Luci calde'] || L === LUCI.Candele) muri.filter(m => m.d > dC).forEach(m => { const [a, , , d4] = m.pts, b = m.pts[1], c = m.pts[2]; for (let i = 0; i <= 24; i++) { const k = i / 24, x = d4[0] + (c[0] - d4[0]) * k, y = d4[1] + (c[1] - d4[1]) * k + Math.sin(k * Math.PI * 6) * 4 + 6; luce(x, y, 9, [255, 214, 140], .55); } });
+  function luce(x, y, r, c, a){ const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${c},${a})`); gr.addColorStop(1, `rgba(${c},0)`); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore(); }
+  if (vuota) return;
+  const items = [];
+  const sfera = (x, y, z, r, c) => { const p = P(x, y, z); items.push({d: p[2], f: () => { const rr = f * r / p[2], gr = g.createRadialGradient(p[0] - rr * .35, p[1] - rr * .4, rr * .1, p[0], p[1], rr); gr.addColorStop(0, tono(schiarisci(c, .6), L, 1.15)); gr.addColorStop(1, tono(c, L)); g.fillStyle = gr; g.beginPath(); g.arc(p[0], p[1], rr, 0, 7); g.fill(); }}); };
+  const scatola = (x, z, w, dd, h, top, lato, y0 = 0) => { const c = [[x - w / 2, z - dd / 2], [x + w / 2, z - dd / 2], [x + w / 2, z + dd / 2], [x - w / 2, z + dd / 2]]; const pb = c.map(([a, b]) => P(a, y0, b)), pt = c.map(([a, b]) => P(a, y0 + h, b)); items.push({d: prof(pt) + .001, f: () => { const lati = [0, 1, 2, 3].map(i => ({pts: [pb[i], pb[(i + 1) % 4], pt[(i + 1) % 4], pt[i]]})).sort((a, b) => prof(b.pts) - prof(a.pts)); lati.forEach(l => poli(l.pts, lato)); poli(pt, top, 'rgba(0,0,0,.08)'); }}); };
+  const cilindro = (x, z, r, h, top, lato) => { const n = 18, pb = [], pt = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; pb.push(P(x + Math.cos(a) * r, 0, z + Math.sin(a) * r)); pt.push(P(x + Math.cos(a) * r, h, z + Math.sin(a) * r)); } items.push({d: P(x, h, z)[2], f: () => { const lati = []; for (let i = 0; i < n; i++) lati.push([pb[i], pb[(i + 1) % n], pt[(i + 1) % n], pt[i]]); lati.sort((a, b) => prof(b) - prof(a)).forEach(l => poli(l, lato)); poli(pt, top, 'rgba(0,0,0,.08)'); }}); };
+  const sedia = (x, z) => scatola(x, z, .42, .42, .46, tono('#142A4E', L, 1.3), tono('#0F2140', L, 1.2));
+  const centro = (x, z, y) => {
+    if (S.centro === 'Fiori') { [[0, 0, '#8A9A82'], [.12, .05, '#F6F1E7'], [-.1, .08, '#E8D9B5'], [.05, -.1, '#F6F1E7']].forEach(([a, b, c]) => sfera(x + a, y + .12, z + b, .11, c)); }
+    else if (S.centro === 'Candele') { [[-.18, 0], [0, .12], [.18, 0]].forEach(([a, b]) => { const p = P(x + a, y + .18, z + b); items.push({d: p[2] - .01, f: () => { g.fillStyle = tono('#F6F1E7', L, 1.4); g.fillRect(p[0] - 1.5, p[1], 3, f * .16 / p[2]); if (L.amb < .6) luce(p[0], p[1], f * .9 / p[2], '255,200,120', .55); else { g.fillStyle = '#E6CB8B'; g.beginPath(); g.arc(p[0], p[1], 2, 0, 7); g.fill(); } }}); }); }
+    else if (S.centro === 'Palloncini') { [[0, .75], [-.15, .62], [.15, .6]].forEach(([a, h], i) => sfera(x + a, y + h, z, .17, S.col[i % S.col.length])); }
+  };
+  S.og.forEach(o => {
+    if (o.t === 'pista') { const pts = [P(o.x - o.w / 2, .01, o.z - o.d / 2), P(o.x + o.w / 2, .01, o.z - o.d / 2), P(o.x + o.w / 2, .01, o.z + o.d / 2), P(o.x - o.w / 2, .01, o.z + o.d / 2)]; items.push({d: 1e6 - 1, f: () => { poli(pts, tono('#D9C4A1', L, 1.05), tono('#C9A45C', L)); if (L === LUCI.Faretti) ['61,111,214', '157,183,204', '31,158,122', '230,203,139'].forEach((c, i) => { const a = t / 900 + i * 1.6, p = P(o.x + Math.cos(a) * o.w * .3, .02, o.z + Math.sin(a * 1.3) * o.d * .3); luce(p[0], p[1], f * 1.6 / p[2], c, .75); }); if (L === LUCI['Luci calde']) { const p = P(o.x, .02, o.z); luce(p[0], p[1], f * 2.6 / p[2], '255,210,140', .35); } }}); }
+    if (o.t === 'tondo') { for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; sedia(o.x + Math.cos(a) * 1.1, o.z + Math.sin(a) * 1.1); } cilindro(o.x, o.z, .78, .76, tono(S.tov, L, 1.05), tono(S.tov, L, .82)); centro(o.x, o.z, .76); }
+    if (o.t === 'imp') { const n = Math.round(o.w / .75); for (let k = 0; k < n; k++) { const x = o.x - o.w / 2 + .4 + k * (o.w - .8) / Math.max(1, n - 1); sedia(x, o.z - .78); if (!o.onore) sedia(x, o.z + .78); } scatola(o.x, o.z, o.w, .95, .76, tono(S.tov, L, 1.05), tono(S.tov, L, .82)); centro(o.x - o.w / 4, o.z, .76); centro(o.x + o.w / 4, o.z, .76); }
+    if (o.t === 'arco') { const R = 2.3, n = 26, r = seme('arco3d'); for (let i = 0; i <= n; i++) { const a = Math.PI - i / n * Math.PI; for (let j = 0; j < 3; j++) sfera(o.x + Math.cos(a) * R + (r() - .5) * .35, Math.sin(a) * R + (r() - .5) * .35 + .2, o.z + (r() - .5) * .3, .2 + r() * .08, S.col[(i + j) % S.col.length]); } }
+  });
+  items.sort((a, b) => b.d - a.d).forEach(i => i.f());
+  if (L === LUCI.Candele || L === LUCI['Luci calde']) S.og.filter(o => o.t === 'tondo' || o.t === 'imp').forEach(o => { const p = P(o.x, .8, o.z); luce(p[0], p[1], f * 1.5 / p[2], '255,196,110', L === LUCI.Candele ? .35 : .2); });
+  if (L === LUCI.Tramonto) { const gr = g.createLinearGradient(0, 0, cw, chh); gr.addColorStop(0, 'rgba(240,200,130,.28)'); gr.addColorStop(1, 'rgba(240,200,130,0)'); g.fillStyle = gr; g.fillRect(0, 0, cw, chh); }
+}
+function render3d(t = 0){
+  const S = scena3d(), L = LUCI[chipScelto('d3Luce')] || LUCI.Giorno;
+  disegna3d($('d3Dopo'), S, L, false, t); if (!t) disegna3d($('d3Prima'), S, L, true, 0);
+}
+function anima3d(t){ if (!$('f-sala3d').open || chipScelto('d3Luce') !== 'Faretti' || fermo) { D3.raf = 0; return; } render3d(t); D3.raf = requestAnimationFrame(anima3d); }
+function aggiorna3d(){ render3d(); if (!D3.raf && chipScelto('d3Luce') === 'Faretti' && !fermo) D3.raf = requestAnimationFrame(anima3d); }
+const taglio = () => { const v = +$('d3Wipe').value; $('d3Prima').style.clipPath = `inset(0 ${100 - v}% 0 0)`; $('d3Taglio').style.left = v + '%'; $('d3Taglio').hidden = v === 0; };
+$('d3Wipe').oninput = taglio;
+legaChips('d3Luce', aggiorna3d);
+{ let p = null; const b = $('d3Box');
+  b.addEventListener('pointerdown', e => { p = [e.clientX, e.clientY]; b.setPointerCapture(e.pointerId); });
+  b.addEventListener('pointermove', e => { if (!p) return; D3.yaw += (e.clientX - p[0]) * .008; D3.pitch = Math.max(.32, Math.min(1.3, D3.pitch + (e.clientY - p[1]) * .005)); p = [e.clientX, e.clientY]; render3d(); });
+  b.addEventListener('pointerup', () => p = null); b.addEventListener('pointercancel', () => p = null); }
+addEventListener('resize', () => { if ($('f-sala3d').open) render3d(); });
+allApri('sala3d', () => requestAnimationFrame(() => { taglio(); aggiorna3d(); }));
+$('d3Allega').onclick = () => allega('Dalla sala in 3D', `${$('sOsp').value} ospiti, tavoli ${chipScelto('sForma').toLowerCase()}, luci: ${chipScelto('d3Luce').toLowerCase()}`);
+
+/* ---- 3 · Palloncini dal vivo con la fotocamera ---- */
+let flusso = null;
+const fermaCamera = () => { flusso?.getTracks().forEach(t => t.stop()); flusso = null; const v = $('pVideo'); if (v) { v.srcObject = null; v.hidden = true; } };
+{ const l = $('pFoto').closest('label');
+  l.insertAdjacentHTML('afterend', ' <button type="button" class="esp-btn chiaro" id="pLive" style="margin-top:8px">Usa la fotocamera dal vivo</button>');
+  $('pSalaImg').insertAdjacentHTML('afterend', '<video id="pVideo" playsinline muted autoplay hidden></video>');
+  $('pLive').onclick = async () => {
+    if (flusso) { fermaCamera(); $('pLive').textContent = 'Usa la fotocamera dal vivo'; return; }
+    try {
+      flusso = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment'}, audio: false});
+      const v = $('pVideo'); v.srcObject = flusso; v.hidden = false; $('pSalaImg').hidden = true; $('pSala').hidden = false; $('pScalaL').hidden = false;
+      $('pLive').textContent = 'Spegni la fotocamera'; disegnaPalloncini(); traccia('palloncini_live', '');
+    } catch { alert('Non riesco ad aprire la fotocamera. Controllate di aver dato il permesso al browser, oppure scattate una foto.'); }
+  };
+  $('pFoto').addEventListener('change', () => { fermaCamera(); $('pSalaImg').hidden = false; $('pLive').textContent = 'Usa la fotocamera dal vivo'; });
+  const n = q('#f-palloncini .esp-nota'); if (n) n.textContent = 'Scattate una foto della sala o usate la fotocamera dal vivo, poi spostate l\'allestimento con il dito. Le immagini restano sul vostro telefono: non le riceviamo, non le registriamo e non le salviamo.';
+}
+ALL_CHIUSURA.palloncini = () => { if (flusso) { fermaCamera(); $('pLive').textContent = 'Usa la fotocamera dal vivo'; $('pSala').hidden = true; } };
+
+/* ---- 9 · Trova il tuo tavolo ---- */
+$('tbNomi').value = ['Famiglia Bianchi', 'Luca e Sara', 'Zia Paola', 'Famiglia Conti', 'Marco', 'Elena e Davide', 'Nonna Rita', 'Zio Franco', 'Famiglia Ferri', 'Giorgia', 'Alessandro', 'Chiara e Paolo'].join('\n');
+let tbMappa = [];
+function tableau(){
+  disegnaSala(); $('tbTela').innerHTML = $('sTela').innerHTML;
+  let n = 0; tbMappa = $('tbNomi').value.split('\n').map(r => r.trim()).filter(Boolean).map(r => { const [nome, t] = r.split(';').map(x => x.trim()); const tav = +t || Math.floor(n++ / 3) + 1; return [nome, tav]; });
+  cercaTavolo();
+}
+function cercaTavolo(){
+  const qv = $('tbCerca').value.trim().toLowerCase();
+  $('tbTela').querySelectorAll('.tav').forEach(g => g.classList.remove('trovato'));
+  if (qv.length < 2) { $('tbEsito').textContent = ''; return; }
+  const m = tbMappa.find(([n]) => n.toLowerCase().includes(qv));
+  if (!m) { $('tbEsito').textContent = 'Nessun ospite con questo nome. Controllate come è scritto, oppure chiedete allo staff.'; return; }
+  const g = $('tbTela').querySelector(`.tav[data-t="${m[1]}"]`);
+  $('tbEsito').innerHTML = `<b>${esc(m[0])}</b>: tavolo ${m[1]}${g ? '' : ' (non è nella pianta: aggiungete ospiti nella sala virtuale)'}`;
+  if (g) { g.classList.add('trovato'); g.scrollIntoView({block: 'nearest', behavior: fermo ? 'auto' : 'smooth'}); }
+}
+$('tbNomi').oninput = tableau; $('tbCerca').oninput = cercaTavolo; allApri('tableau', tableau);
+
+/* ---- 12 · Giochi e votazioni ---- */
+let voti = {};
+function votazione(){
+  const nomi = $('gvNomi').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 8), tot = Math.max(1, nomi.reduce((s, n) => s + (voti[n] || 0), 0)), max = Math.max(0, ...nomi.map(n => voti[n] || 0));
+  $('gvVoti').innerHTML = `<b class="gv-tit">${esc($('gvTitolo').value)}</b>` + nomi.map(n => `<button type="button" class="gv-riga ${voti[n] && voti[n] === max ? 'primo' : ''}" data-n="${esc(n)}"><span>${esc(n)}</span><i style="width:${(voti[n] || 0) / tot * 100}%"></i><em>${voti[n] || 0}</em></button>`).join('');
+}
+$('gvVoti').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; voti[b.dataset.n] = (voti[b.dataset.n] || 0) + 1; votazione(); };
+$('gvSala').onclick = () => { const nomi = $('gvNomi').value.split('\n').map(s => s.trim()).filter(Boolean); let k = 0; const iv = setInterval(() => { const n = nomi[Math.floor(Math.random() ** 1.6 * nomi.length)]; voti[n] = (voti[n] || 0) + 1; votazione(); if (++k > 40) clearInterval(iv); }, 70); };
+$('gvAzzera').onclick = () => { voti = {}; votazione(); };
+$('gvNomi').oninput = votazione; $('gvTitolo').oninput = votazione;
+const QUIZ = [['Dove si sono conosciuti?', ['In palestra', 'All\'università', 'A una festa'], 1], ['Qual è il loro piatto preferito?', ['Carbonara', 'Sushi', 'Pizza'], 2], ['Dove andranno in viaggio?', ['Giappone', 'Islanda', 'Messico'], 0]];
+let qi = 0, qp = 0;
+function quiz(){
+  if (qi >= QUIZ.length) { $('gqBox').innerHTML = `<p class="gq-fine">${qp} risposte giuste su ${QUIZ.length}</p><p class="esp-nota" style="margin:0">In sala vedreste la classifica di tutti gli ospiti.</p><button type="button" class="esp-btn chiaro" id="gqAncora">Rigioca</button>`; $('gqAncora').onclick = () => { qi = qp = 0; quiz(); }; return; }
+  const [d, r] = QUIZ[qi];
+  $('gqBox').innerHTML = `<p class="gq-d">${qi + 1}. ${d}</p><div class="gq-r">${r.map((x, i) => `<button type="button" class="esp-btn chiaro" data-i="${i}">${x}</button>`).join('')}</div>`;
+}
+$('gqBox').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const ok = +b.dataset.i === QUIZ[qi][2]; if (ok) qp++; b.classList.add(ok ? 'giusta' : 'sbagliata'); $('gqBox').querySelectorAll('[data-i]').forEach(x => x.disabled = true); setTimeout(() => { qi++; quiz(); }, 700); };
+allApri('giochi', () => { votazione(); if (!$('gqBox').children.length) quiz(); });
+$('tiAllega').onclick = () => allega('Tecnologie per la festa', 'Ci interessano i segnaposto con chip NFC e la diretta privata per chi è lontano.');
+
+/* ---- 11 · Parete di foto in diretta ---- */
+{ const az = $('dvScatta').closest('.esp-azioni'); az.insertAdjacentHTML('beforeend', '<button type="button" class="esp-btn oro" id="dvParete">Apri la parete a schermo intero</button>');
+  document.body.insertAdjacentHTML('beforeend', '<div class="parete" id="parete" hidden role="dialog" aria-label="Parete di foto in diretta"><div class="pa-foto" id="paFoto"></div><div class="pa-testa"><img src="marchio/sigillo-su-blu.svg" alt=""><span>La festa in diretta</span><button type="button" id="paX" aria-label="Chiudi la parete">×</button></div><div class="pa-msg" id="paMsg"></div><p class="pa-nota">Dimostrazione con foto e nomi di esempio</p></div>');
+  const MSG = ['Auguri di cuore!', 'Che festa meravigliosa', 'Il brindisi più bello', 'Vi vogliamo bene', 'Pista piena!', 'Che tavola stupenda'];
+  let pi = 0, pt = null;
+  window.__riapri = null;
+  const sopra = () => { const d = document.querySelector('dialog.foglio[open]'); window.__riapri = d ? d.id.slice(2) : null; d?.close(); };
+  const giro = () => { const f = FOTO[(pi * 5 + 2) % FOTO.length], n = OSPITI_ES[pi % OSPITI_ES.length].split(' · ')[0]; $('paFoto').insertAdjacentHTML('beforeend', `<img src="${src(f)}" alt="">`); const im = $('paFoto').children; if (im.length > 2) im[0].remove(); $('paMsg').innerHTML = `<b>${esc(n)}</b>${MSG[pi % MSG.length]}`; pi++; };
+  $('dvParete').onclick = () => { sopra(); q('.pa-testa span').textContent = 'La festa in diretta'; $('parete').hidden = false; giro(); pt = setInterval(giro, 3800); $('parete').requestFullscreen?.().catch(() => {}); traccia('parete', ''); };
+  const chiudi = () => { clearInterval(pt); $('parete').hidden = true; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (window.__riapri) { vaiA(window.__riapri); window.__riapri = null; } };
+  $('paX').onclick = chiudi; document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('parete').hidden) $('paX').click(); });
+}
+
+/* ---- 14 · Video ricordo (esempio) ---- */
+{ $('dgProva').insertAdjacentHTML('afterend', ' <button type="button" class="esp-btn chiaro" id="dgVideo">Guardate un video ricordo di esempio</button>');
+  const TIT = ['L\'arrivo degli ospiti', 'La sala pronta', 'Il brindisi', 'Il taglio della torta', 'In pista', 'Gli abbracci', 'Fino a tardi'];
+  let vt = null;
+  $('dgVideo').onclick = () => {
+    const d = document.querySelector('dialog.foglio[open]'); window.__riapri = d ? d.id.slice(2) : null; d?.close();
+    const pa = $('parete'); pa.hidden = false; q('.pa-testa span').textContent = 'Il vostro video ricordo'; pa.classList.add('ricordo'); $('paFoto').innerHTML = ''; let i = 0;
+    const passo = () => { if (i >= TIT.length) { $('paMsg').innerHTML = '<b>Grazie a tutti</b>Il vostro video ricordo, montato da noi'; clearInterval(vt); return; }
+      const f = FOTO[(i * 3 + 1) % FOTO.length]; $('paFoto').insertAdjacentHTML('beforeend', `<img src="${src(f)}" alt="">`); const im = $('paFoto').children; if (im.length > 2) im[0].remove();
+      $('paMsg').innerHTML = `<b>${TIT[i]}</b>`; i++; };
+    passo(); vt = setInterval(passo, 2600); traccia('video_ricordo', '');
+  };
+  $('paX').addEventListener('click', () => { clearInterval(vt); $('parete').classList.remove('ricordo'); });
+}
+
+
+/* ============ Pacchetti: otto proposte con sottoschede ============ */
+const PK = [
+  {k: 'essenziale', nome: 'Essenziale', per: 'Aperitivi e feste piccole, fino a 40 ospiti', cat: ['feste'], voci: [['Event planner presente il giorno della festa'], ['Scelta della location', '#location'], ['Catering e bevande'], ['Arco o colonne di palloncini', '#palloncini'], ['Invito digitale con la busta animata', '#inviti'], ['Carta punti e regalo benessere', '#punti']]},
+  {k: 'allestimento', nome: 'Sala e palloncini', per: 'Avete già la location: la trasformiamo noi', cat: ['allestimenti'], voci: [['Progetto della sala in 3D con le luci', '#sala3d'], ['Pianta dei tavoli su misura', '#sala'], ['Una composizione a scelta fra undici', '#palloncini'], ['Prova sulla vostra sala con la fotocamera', '#palloncini'], ['Montaggio e smontaggio'], ['La sala prima e dopo, da confrontare', '#sala3d']]},
+  {k: 'digitale', nome: 'Festa digitale', per: 'Tutta la tecnologia, da aggiungere a qualsiasi festa', cat: ['tecnologia'], voci: [['Invito con la busta, conferme, allergie e canzoni', '#inviti'], ['QR di ogni ospite e galleria di foto e video', '#digitale'], ['Parete di foto in diretta in sala', '#diretta'], ['Trova il tuo tavolo', '#tableau'], ['Giochi e votazioni dal telefono', '#giochi'], ['Video ricordo montato da noi', '#digitale']]},
+  {k: 'signature', nome: 'Signature', per: 'Compleanni, anniversari e feste private', cat: ['feste'], consiglio: 1, voci: [['Tutto l\'Essenziale'], ['Sala in 3D con luci, prima e dopo', '#sala3d'], ['Scenografia di palloncini per le foto', '#palloncini'], ['Musica, foto e video'], ['Invito con la busta e galleria degli ospiti', '#inviti'], ['Moodboard e festa in 30 secondi', '#moodboard']]},
+  {k: 'diciotto', nome: 'Diciottesimo Experience', per: 'Diciottesimi e feste da ballare', cat: ['feste', 'tecnologia'], voci: [['Tutto il Signature'], ['Muro di palloncini con il nome o il 18', '#palloncini'], ['Video a 360° e specchio selfie', '#digitale'], ['Giochi, quiz e votazioni in sala', '#giochi'], ['Parete di foto in diretta', '#diretta'], ['Playlist scelta dagli ospiti nell\'invito', '#inviti']]},
+  {k: 'business', nome: 'Business', per: 'Eventi aziendali, lanci e cene di gala', cat: ['aziende'], voci: [['Regia dell\'evento e scaletta', '#giorno'], ['Allestimento con i colori del vostro marchio', '#palloncini'], ['Accoglienza con QR e trova il tuo tavolo', '#tableau'], ['Cabina fotografica con stampa e logo', '#digitale'], ['Diretta privata per chi è lontano', '#tecno-info'], ['Foto e video pronti per la comunicazione', '#digitale']]},
+  {k: 'sigillo', nome: 'Sigillo d\'oro', per: 'Matrimoni e gala', cat: ['matrimoni'], voci: [['Tutto il Signature'], ['Regia completa e tutti i fornitori'], ['Ingresso, tunnel o scenografia di palloncini', '#palloncini'], ['Segnaposto con chip NFC', '#tecno-info'], ['Diretta privata per i nonni lontani', '#tecno-info'], ['Prove, sopralluoghi e scaletta minuto per minuto', '#giorno']]},
+  {k: 'totale', nome: 'Suprema Totale', per: 'Tutto quello che sappiamo fare, senza limiti', cat: ['matrimoni', 'aziende', 'tecnologia'], voci: [['Tutto il Sigillo d\'oro'], ['Tutta la Festa digitale', '#digitale'], ['Tutte le stazioni foto', '#digitale'], ['Due event planner dedicati'], ['La sala in 3D rivista insieme in videochiamata', '#sala3d'], ['Area clienti con documenti e scaletta', '#area']]}
+];
+const SCHEDE = [['tutti', 'Tutti'], ['feste', 'Feste e compleanni'], ['matrimoni', 'Matrimoni e gala'], ['aziende', 'Aziende'], ['allestimenti', 'Solo allestimento'], ['tecnologia', 'Tecnologia']];
+$('pkSchede').innerHTML = SCHEDE.map(([k, n], i) => `<button type="button" role="tab" data-s="${k}" aria-selected="${!i}">${n}</button>`).join('');
+$('pkGriglia').innerHTML = PK.map(p => `<article class="pk${p.consiglio ? ' consiglio' : ''}" id="pk-${p.k}" data-cat="${p.cat.join(' ')}">
+  ${p.consiglio ? '<span class="pk-bollo">Il nostro consiglio per iniziare</span>' : ''}
+  <h3>${esc(p.nome)}</h3><p class="pk-per">${esc(p.per)}</p>
+  <p class="pk-prezzo"><span>da</span> ${euro(PACCHETTI[p.k][0])}</p>
+  <ul>${p.voci.map(([t, h]) => h ? `<li><a href="${h}">${esc(t)}<em>Provalo</em></a></li>` : `<li>${esc(t)}</li>`).join('')}</ul>
+  <div class="pk-azioni"><button type="button" class="esp-btn oro" data-pkcalc="${p.k}">Calcola con questo</button><button type="button" class="esp-btn chiaro" data-pkprev="${p.k}">Chiedi un preventivo</button></div>
+</article>`).join('');
+function scheda(s){
+  $('pkSchede').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.s === s));
+  $('pkGriglia').querySelectorAll('.pk').forEach(a => a.hidden = s !== 'tutti' && !a.dataset.cat.split(' ').includes(s));
+}
+$('pkSchede').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { scheda(b.dataset.s); traccia('pacchetti_scheda', b.dataset.s); } };
+$('pkGriglia').addEventListener('click', e => {
+  const c = e.target.closest('[data-pkcalc]'), r = e.target.closest('[data-pkprev]');
+  if (c) { const x = document.querySelector(`[name=cPac][value=${c.dataset.pkcalc}]`); if (x) { x.checked = true; calcola(); } vaiA('calcola') || $('calcola')?.scrollIntoView({behavior: fermo ? 'auto' : 'smooth'}); }
+  if (r) { const p = PK.find(x => x.k === r.dataset.pkprev); allega('Pacchetto ' + p.nome, `Ci interessa il pacchetto ${p.nome} (${p.per.toLowerCase()}).`); }
+});
+const vaiPk = h => { const el = $(h); if (!el) return; scheda('tutti'); el.scrollIntoView({behavior: fermo ? 'auto' : 'smooth', block: 'center'}); el.classList.remove('lampo'); void el.offsetWidth; el.classList.add('lampo'); };
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#pk-"]'); if (!a) return; e.preventDefault(); vaiPk(a.getAttribute('href').slice(1)); });
+if (location.hash.startsWith('#pk-')) setTimeout(() => vaiPk(location.hash.slice(1)), 300);
 
 /* Il link #nome apre il foglio anche al primo caricamento */
 const h0 = location.hash.slice(1); if (h0 && $('f-' + h0)) vaiA(h0);
