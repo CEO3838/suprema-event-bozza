@@ -1449,6 +1449,15 @@ $('chiudiMenu').onclick = velo.onclick = () => menuAperto(false);
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menuAperto(false)));
 { const t = new URLSearchParams(location.search).get('tipo'); if (t){ if (![...sel.options].some(o => o.value === t)) sel.add(new Option(t)); sel.value = t; } }
 vaiA(location.hash.slice(1));
+
+/* ============ Accesso alla X-DISK: tre click sul sigillo A&G ============ */
+{
+  let n = 0, t = 0;
+  document.querySelectorAll('header .logo img, .apertura .sigillo, footer .firma img').forEach(el => el.addEventListener('click', e => {
+    const ora = Date.now(); n = ora - t < 600 ? n + 1 : 1; t = ora;
+    if (n >= 3) { e.preventDefault(); n = 0; location.href = 'x-disk/index.html'; }
+  }));
+}
 document.addEventListener('keydown', e => { if (e.key === 'Escape'){ menuAperto(false); $('lingue').classList.remove('aperto'); $('chi-chiamo').classList.remove('aperto'); } });
 
 /* Chiama / WhatsApp: si sceglie la persona */

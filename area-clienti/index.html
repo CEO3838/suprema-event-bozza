@@ -102,7 +102,7 @@
 <div class="pannello" id="pannello" hidden>
   <div class="barra">
     <img src="../marchio/sigillo-su-blu.svg" alt=""><b>Area clienti</b>
-    <div class="dx"><span class="esempio">Dati di esempio</span><button class="btn btn-filo" id="esci" type="button">Esci</button></div>
+    <div class="dx"><span class="esempio" id="badgeEsempio">Dati di esempio</span><button class="btn btn-filo" id="esci" type="button">Esci</button></div>
   </div>
   <section class="apertura">
     <div class="wrap">
@@ -118,6 +118,10 @@
     <div class="box"><h2>Fornitori</h2><ul class="righe" id="forn"></ul></div>
     <div class="box"><h2>Pagamenti</h2><ul class="righe" id="pag"></ul></div>
     <div class="box"><h2>Documenti</h2><ul class="righe" id="docs"></ul></div>
+    <div class="box largo" id="galleriaBox" hidden><h2>Le foto della vostra festa</h2>
+      <p style="margin:0 0 14px">Il vostro album privato è pronto. Lo vedete solo voi e chi riceve il link da voi.</p>
+      <a class="btn btn-oro" id="galleriaLink" href="#" target="_blank" rel="noopener">Apri l'album</a>
+    </div>
     <div class="box largo"><h2>Lista regali</h2>
       <p style="margin:0 0 14px">Avete una lista nozze o una lista regali? Incollate qui il link: lo condividiamo con i vostri ospiti insieme agli inviti.</p>
       <form id="formLista" style="display:flex;flex-wrap:wrap;gap:10px" onsubmit="return false">
@@ -157,6 +161,7 @@ const PASSI = [["Caffè a distanza","Conosciuti"],["Briefing","La vostra idea"],
 function mostra(c){
   $('accesso').hidden = true; $('pannello').hidden = false;
   $('saluto').textContent = `Bentornati, ${c.nome}`;
+  $('badgeEsempio').hidden = !!c.daXdisk;
   const d = new Date(c.data + 'T00:00:00');
   $('evento').textContent = `${c.evento} · ${it(d)}${c.ospiti ? ' · ' + c.ospiti + ' ospiti' : ''}`;
   const gg = Math.round((d - oggi) / 864e5);
@@ -172,13 +177,20 @@ function mostra(c){
     [-11,"Preventivo firmato e acconto ricevuto. Grazie!"],
     [-19,"Briefing completato: abbiamo raccolto stile, colori e atmosfera."]
   ];
-  $('agg').innerHTML = AGG.map(([g,t,n]) => `<li><time>${piuGiorni(g).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</time><span>${esc(t)}${n?'<span class="nuovo">nuovo</span>':''}</span></li>`).join('');
-  $('scal').innerHTML = [["15:30","Arrivo degli ospiti e benvenuto"],["16:00","Cerimonia"],["17:00","Aperitivo in giardino"],["19:30","Cena"],["22:00","Taglio della torta e brindisi"],["22:30","Musica e balli"]]
-    .map(([o,t]) => `<li><b>${o}</b><span>${t}</span></li>`).join('');
+  const breve = d => d.toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+  $('agg').innerHTML = c.agg
+    ? (c.agg.length ? c.agg.map(([d,t],i) => `<li><time>${breve(new Date(d + 'T00:00:00'))}</time><span>${esc(t)}${i===0?'<span class="nuovo">nuovo</span>':''}</span></li>`).join('') : '<li><span>Presto i primi aggiornamenti.</span></li>')
+    : AGG.map(([g,t,n]) => `<li><time>${breve(piuGiorni(g))}</time><span>${esc(t)}${n?'<span class="nuovo">nuovo</span>':''}</span></li>`).join('');
+  const scal = c.scaletta || [["15:30","Arrivo degli ospiti e benvenuto"],["16:00","Cerimonia"],["17:00","Aperitivo in giardino"],["19:30","Cena"],["22:00","Taglio della torta e brindisi"],["22:30","Musica e balli"]];
+  $('scal').innerHTML = scal.length ? scal.map(([o,t]) => `<li><b>${esc(o)}</b><span>${esc(t)}</span></li>`).join('') : '<li><span>La scaletta arriva dopo il briefing.</span></li>';
   const ok = '<span class="stato ok">Confermato</span>', att = '<span class="stato att">In attesa</span>';
-  $('forn').innerHTML = [["Location",ok],["Catering",ok],["Fotografo",ok],["Fiori e allestimento",att],["Musica",att]].map(([n,s]) => `<li><span>${n}</span>${s}</li>`).join('');
-  $('pag').innerHTML = [["Acconto",'<span class="stato ok">Pagato</span>'],["Seconda rata",'<span class="stato att">' + it(piuGiorni(30)) + '</span>'],["Saldo",'<span class="stato att">Dopo la festa</span>']].map(([n,s]) => `<li><span>${n}</span>${s}</li>`).join('');
-  $('docs').innerHTML = [["Briefing","briefing"],["Preventivo firmato","preventivo"],["Scaletta del giorno","scaletta"],["Ricevuta acconto","ricevuta"]].map(([n]) => `<li><span>${n}</span><span class="stato ok">PDF pronto</span></li>`).join('');
+  const forn = c.fornitori ? c.fornitori.map(([n,k]) => [n, k ? ok : att]) : [["Location",ok],["Catering",ok],["Fotografo",ok],["Fiori e allestimento",att],["Musica",att]];
+  $('forn').innerHTML = forn.map(([n,s]) => `<li><span>${esc(n)}</span>${s}</li>`).join('') || '<li><span>In arrivo</span></li>';
+  const pag = c.pagamenti ? c.pagamenti.map(([n,d,p]) => [n, p ? '<span class="stato ok">Pagato</span>' : '<span class="stato att">' + (d ? it(new Date(d + 'T00:00:00')) : 'Da definire') + '</span>']) : [["Acconto",'<span class="stato ok">Pagato</span>'],["Seconda rata",'<span class="stato att">' + it(piuGiorni(30)) + '</span>'],["Saldo",'<span class="stato att">Dopo la festa</span>']];
+  $('pag').innerHTML = pag.map(([n,s]) => `<li><span>${esc(n)}</span>${s}</li>`).join('');
+  $('docs').innerHTML = (c.documenti || ["Briefing","Preventivo firmato","Scaletta del giorno","Ricevuta acconto"]).map(n => `<li><span>${esc(n)}</span><span class="stato ok">PDF pronto</span></li>`).join('');
+  $('galleriaBox').hidden = !c.galleria;
+  if (c.galleria) $('galleriaLink').href = /^https?:\/\//.test(c.galleria) ? c.galleria : '#';
   const [pn, num, vis] = PLANNER[c.planner] || PLANNER.G;
   $('plIni').textContent = pn[0]; $('plNome').textContent = pn; $('plTel').textContent = vis;
   $('plWa').href = `https://wa.me/${num}?text=${encodeURIComponent('Ciao, sono ' + c.nome + ': ho una domanda sulla nostra festa')}`;
