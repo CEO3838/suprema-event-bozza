@@ -109,6 +109,12 @@ document.addEventListener('click', e => {
     case 'riepFiscale': mostraDoc(riepilogoFiscale()); break;
     case 'f24': { const s = scadenzeFiscali(ANNO).find(x => x.id === b.dataset.id); if (s) mostraDoc(documentoF24(s)); break; }
     case 'scadFatta': if (b.checked) DB.scadFatte[b.dataset.id] = oggiISO(); else delete DB.scadFatte[b.dataset.id]; salva(); render(); break;
+    case 'copiaPoint': navigator.clipboard?.writeText(msgPoint(c)).then(() => avviso('Messaggio copiato: incollatelo su WhatsApp o in una email'), () => avviso('Copia non riuscita')); break;
+    case 'statoPoint': c.point.attivo = c.point.attivo === false; storia(c, c.point.attivo ? 'Point riattivato' : 'Point sospeso'); salva(); syncArea(c); render(); avviso(c.point.attivo ? 'Point riattivato' : 'Point sospeso: il cliente non può entrare'); break;
+    case 'rispondi': { const t = $('risp-' + b.dataset.id).value.trim(); cambiaRichiesta(b.dataset.id, r => { r.risposta = t; if (r.stato === 'Nuova') r.stato = 'Presa in carico'; r.letta = false; }); if (c) storia(c, 'Risposta a una richiesta del cliente'); salva(); render(); avviso('Risposta inviata nell\'area del cliente'); break; }
+    case 'confermaApp': { const a = cambiaApp(b.dataset.id, x => x.stato = 'Confermato'); if (a) { DB.agenda.push({id:uid(), data:a.data, ora:a.ora, titolo:`${a.modo} con ${nome(c)}`}); storia(c, `Appuntamento confermato: ${a.modo}, ${dIt(a.data)} ${a.ora}`); } salva(); render(); avviso('Appuntamento confermato e messo in agenda'); break; }
+    case 'creaPointProva': creaPointProva(); render(); avviso('Point di prova creati: PIN 404040 e 181818'); break;
+    case 'togliPointProva': conferma(b, 'Tocca di nuovo per cancellare i Point di prova', () => { togliPointProva(); render(); avviso('Point di prova cancellati'); }); break;
     case 'esempi': caricaEsempi(); render(); avviso('Dati di esempio caricati'); break;
     case 'togliEsempi': conferma(b, 'Tocca di nuovo per togliere gli esempi', () => { for (const k of ['clienti', 'fornitori', 'agenda', 'spese', 'magazzino']) DB[k] = DB[k].filter(x => !x.esempio); salva(); render(); }); break;
     case 'ricalcolaPres': conferma(b, 'Tocca di nuovo: rifà le voci dal listino', () => { c.presunto.righe = righeDalListino(c); salva(); render(); }); break;
@@ -147,6 +153,7 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'cercaQ') { FILTRO.q = e.target.value; const pos = e.target.selectionStart; render(); const q = $('cercaQ'); q.focus(); q.setSelectionRange(pos, pos); }
+  if (e.target.dataset.ricStato) { cambiaRichiesta(e.target.dataset.ricStato, r => r.stato = e.target.value); render(); return; }
   if (e.target.id === 'cercaTipo') { FILTRO.tipo = e.target.value; render(); }
 });
 
@@ -200,5 +207,12 @@ function caricaEsempi(){
   DB.magazzino.push({esempio:true, nome:'Candele a LED', qta:80, note:''}, {esempio:true, nome:'Pompa elettrica per palloncini', qta:1, note:''});
   salva(); syncArea(d);
 }
+
+/* In tempo reale: richieste e appuntamenti scritti dai clienti nella loro area */
+addEventListener('storage', e => {
+  if (e.key !== K_RIC && e.key !== K_APP) return;
+  avviso(e.key === K_RIC ? 'Nuova richiesta da un cliente nel suo Point' : 'Un cliente ha chiesto un appuntamento');
+  render();
+});
 
 render();

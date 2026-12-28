@@ -2,7 +2,7 @@
 const nomePl = k => (PLANNER[k] || PLANNER.G)[0].split(' ')[0];
 function trasferisciDef(c){
   const t = totPrev(c), p = c.docs.preventivo, oggi = oggiISO(), I = IMP();
-  c.stato = 'definitivo'; c.pin ||= nuovoPin(); c.passo = 3; c.confermato = Date.now();
+  c.stato = 'definitivo'; c.pin ||= nuovoPin(); c.passo = 3; c.confermato = Date.now(); creaPoint(c);
   const gr = GRUPPO(c.festa.tipo), chi = nomePl(c.planner);
   const serveCheck = ([x]) => !/palloncini/i.test(x) || c.servizi['Allestimenti con palloncini']?.on || gr === 'palloncini';
   c.checklist = [...CHECKLIST.base, ...CHECKLIST[gr]].filter(serveCheck).map(([x, g]) => ({ok:x.startsWith('Preventivo firmato'), t:x, scad:g == null ? oggi : c.festa.data ? piuGiorni(-g, c.festa.data) : '', chi}));
@@ -17,7 +17,7 @@ function trasferisciDef(c){
   c.benessere ||= {stato:'Da proporre', partner:I.benesserePartner, data:'', costo:''};
   c.sopralluogo ||= {}; c.diario ||= ''; c.diarioFoto ||= []; c.consensi ||= {};
   c.agg = [{data:oggi, testo:'Preventivo firmato: benvenuti in Suprema Event! Da qui seguite ogni passo della vostra festa.'}];
-  storia(c, 'Trasferita nella X-DISK definitiva. PIN area clienti ' + c.pin);
+  storia(c, 'Trasferita nella X-DISK definitiva. Point creato, PIN ' + c.pin);
   salva(); syncArea(c);
 }
 function docDefinitivi(c){
@@ -38,6 +38,7 @@ function eventi(){
     (c.fornEv || []).forEach(f => f.scadenza && !f.pagato && f.costo && l.push({d:f.scadenza, t:`Pagare ${f.nome || f.cat}`, k:'uscita', link:`#def/c/${c.id}/fornitori`}));
     (c.checklist || []).forEach(x => x.scad && !x.ok && l.push({d:x.scad, t:`${x.t} (${n})`, k:'compito', link:`#def/c/${c.id}/checklist`}));
   }
+  if (typeof appDaConfermare === 'function') appDaConfermare().forEach(a => { const c = DB.clienti.find(x => x.pin === a.pin); if (c) l.push({d:a.data, t:`${a.ora} ${a.modo} con ${nome(c)} (da confermare)`, k:'appuntamento', link:`#def/c/${c.id}/point`}); });
   DB.agenda.forEach(a => l.push({d:a.data, t:(a.ora ? a.ora + ' ' : '') + a.titolo, k:'appuntamento', link:'#def/calendario', id:a.id}));
   if (!staff()) { const y = new Date().getFullYear(); [...scadenzeFiscali(y), ...scadenzeFiscali(y + 1)].filter(s => !DB.scadFatte[s.id]).forEach(s => l.push({d:s.d, t:s.t, k:'fisco', link:'#def/commercialista'})); }
   return l;
@@ -62,7 +63,7 @@ const MESI = Array.from({length:12}, (_, i) => new Date(2000, i, 1).toLocaleDate
 
 function vDef(tab){
   ROOT = null;
-  const tutte = [['panoramica','Panoramica'],['clienti','Clienti'],['calendario','Calendario'],['conti','Conti'],['commercialista','Commercialista'],['documenti','Documenti e modulistica'],['fornitori','Fornitori e magazzino'],['statistiche','Statistiche'],['impostazioni','Impostazioni']];
+  const tutte = [['panoramica','Panoramica'],['clienti','Clienti'],['point','Point clienti'],['calendario','Calendario'],['conti','Conti'],['commercialista','Commercialista'],['documenti','Documenti e modulistica'],['fornitori','Fornitori e magazzino'],['statistiche','Statistiche'],['impostazioni','Impostazioni']];
   const T = staff() ? tutte.filter(t => !['conti', 'commercialista'].includes(t[0])) : tutte;
   if (!T.some(t => t[0] === tab)) tab = 'panoramica';
   briciole([['#def', 'X-DISK definitivo'], ['', T.find(t => t[0] === tab)?.[1] || '']]);
@@ -80,6 +81,7 @@ function vDef(tab){
       ${staff() ? '' : `<div class="riquadro"><h3>Tasse e scadenze nei prossimi 30 giorni</h3>${fis.length ? `<ul class="lista">${fis.map(s => `<li><a href="#def/commercialista">${esc(s.t)}${s.imp ? ' · ' + eur(s.imp) : ''}</a><time>${dIt(s.d)}</time></li>`).join('')}</ul>` : '<p class="vuoto">Nessuna scadenza fiscale vicina.</p>'}</div>`}
     </div>`;
   }
+  if (tab === 'point') corpo = vPointTutti();
   if (tab === 'clienti') {
     const q = FILTRO.q.toLowerCase(), y = new Date().getFullYear();
     const l = DB.clienti.filter(c => (!q || [nome(c), c.cliente.tel, c.cliente.email, c.festa.locNome].join(' ').toLowerCase().includes(q)) && (!FILTRO.tipo || c.festa.tipo === FILTRO.tipo));
@@ -249,12 +251,12 @@ function vImpostazioni(){
 function vCliente(c, tab){
   ROOT = c; briciole([['#def', 'X-DISK definitivo'], ['#def/clienti', 'Clienti'], ['', nome(c)]]);
   c.materiali ||= []; c.contatti ||= []; c.sopralluogo ||= {}; c.benessere ||= {stato:'Da proporre'}; c.consensi ||= {}; c.diarioFoto ||= [];
-  const tutte = [['riepilogo','Riepilogo'],['checklist','Checklist'],['scaletta','Scaletta'],['fornitori','Fornitori'],['ospiti','Ospiti e tavoli'],['pagamenti','Pagamenti'],['staff','Staff e materiali'],['documenti','Documenti'],['conti','Conti della festa'],['sopralluogo','Sopralluogo'],['giorno','Il giorno della festa'],['dopo','Dopo la festa']];
+  const tutte = [['riepilogo','Riepilogo'],['point','Point e richieste'],['checklist','Checklist'],['scaletta','Scaletta'],['fornitori','Fornitori'],['ospiti','Ospiti e tavoli'],['pagamenti','Pagamenti'],['staff','Staff e materiali'],['documenti','Documenti'],['conti','Conti della festa'],['sopralluogo','Sopralluogo'],['giorno','Il giorno della festa'],['dopo','Dopo la festa']];
   const T = staff() ? tutte.filter(t => t[0] !== 'conti') : tutte;
   if (!T.some(t => t[0] === tab)) tab = 'riepilogo';
   const I = IMP(), pu = puntiCliente(c);
   let corpo = '';
-  if (tab === 'riepilogo') corpo = `<div class="pin-box"><div><span style="font-size:14px;opacity:.8">PIN dell'area clienti</span><br><b>${esc(c.pin)}</b></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-oro" data-az="copiaPin">Copia il messaggio con il PIN</button>${c.cliente.tel ? `<a class="btn btn-filo" href="${wa(c.cliente.tel, msgPin(c))}" target="_blank" rel="noopener">Manda su WhatsApp</a>` : ''}<a class="btn btn-filo" href="../area-clienti/index.html" target="_blank">Apri l'area clienti</a></div></div>
+  if (tab === 'riepilogo') corpo = `<div class="pin-box"><div><span style="font-size:14px;opacity:.8">PIN dell'area clienti</span><br><b>${esc(c.pin)}</b></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-oro" data-az="copiaPoint">Copia il messaggio con link e PIN</button>${c.cliente.tel ? `<a class="btn btn-filo" href="${wa(c.cliente.tel, msgPoint(c))}" target="_blank" rel="noopener">Manda su WhatsApp</a>` : ''}<a class="btn btn-filo" href="#def/c/${c.id}/point">Point e richieste${richiesteDi(c.pin).filter(r => r.stato === 'Nuova').length ? ' (' + richiesteDi(c.pin).filter(r => r.stato === 'Nuova').length + ' nuove)' : ''}</a></div></div>
     <h3 class="sezione-t" style="margin-top:22px">Aggiorna l'area del cliente</h3>
     <div class="campi">${campo('passo', 'A che punto siamo', {sel:[['1','Briefing in corso'],['2','Preventivo in corso'],['3','Organizzazione in corso'],['4','Il grande giorno è vicino'],['5','Festa conclusa']]})}${campo('planner', 'Event planner', {sel:PLANNER_SEL})}
     <label class="campo pieno"><span>Scrivete un aggiornamento per il cliente</span><textarea id="nuovoAgg" rows="2" placeholder="Es. Il fiorista ha confermato le peonie bianche"></textarea></label></div>
@@ -267,6 +269,7 @@ function vCliente(c, tab){
     <h3 class="sezione-t">Consensi del cliente</h3><div style="display:grid;gap:8px">${spunta('consensi.privacy', 'Ha ricevuto l\'informativa privacy')}${spunta('consensi.foto', 'Possiamo mostrare le foto della festa')}${spunta('consensi.ricorrenze', 'Possiamo scrivere per gli anniversari')}${spunta('consensi.marketing', 'Possiamo mandare novità e offerte')}${spunta('consensi.allergie', 'Ci autorizza a trattare le allergie degli ospiti e a passarle al catering')}</div>${campo('consensi.dataConsensi', 'Data dei consensi', {type:'date'})}
     <h3 class="sezione-t">Dati</h3><div class="campi">${campo('cliente.nome', 'Nome o nomi')}${campo('cliente.tel', 'Telefono / WhatsApp', {type:'tel'})}${campo('cliente.email', 'Email', {type:'email'})}${campo('cliente.cf', 'Codice fiscale o P. IVA')}${campo('cliente.indirizzo', 'Indirizzo', {pieno:true})}${campo('cliente.fatturazione', 'Dati per la fattura elettronica', {pieno:true})}${campo('festa.tipo', 'Tipo di festa', {sel:TIPI})}${campo('festa.data', 'Data', {type:'date'})}${campo('festa.ospiti', 'Ospiti', {type:'number'})}${campo('festa.locNome', 'Location')}</div>
     <h3 class="sezione-t">Storia della scheda</h3><ul class="storia">${(c.storia || []).map(s => `<li><time>${quando(s.t)}</time><span>${esc(s.testo)}</span></li>`).join('')}</ul>`;
+  if (tab === 'point') corpo = vPointCliente(c);
   if (tab === 'checklist') { const f = c.checklist.filter(x => x.ok).length; corpo = `<p class="nota" style="margin:0 0 12px">Creata da sola per ${esc(c.festa.tipo.toLowerCase())}, con le date calcolate dalla data della festa: ${f} su ${c.checklist.length} fatte. Le scadenze compaiono nel calendario e nel punto del mattino.</p>${righe('checklist', 'Aggiungi un compito')}`; }
   if (tab === 'scaletta') corpo = `${righe('scaletta', 'Aggiungi un momento')}<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn btn-linea" data-az="doc" data-d="scaletta">Vedi e stampa</button><button type="button" class="btn btn-linea" data-az="copiaScaletta">Copia la scaletta per i fornitori</button></div><p class="nota">La scaletta compare anche nell'area del cliente.</p>`;
   if (tab === 'fornitori') corpo = `${righe('fornEv', 'Aggiungi un fornitore')}<p class="nota">«Ordine» prepara il messaggio WhatsApp con data, ospiti, location e scaletta. «Incarico» apre la lettera d'incarico da firmare. Il voto dopo la festa aggiorna la <a href="#def/fornitori">rubrica</a>.</p>`;

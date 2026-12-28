@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Area clienti · Suprema Event</title>
-<meta name="claude:search" content="Area clienti di un'agenzia di eventi: si entra con un PIN personale e si vedono conto alla rovescia, avanzamento dei preparativi, aggiornamenti, scaletta, fornitori, pagamenti, documenti e lista regali della propria festa. Pannello in blu notte, oro e avorio.">
+<meta name="claude:search" content="Area privata del cliente di un'agenzia di eventi (Point): si entra con link e PIN e si vedono in sola lettura scelte, conti, documenti con carta intestata, preparativi in tempo reale; il cliente può scrivere richieste e, dopo tre, fissare un appuntamento in videochiamata o in agenzia.">
 <link rel="icon" href="../marchio/icona.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,12 +37,14 @@
   .torna{display:inline-block;margin-top:18px;color:var(--oro-chiaro)}
 
   /* Pannello */
-  .barra{position:sticky;top:0;z-index:5;background:var(--blu);color:var(--avorio);display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid rgba(201,164,92,.35)}
+  .barra{position:sticky;top:0;z-index:6;background:var(--blu);color:var(--avorio);display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid rgba(201,164,92,.35)}
   .barra img{width:40px}
   .barra b{font-family:var(--serif);font-weight:400;font-size:19px}
   .barra .dx{margin-left:auto;display:flex;gap:10px;align-items:center}
-  .esempio{font-size:12.5px;border:1px solid rgba(201,164,92,.6);color:var(--oro-chiaro);border-radius:999px;padding:3px 10px;white-space:nowrap}
-  .apertura{background:var(--blu);color:var(--avorio);padding:40px 20px 54px}
+  .eti{font-size:12.5px;border:1px solid rgba(201,164,92,.6);color:var(--oro-chiaro);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .live{font-size:12.5px;opacity:.85;white-space:nowrap}
+  .live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fc4a6;margin-right:6px;vertical-align:1px}
+  .apertura{background:var(--blu);color:var(--avorio);padding:40px 20px 46px}
   .wrap{max-width:1120px;margin:0 auto}
   .apertura h1{font-size:clamp(32px,5vw,52px)}
   .apertura .ev{opacity:.85;margin-top:6px}
@@ -58,29 +60,97 @@
   .passi li.ora::before{background:linear-gradient(90deg,var(--oro) 50%,rgba(246,241,231,.18) 50%)}
   .passi li.ora b{color:var(--oro-chiaro)}
   .passi b{display:block;font-weight:500}
-  .griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:30px 20px 60px}
+  .prep{margin-top:26px;max-width:520px}
+  .prep span{font-size:14px;opacity:.85}
+  .barra-prog{height:8px;border-radius:99px;background:rgba(246,241,231,.18);margin-top:8px;overflow:hidden}
+  .barra-prog i{display:block;height:100%;background:var(--oro);border-radius:99px;transition:width .6s}
+  .sotto{position:sticky;top:61px;z-index:5;background:var(--avorio);border-bottom:1px solid var(--perla)}
+  .sotto nav{display:flex;gap:4px;overflow-x:auto;padding:8px 14px;max-width:1120px;margin:0 auto;scrollbar-width:none}
+  .sotto a{flex:none;text-decoration:none;padding:7px 14px;border-radius:999px;font-size:15px;color:var(--blu)}
+  .sotto a.on{background:var(--blu);color:var(--avorio)}
+  .sotto a .n{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--oro);color:var(--blu-3);font-size:12px;text-align:center}
+  .sez{padding:34px 20px 10px;scroll-margin-top:120px}
+  .sez>h2{font-size:clamp(28px,4vw,38px);color:var(--blu);margin-bottom:6px}
+  .sez>p.int{margin:0 0 18px;color:var(--grigio);max-width:70ch}
+  .griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .box{background:#fff;border:1px solid var(--perla);border-radius:14px;padding:24px}
-  .box h2{font-size:25px;color:var(--blu);margin-bottom:14px}
+  .box h3{font-size:23px;color:var(--blu);margin-bottom:12px}
   .box.largo{grid-column:1/-1}
+  .chiedi{display:inline-block;margin-top:12px;font-size:14px;color:var(--smeraldo);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
   .agg{list-style:none;margin:0;padding:0}
   .agg li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 0;border-top:1px solid #eee8dc}
   .agg li:first-child{border-top:0}
   .agg time{font-size:13.5px;color:var(--grigio)}
-  .agg .nuovo{font-size:12px;background:var(--smeraldo);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px}
+  .nuovo{font-size:12px;background:var(--smeraldo);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px}
   .righe{list-style:none;margin:0;padding:0}
-  .righe li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #eee8dc;font-size:15px}
+  .righe li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #eee8dc;font-size:15px}
   .righe li:first-child{border-top:0}
-  .stato{font-size:13px;border-radius:999px;padding:2px 10px;white-space:nowrap;align-self:center}
+  .righe small{display:block;color:var(--grigio);font-size:13.5px}
+  .stato{font-size:13px;border-radius:999px;padding:2px 10px;white-space:nowrap;flex:none}
   .ok{background:#e3efe9;color:var(--smeraldo)}
   .att{background:#f3ead6;color:#6d5318}
-  .scal li b{color:var(--blu);min-width:56px}
+  .blu{background:#e4e9f2;color:var(--blu)}
   .scal li{justify-content:flex-start}
+  .scal li b{color:var(--blu);min-width:56px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{border:1px solid var(--perla);border-radius:999px;padding:4px 12px;font-size:14.5px;background:var(--avorio)}
+  .scheda{width:100%;border-collapse:collapse;font-size:15px}
+  .scheda th{text-align:left;font-weight:400;color:var(--grigio);padding:8px 10px 8px 0;width:42%;vertical-align:top;border-top:1px solid #eee8dc}
+  .scheda td{padding:8px 0;border-top:1px solid #eee8dc}
+  .scheda tr:first-child th,.scheda tr:first-child td{border-top:0}
+  .scheda td.n{text-align:right;font-variant-numeric:tabular-nums}
+  .prezzo{font-family:var(--serif);font-size:46px;color:var(--blu);line-height:1;margin:4px 0 6px}
+  .piccola{font-size:13.5px;color:var(--grigio)}
+  .check li{justify-content:flex-start}
+  .check .seg{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--perla);flex:none;display:grid;place-items:center;font-size:13px}
+  .check .si .seg{background:var(--smeraldo);border-color:var(--smeraldo);color:#fff}
+  .check .si span.t{color:var(--grigio)}
+  .check time{margin-left:auto;font-size:13px;color:var(--grigio);white-space:nowrap}
+  .doc-l li button{flex:none}
+  .btn-blu{background:var(--blu);color:var(--avorio)}
+  .btn-linea{background:none;border-color:var(--blu);color:var(--blu)}
+  .btn-sm{min-height:38px;padding:0 16px;font-size:14.5px}
+  .sola{display:flex;gap:12px;align-items:flex-start;background:#eef2f7;border-radius:12px;padding:14px 16px;font-size:15px;margin-bottom:18px}
+  .sola b{color:var(--blu)}
+  form.ric{display:grid;gap:12px}
+  .campo{display:grid;gap:6px;font-size:14.5px}
+  .campo span{color:var(--grigio)}
+  .campo select,.campo textarea,.campo input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #c9c2b2;border-radius:8px;background:#fff;color:var(--inchiostro);width:100%}
+  .due{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .contatore{font-size:14px;color:var(--grigio)}
+  .contatore b{color:var(--blu)}
+  .meglio{background:var(--blu);color:var(--avorio);border-radius:14px;padding:24px}
+  .meglio h3{color:var(--oro-chiaro)}
+  .meglio p{margin:0 0 14px;opacity:.9}
+  .scegli{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+  .scegli button{font:inherit;font-size:14.5px;border:1px solid rgba(201,164,92,.6);background:rgba(246,241,231,.06);color:var(--avorio);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:44px}
+  .scegli button[aria-pressed="true"]{background:var(--oro);color:var(--blu-3);border-color:var(--oro)}
+  .scegli button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+  .meglio label{font-size:14px;opacity:.85}
+  .meglio textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(201,164,92,.6);background:rgba(246,241,231,.08);color:var(--avorio);margin-top:6px}
+  .esito{min-height:22px;font-size:15px;margin-top:10px}
+  .ric-l{display:grid;gap:12px;margin-top:18px}
+  .ric-c{background:#fff;border:1px solid var(--perla);border-radius:12px;padding:16px}
+  .ric-c .t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+  .ric-c p{margin:8px 0 0}
+  .risposta{margin-top:10px;padding:10px 12px;border-left:3px solid var(--oro);background:var(--avorio);border-radius:0 8px 8px 0;font-size:15px}
   .planner{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
   .planner .ini{width:64px;height:64px;border-radius:50%;background:var(--blu);color:var(--oro-chiaro);display:grid;place-items:center;font-family:var(--serif);font-size:30px;border:2px solid var(--oro)}
   .planner .btns{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
-  .planner .btns a{background:var(--blu);color:var(--avorio)}
-  .nota{font-size:14px;color:var(--grigio);text-align:center;padding:0 20px 40px}
-  @media(max-width:760px){.griglia{grid-template-columns:1fr}.passi{grid-template-columns:1fr;gap:10px}.passi li{padding:0 0 0 18px}.passi li::before{top:0;bottom:0;left:0;right:auto;width:4px;height:auto}.passi li.ora::before{background:linear-gradient(180deg,var(--oro) 50%,rgba(246,241,231,.18) 50%)}.barra .esempio{display:none}}
+  .nota{font-size:14px;color:var(--grigio);text-align:center;padding:30px 20px 50px;max-width:720px;margin:0 auto}
+  dialog.doc{width:min(900px,100vw);height:min(92vh,100dvh);max-height:none;max-width:none;padding:0;border:0;border-radius:14px;background:#e9e4d8}
+  dialog.doc::backdrop{background:rgba(15,33,64,.7)}
+  .doc-barra{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--blu);color:var(--avorio)}
+  .doc-barra b{font-family:var(--serif);font-weight:400;font-size:19px;margin-right:auto}
+  dialog.doc iframe{width:100%;height:calc(100% - 62px);border:0;background:#e9e4d8}
+  @media(max-width:760px){
+    .griglia,.due{grid-template-columns:1fr}
+    .passi{grid-template-columns:1fr;gap:10px}.passi li{padding:0 0 0 18px}.passi li::before{top:0;bottom:0;left:0;right:auto;width:4px;height:auto}
+    .passi li.ora::before{background:linear-gradient(180deg,var(--oro) 50%,rgba(246,241,231,.18) 50%)}
+    .barra .eti,.barra .live{display:none}
+    .sotto{top:61px}
+    dialog.doc{border-radius:0}
+  }
   @media(prefers-reduced-motion:no-preference){.pannello{animation:su .5s ease-out}@keyframes su{from{opacity:0;transform:translateY(10px)}}}
 </style>
 </head>
@@ -89,20 +159,20 @@
 <section class="accesso" id="accesso">
   <form class="card-acc" id="formPin" autocomplete="off">
     <img src="../marchio/sigillo-su-blu.svg" alt="">
-    <h1>La vostra festa, passo dopo passo</h1>
-    <p>Inserite il PIN personale che vi ha dato il vostro event planner.</p>
+    <h1 id="accTitolo">La vostra festa, passo dopo passo</h1>
+    <p id="accTesto">Inserite il PIN personale che vi ha dato il vostro event planner.</p>
     <div class="pin" id="pin" role="group" aria-label="PIN di 6 cifre"></div>
     <div class="errore" id="errore" role="alert"></div>
     <button class="btn btn-oro" type="submit">Entra</button>
-    <div class="prova">PIN di prova per la bozza: <b>246810</b></div>
+    <div class="prova" id="prova">Point di prova: <b>404040</b> compleanno · <b>181818</b> diciottesimo</div>
     <a class="torna" href="../index.html">Torna al sito</a>
   </form>
 </section>
 
 <div class="pannello" id="pannello" hidden>
   <div class="barra">
-    <img src="../marchio/sigillo-su-blu.svg" alt=""><b>Area clienti</b>
-    <div class="dx"><span class="esempio" id="badgeEsempio">Dati di esempio</span><button class="btn btn-filo" id="esci" type="button">Esci</button></div>
+    <img src="../marchio/sigillo-su-blu.svg" alt=""><b>La vostra area</b>
+    <div class="dx"><span class="live" id="live"></span><span class="eti">Sola lettura</span><span class="eti" id="badgeEsempio">Esempio</span><button class="btn btn-filo" id="esci" type="button">Esci</button></div>
   </div>
   <section class="apertura">
     <div class="wrap">
@@ -110,122 +180,222 @@
       <div class="ev" id="evento"></div>
       <div class="conto" id="conto"></div>
       <ol class="passi" id="passi"></ol>
+      <div class="prep" id="prep"></div>
     </div>
   </section>
-  <div class="wrap griglia">
-    <div class="box largo"><h2>Ultimi aggiornamenti</h2><ul class="agg" id="agg"></ul></div>
-    <div class="box"><h2>La scaletta</h2><ul class="righe scal" id="scal"></ul></div>
-    <div class="box"><h2>Fornitori</h2><ul class="righe" id="forn"></ul></div>
-    <div class="box"><h2>Pagamenti</h2><ul class="righe" id="pag"></ul></div>
-    <div class="box"><h2>Documenti</h2><ul class="righe" id="docs"></ul></div>
-    <div class="box" id="puntiBox" hidden><h2>I vostri punti</h2><p style="margin:0"><b id="puntiN" style="font-family:var(--serif);font-size:40px;font-weight:400;color:var(--blu)">0</b> punti nel <span id="puntiAnno"></span></p><p style="margin:6px 0 0;font-size:14px;color:var(--grigio)">Un punto ogni 10 € spesi con noi nell'anno.</p></div>
-    <div class="box" id="benBox" hidden><h2>Il vostro regalo benessere</h2><p style="margin:0" id="benTesto"></p></div>
-    <div class="box largo" id="galleriaBox" hidden><h2>Le foto della vostra festa</h2>
-      <p style="margin:0 0 14px">Il vostro album privato è pronto. Lo vedete solo voi e chi riceve il link da voi.</p>
-      <a class="btn btn-oro" id="galleriaLink" href="#" target="_blank" rel="noopener">Apri l'album</a>
-    </div>
-    <div class="box largo"><h2>Lista regali</h2>
-      <p style="margin:0 0 14px">Avete una lista nozze o una lista regali? Incollate qui il link: lo condividiamo con i vostri ospiti insieme agli inviti.</p>
-      <form id="formLista" style="display:flex;flex-wrap:wrap;gap:10px" onsubmit="return false">
-        <input type="url" id="listaUrl" placeholder="https://..." style="flex:1 1 260px;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #c9c2b2;border-radius:8px">
-        <button class="btn btn-oro" type="submit">Salva il link</button>
-      </form>
-      <p id="listaEsito" style="margin:12px 0 0;font-size:15px"></p>
-    </div>
-    <div class="box largo"><h2>Il vostro event planner</h2>
-      <div class="planner"><div class="ini" id="plIni"></div><div><b id="plNome"></b><br><span id="plTel"></span></div>
-        <div class="btns"><a class="btn" id="plWa" href="#">WhatsApp</a><a class="btn" id="plChiama" href="#">Chiama</a></div></div>
-    </div>
-  </div>
-  <p class="nota">Bozza dimostrativa. Quando l'area sarà collegata alla X-DISK, ogni modifica fatta dallo staff comparirà qui in tempo reale.</p>
+  <div class="sotto"><nav id="sotto" aria-label="Sezioni della vostra area"></nav></div>
+  <main class="wrap" id="corpo"></main>
+  <p class="nota" id="notaFine"></p>
 </div>
 
+<dialog class="doc" id="docDlg" aria-label="Documento">
+  <div class="doc-barra"><b id="docTitolo"></b><button class="btn btn-oro btn-sm" type="button" id="docStampa">Stampa o salva PDF</button><button class="btn btn-filo btn-sm" type="button" id="docChiudi">Chiudi</button></div>
+  <iframe id="docIfr" title="Documento"></iframe>
+</dialog>
+
+<script src="point-prova.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PLANNER = {
-  G:["Giuliano Caratelli","393474429091","+39 347 442 9091"],
-  A:["Alba Galeotti","393880640372","+39 388 064 0372"]
-};
-const oggi = new Date(); oggi.setHours(0,0,0,0);
-const piuGiorni = n => { const d = new Date(oggi); d.setDate(d.getDate()+n); return d; };
-const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const it = d => d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+const PLANNER = {G:["Giuliano Caratelli","393474429091","+39 347 442 9091"], A:["Alba Galeotti","393880640372","+39 388 064 0372"]};
+const AGENZIA = 'Via Mazzini 47, 00030 Montelanico (RM)';
+const MAX_RICHIESTE = 3;
+const ORARI = ['10:00', '11:30', '15:00', '16:30', '18:00'];
+const K_PIN = 'se_pin_clienti', K_RIC = 'se_richieste', K_APP = 'se_appuntamenti', K_NASC = 'se_point_nascosti';
+const leggi = (k, d = []) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const scrivi = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+const oggi = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dt = s => new Date(s + 'T00:00:00');
+const it = s => s ? dt(s).toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'}) : 'da definire';
+const breve = s => dt(s).toLocaleDateString('it-IT', {day:'numeric', month:'short'});
+const eur = n => (+n || 0).toLocaleString('it-IT', {style:'currency', currency:'EUR', useGrouping:'always', maximumFractionDigits:(+n % 1 ? 2 : 0)});
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
-/* Cliente di prova. I clienti veri arriveranno dalla X-DISK; quelli creati con «Genera PIN cliente» sono salvati su questo dispositivo. */
-const DEMO = {pin:"246810", nome:"Sofia e Marco", evento:"Matrimonio", data:iso(piuGiorni(96)), ospiti:120, planner:"A", passo:3};
-function clienti(){ try { return JSON.parse(localStorage.getItem('se_pin_clienti')||'[]'); } catch { return []; } }
-function trova(pin){ return pin === DEMO.pin ? DEMO : clienti().find(c => c.pin === pin); }
+/* I Point nascono nella X-DISK. Quelli di prova arrivano da point-prova.js, generato dalla X-DISK. */
+function tutti(){
+  const x = leggi(K_PIN), nasc = leggi(K_NASC), pins = new Set(x.map(r => r.pin));
+  return [...x, ...(window.POINT_PROVA || []).filter(r => !pins.has(r.pin) && !nasc.includes(r.pin))].filter(r => r.attivo !== false);
+}
+const trovaPin = pin => tutti().find(c => c.pin === pin);
+const pointUrl = (location.hash.match(/point=([a-z0-9]+)/) || [])[1] || '';
+let C = null, SEZ = 'riepilogo', PRESEL = '', MODO = 'Videochiamata Meet', GIORNO = '', ORA = '';
 
 const PASSI = [["Caffè a distanza","Conosciuti"],["Briefing","La vostra idea"],["Preventivo","Firmato"],["Organizzazione","In corso"],["Il grande giorno","Con voi"]];
+const SEZIONI = [['riepilogo','Riepilogo'],['scelte','Le vostre scelte'],['conti','Conti'],['documenti','Documenti'],['preparativi','Preparativi'],['richieste','Richieste'],['contatti','Contatti']];
 
-function mostra(c){
-  $('accesso').hidden = true; $('pannello').hidden = false;
-  $('saluto').textContent = `Bentornati, ${c.nome}`;
-  $('badgeEsempio').hidden = !!c.daXdisk;
-  const d = new Date(c.data + 'T00:00:00');
-  $('evento').textContent = `${c.evento} · ${it(d)}${c.ospiti ? ' · ' + c.ospiti + ' ospiti' : ''}`;
-  const gg = Math.round((d - oggi) / 864e5);
-  $('conto').innerHTML = gg >= 0
-    ? `<div><b>${gg}</b><span>giorni alla festa</span></div><div><b>${Math.ceil(gg/7)}</b><span>settimane</span></div>`
-    : `<div><b>Grazie</b><span>è stata una festa bellissima</span></div>`;
-  const p = c.passo ?? 1;
-  $('passi').innerHTML = PASSI.map(([t,s],i) => `<li class="${i<p?'fatto':i===p?'ora':''}"><b>${t}</b>${i<p?s:i===p?'Ci stiamo lavorando':'Prossimamente'}</li>`).join('');
-  const AGG = [
-    [0,"La location ha confermato l'allestimento della sala.",1],
-    [-2,"Il menù di prova è fissato: vi scriviamo per scegliere il giorno.",1],
-    [-6,"Fotografo confermato. Il contratto è nei documenti."],
-    [-11,"Preventivo firmato e acconto ricevuto. Grazie!"],
-    [-19,"Briefing completato: abbiamo raccolto stile, colori e atmosfera."]
-  ];
-  const breve = d => d.toLocaleDateString('it-IT',{day:'numeric',month:'short'});
-  $('agg').innerHTML = c.agg
-    ? (c.agg.length ? c.agg.map(([d,t],i) => `<li><time>${breve(new Date(d + 'T00:00:00'))}</time><span>${esc(t)}${i===0?'<span class="nuovo">nuovo</span>':''}</span></li>`).join('') : '<li><span>Presto i primi aggiornamenti.</span></li>')
-    : AGG.map(([g,t,n]) => `<li><time>${breve(piuGiorni(g))}</time><span>${esc(t)}${n?'<span class="nuovo">nuovo</span>':''}</span></li>`).join('');
-  const scal = c.scaletta || [["15:30","Arrivo degli ospiti e benvenuto"],["16:00","Cerimonia"],["17:00","Aperitivo in giardino"],["19:30","Cena"],["22:00","Taglio della torta e brindisi"],["22:30","Musica e balli"]];
-  $('scal').innerHTML = scal.length ? scal.map(([o,t]) => `<li><b>${esc(o)}</b><span>${esc(t)}</span></li>`).join('') : '<li><span>La scaletta arriva dopo il briefing.</span></li>';
-  const ok = '<span class="stato ok">Confermato</span>', att = '<span class="stato att">In attesa</span>';
-  const forn = c.fornitori ? c.fornitori.map(([n,k]) => [n, k ? ok : att]) : [["Location",ok],["Catering",ok],["Fotografo",ok],["Fiori e allestimento",att],["Musica",att]];
-  $('forn').innerHTML = forn.map(([n,s]) => `<li><span>${esc(n)}</span>${s}</li>`).join('') || '<li><span>In arrivo</span></li>';
-  const pag = c.pagamenti ? c.pagamenti.map(([n,d,p]) => [n, p ? '<span class="stato ok">Pagato</span>' : '<span class="stato att">' + (d ? it(new Date(d + 'T00:00:00')) : 'Da definire') + '</span>']) : [["Acconto",'<span class="stato ok">Pagato</span>'],["Seconda rata",'<span class="stato att">' + it(piuGiorni(30)) + '</span>'],["Saldo",'<span class="stato att">Dopo la festa</span>']];
-  $('pag').innerHTML = pag.map(([n,s]) => `<li><span>${esc(n)}</span>${s}</li>`).join('');
-  $('docs').innerHTML = (c.documenti || ["Briefing","Preventivo firmato","Scaletta del giorno","Ricevuta acconto"]).map(n => `<li><span>${esc(n)}</span><span class="stato ok">PDF pronto</span></li>`).join('');
-  $('galleriaBox').hidden = !c.galleria;
-  $('puntiBox').hidden = c.punti == null; if (c.punti != null) { $('puntiN').textContent = c.punti; $('puntiAnno').textContent = new Date().getFullYear(); }
-  $('benBox').hidden = !c.benessere; if (c.benessere) $('benTesto').textContent = c.benessere;
-  if (c.galleria) $('galleriaLink').href = /^https?:\/\//.test(c.galleria) ? c.galleria : '#';
-  const [pn, num, vis] = PLANNER[c.planner] || PLANNER.G;
-  $('plIni').textContent = pn[0]; $('plNome').textContent = pn; $('plTel').textContent = vis;
-  $('plWa').href = `https://wa.me/${num}?text=${encodeURIComponent('Ciao, sono ' + c.nome + ': ho una domanda sulla nostra festa')}`;
-  $('plChiama').href = 'tel:+' + num;
-  const kL = 'se_lista_' + c.pin;
-  const mostraL = u => $('listaEsito').innerHTML = u ? `Lista collegata: <a href="${esc(u)}">${esc(u)}</a>` : 'Nessuna lista collegata.';
-  try { const u = localStorage.getItem(kL); $('listaUrl').value = u || ''; mostraL(u); } catch { mostraL(''); }
-  $('formLista').onsubmit = e => { e.preventDefault(); const u = $('listaUrl').value.trim(); if (u && !/^https?:\/\//.test(u)) { $('listaEsito').textContent = 'Il link deve iniziare con https://'; return; } try { u ? localStorage.setItem(kL, u) : localStorage.removeItem(kL); } catch {} mostraL(u); };
-  scrollTo(0,0);
+const richieste = () => leggi(K_RIC).filter(r => r.pin === C.pin).sort((a, b) => b.t - a.t);
+const appuntamenti = () => leggi(K_APP).filter(a => a.pin === C.pin).sort((a, b) => b.t - a.t);
+const contate = () => { const u = appuntamenti()[0]?.t || 0; return richieste().filter(r => r.t > u).length; };
+
+function apertura(){
+  $('saluto').textContent = `Bentornati, ${C.nome}`;
+  $('badgeEsempio').hidden = !C.esempio;
+  $('evento').textContent = `${C.evento} · ${it(C.data)}${C.ospiti ? ' · ' + C.ospiti + ' ospiti' : ''}${C.festa?.location ? ' · ' + C.festa.location : ''}`;
+  const gg = Math.round((dt(C.data) - oggi()) / 864e5);
+  $('conto').innerHTML = gg >= 0 ? `<div><b>${gg}</b><span>giorni alla festa</span></div><div><b>${Math.ceil(gg / 7)}</b><span>settimane</span></div>` : `<div><b>Grazie</b><span>è stata una festa bellissima</span></div>`;
+  const p = C.passo ?? 1;
+  $('passi').innerHTML = PASSI.map(([t, s], i) => `<li class="${i < p ? 'fatto' : i === p ? 'ora' : ''}"><b>${t}</b>${i < p ? s : i === p ? 'Ci stiamo lavorando' : 'Prossimamente'}</li>`).join('');
+  const pr = C.preparativi || [], f = pr.filter(x => x[1]).length, perc = pr.length ? Math.round(f / pr.length * 100) : 0;
+  $('prep').innerHTML = pr.length ? `<span>Preparativi: ${f} su ${pr.length} fatti (${perc}%)</span><div class="barra-prog" role="progressbar" aria-valuenow="${perc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${perc}%"></i></div>` : '';
+  $('live').textContent = C.aggiornato ? 'Aggiornato ' + new Date(C.aggiornato).toLocaleString('it-IT', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
+  const nr = richieste().filter(r => r.risposta && !r.letta).length;
+  $('sotto').innerHTML = SEZIONI.map(([k, t]) => `<a href="#${k}" data-sez="${k}" class="${k === SEZ ? 'on' : ''}">${t}${k === 'richieste' && nr ? `<span class="n">${nr}</span>` : ''}</a>`).join('');
+}
+const chiedi = s => `<button type="button" class="chiedi" data-chiedi="${esc(s)}">Volete cambiare qualcosa? Chiedete una modifica</button>`;
+const st = (ok, t) => `<span class="stato ${ok ? 'ok' : 'att'}">${esc(t)}</span>`;
+
+function sez(){
+  const s = C.scelte || {}, k = C.conti, f = C.festa || {}, pl = PLANNER[C.planner] || PLANNER.G;
+  const agg = C.agg || [];
+  const blocchi = {
+  riepilogo: `<h2>Riepilogo</h2><p class="int">Tutto quello che succede per la vostra festa, aggiornato dal vostro event planner.</p><div class="griglia">
+    <div class="box largo"><h3>Ultimi aggiornamenti</h3><ul class="agg">${agg.length ? agg.map(([d, t], i) => `<li><time>${breve(d)}</time><span>${esc(t)}${i === 0 ? '<span class="nuovo">ultimo</span>' : ''}</span></li>`).join('') : '<li><span>Presto i primi aggiornamenti.</span></li>'}</ul></div>
+    <div class="box"><h3>La festa</h3><table class="scheda"><tr><th>Che festa</th><td>${esc(C.evento)}</td></tr><tr><th>Quando</th><td>${it(C.data)}${f.momento ? ', ' + esc(f.momento.toLowerCase()) : ''}</td></tr><tr><th>Dove</th><td>${esc(f.location || 'da definire')}</td></tr><tr><th>Ospiti</th><td>${C.ospiti || '—'}${C.ospitiTot ? ` · ${C.ospitiConf} conferme su ${C.ospitiTot} in lista` : ''}</td></tr>${f.aperto ? `<tr><th>Se piove</th><td>${esc(f.pianoB || 'piano B in definizione')}</td></tr>` : ''}</table>${chiedi('La festa')}</div>
+    <div class="box"><h3>Il vostro event planner</h3><div class="planner"><div class="ini">${pl[0][0]}</div><div><b>${pl[0]}</b><br><span>${pl[2]}</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><a class="btn btn-blu btn-sm" href="https://wa.me/${pl[1]}?text=${encodeURIComponent('Ciao, sono ' + C.nome + ': ho una domanda sulla nostra festa')}">WhatsApp</a><a class="btn btn-linea btn-sm" href="tel:+${pl[1]}">Chiama</a><button class="btn btn-linea btn-sm" type="button" data-sezvai="richieste" data-app="1">Fissa un appuntamento</button></div></div>
+  </div>`,
+  scelte: `<h2>Le vostre scelte</h2><p class="int">Quello che avete scelto con noi, così come lo stiamo organizzando.</p><div class="griglia">
+    <div class="box"><h3>I servizi</h3><ul class="righe">${(s.servizi || []).map(([n, no]) => `<li><span>${esc(n)}${no ? `<small>${esc(no)}</small>` : ''}</span>${st(true, 'Scelto')}</li>`).join('') || '<li><span>Da definire</span></li>'}</ul>${s.pacchetto ? `<p class="piccola">Pacchetto: ${esc(s.pacchetto)}</p>` : ''}${chiedi('Le vostre scelte')}</div>
+    <div class="box"><h3>Stile e colori</h3>${(s.stili || []).length ? `<p class="piccola" style="margin:0 0 6px">Atmosfera</p><div class="chips">${s.stili.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}${(s.colori || []).length ? `<p class="piccola" style="margin:14px 0 6px">Colori</p><div class="chips">${s.colori.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}${s.noteStile ? `<p style="margin:14px 0 0">${esc(s.noteStile)}</p>` : ''}${chiedi('Stile e colori')}</div>
+    <div class="box largo"><h3>La giornata</h3><ul class="righe scal">${(C.scaletta || []).map(([o, t]) => `<li><b>${esc(o)}</b><span>${esc(t)}</span></li>`).join('') || '<li><span>La scaletta arriva dopo il briefing.</span></li>'}</ul>${chiedi('La giornata')}</div>
+  </div>`,
+  conti: k ? `<h2>Conti</h2><p class="int">Il prezzo che abbiamo stabilito insieme, quello che avete già pagato e le prossime scadenze.</p><div class="griglia">
+    <div class="box"><h3>Il prezzo della festa</h3><p class="prezzo">${eur(k.iva ? k.tot : k.imp)}</p><p class="piccola" style="margin:0 0 14px">${k.iva ? 'IVA compresa' : /forfettario/.test(k.ivaTesto || '') ? 'Senza IVA (regime forfettario)' : esc(k.ivaTesto || '')}${k.sconto ? ` · con lo sconto riservato del ${String(Math.round(k.sconto * 10) / 10).replace('.', ',')}%` : ''} · preventivo n. ${esc(k.numero)}</p>
+      <table class="scheda"><tr><th>Già pagato</th><td class="n">${eur(k.pagato)}</td></tr><tr><th>Ancora da pagare</th><td class="n"><b>${eur(k.residuo)}</b></td></tr></table>${chiedi('Conti e pagamenti')}</div>
+    <div class="box"><h3>Pagamenti</h3><ul class="righe">${(C.pagamenti || []).map(([n, d, ok, imp]) => `<li><span>${esc(n)}<small>${imp ? eur(imp) + ' · ' : ''}${ok ? 'pagato' : 'entro il ' + it(d)}</small></span>${ok ? st(true, 'Pagato') : st(false, dt(d) < oggi() ? 'Da saldare' : 'In programma')}</li>`).join('')}</ul></div>
+    <div class="box"><h3>Cosa comprende</h3><ul class="righe">${(C.voci || []).map(([v, q]) => `<li><span>${esc(v)}</span>${+q > 1 ? `<span class="piccola">${esc(q)}</span>` : ''}</li>`).join('')}</ul></div>
+    <div class="box"><h3>I vostri vantaggi</h3><table class="scheda"><tr><th>Carta punti Suprema</th><td>${C.punti ?? 0} punti nel ${new Date().getFullYear()}<br><span class="piccola">circa ${k.punti} a festa saldata, uno ogni ${C.euroPunto || 10} €</span></td></tr>${C.benessere ? `<tr><th>Regalo benessere</th><td>${esc(C.benessere)}</td></tr>` : ''}</table></div>
+  </div>` : `<h2>Conti</h2><p class="int">I conti compaiono qui dopo la firma del preventivo.</p>`,
+  documenti: `<h2>Documenti</h2><p class="int">Tutti i documenti della vostra festa, con la nostra carta intestata. Apriteli per leggerli, stamparli o salvarli in PDF.</p><div class="box"><ul class="righe doc-l">${(C.documenti || []).map((d, i) => `<li><span>${esc(d.nome)}</span><button class="btn btn-blu btn-sm" type="button" data-doc="${i}">Apri</button></li>`).join('') || '<li><span>I documenti arrivano dopo la firma.</span></li>'}</ul></div>`,
+  preparativi: (() => { const pr = C.preparativi || [], f = pr.filter(x => x[1]).length; return `<h2>Preparativi</h2><p class="int">A che punto siamo, passo per passo: ${f} su ${pr.length} fatti. Si aggiorna da solo ogni volta che completiamo qualcosa.</p><div class="griglia">
+    <div class="box"><h3>La lista dei preparativi</h3><ul class="righe check">${pr.map(([t, ok, d]) => `<li class="${ok ? 'si' : ''}"><span class="seg" aria-hidden="true">${ok ? '✓' : ''}</span><span class="t">${esc(t)}<span class="sr" hidden>${ok ? ' (fatto)' : ''}</span></span>${!ok && d ? `<time>entro ${breve(d)}</time>` : ''}</li>`).join('')}</ul></div>
+    <div class="box"><h3>Fornitori</h3><ul class="righe">${(C.fornitori || []).map(([n, ok, s]) => `<li><span>${esc(n)}</span>${ok ? st(true, 'Confermato') : st(false, s === 'Richiesto' ? 'Lo stiamo contattando' : 'In attesa')}</li>`).join('') || '<li><span>In arrivo</span></li>'}</ul></div>
+  </div>`; })(),
+  richieste: formRichieste(),
+  contatti: `<h2>Contatti e altro</h2><div class="griglia">
+    <div class="box"><h3>Il vostro event planner</h3><div class="planner"><div class="ini">${pl[0][0]}</div><div><b>${pl[0]}</b><br><span>${pl[2]}</span></div></div><p class="piccola">Incontri in agenzia su appuntamento: ${AGENZIA}.</p></div>
+    <div class="box"><h3>Lista regali</h3><p style="margin:0 0 12px">Avete una lista nozze o una lista regali? Incollate qui il link: lo condividiamo con i vostri ospiti.</p><form id="formLista" style="display:flex;flex-wrap:wrap;gap:10px"><input type="url" id="listaUrl" placeholder="https://..." style="flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #c9c2b2;border-radius:8px"><button class="btn btn-oro btn-sm" type="submit">Salva il link</button></form><p id="listaEsito" class="piccola"></p></div>
+    ${C.galleria ? `<div class="box largo"><h3>Le foto della vostra festa</h3><p style="margin:0 0 14px">Il vostro album privato è pronto.</p><a class="btn btn-oro" href="${/^https?:\/\//.test(C.galleria) ? esc(C.galleria) : '#'}" target="_blank" rel="noopener">Apri l'album</a></div>` : ''}
+  </div>`};
+  $('corpo').innerHTML = SEZIONI.map(([k]) => `<section class="sez" id="${k}">${blocchi[k]}</section>`).join('');
+  listaRegali();
 }
 
-/* Campi del PIN */
-$('pin').innerHTML = Array.from({length:6}, (_,i) => `<input id="pin${i}" inputmode="numeric" maxlength="1" aria-label="Cifra ${i+1}" pattern="[0-9]">`).join('');
+function formRichieste(){
+  const n = contate(), r = richieste(), a = appuntamenti(), pl = PLANNER[C.planner] || PLANNER.G, troppe = n >= MAX_RICHIESTE;
+  const ap = a.find(x => x.stato !== 'Annullato' && x.data >= iso(oggi()));
+  return `<h2>Richieste</h2><div class="sola"><span aria-hidden="true">🔒</span><span>Questa area è <b>in sola lettura</b>: i dati li aggiorna il vostro event planner. Per cambiare qualcosa o chiederci qualcosa, scriveteci qui: ricevete la risposta in questa pagina.</span></div>
+  ${ap ? `<div class="box" style="margin-bottom:18px"><h3>Il vostro appuntamento</h3><p style="margin:0">${esc(ap.modo)} con ${pl[0]}, ${it(ap.data)} alle ${esc(ap.ora)}${ap.modo === 'In agenzia' ? ', ' + AGENZIA : ''}.</p><p class="piccola" style="margin:6px 0 0">${ap.stato === 'Confermato' ? 'Confermato. ' + (ap.modo === 'In agenzia' ? 'Vi aspettiamo!' : 'Il link per la videochiamata vi arriva su WhatsApp.') : 'In attesa di conferma da ' + pl[0].split(' ')[0] + '.'}</p></div>` : ''}
+  ${troppe || PRESEL === '__app' ? `<div class="meglio" id="meglio"><h3>${troppe ? 'Meglio parlarne insieme' : 'Fissate un appuntamento'}</h3><p>${troppe ? `Avete già scritto ${n} richieste: per decidere bene è meglio una conferenza con ${pl[0]}, il vostro event planner. Scegliete come e quando.` : `Scegliete come e quando parlare con ${pl[0]}.`}</p>
+    <label>Come</label><div class="scegli" id="sceltaModo">${['Videochiamata Meet', 'In agenzia'].map(m => `<button type="button" data-modo="${m}" aria-pressed="${m === MODO}">${m}${m === 'In agenzia' ? ' · Montelanico' : ''}</button>`).join('')}</div>
+    <label>Giorno</label><div class="scegli">${giorni().map(d => `<button type="button" data-giorno="${d}" aria-pressed="${d === GIORNO}">${dt(d).toLocaleDateString('it-IT', {weekday:'short', day:'numeric', month:'short'})}</button>`).join('')}</div>
+    ${GIORNO ? `<label>Ora</label><div class="scegli">${ORARI.map(o => `<button type="button" data-ora="${o}" aria-pressed="${o === ORA}" ${occupato(GIORNO, o) ? 'disabled aria-label="' + o + ' già occupato"' : ''}>${o}</button>`).join('')}</div>` : ''}
+    <label for="appNota">Di cosa volete parlare (facoltativo)</label><textarea id="appNota" rows="2"></textarea>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-oro" type="button" id="appInvia">Chiedi l'appuntamento</button>${!troppe ? '<button class="btn btn-filo" type="button" id="appAnnulla">Torna alle richieste</button>' : ''}</div><div class="esito" id="appEsito" role="status"></div></div>` :
+  `<div class="box"><h3>Scrivete una richiesta</h3><form class="ric" id="formRic">
+    <div class="due"><label class="campo"><span>Che cosa</span><select id="ricTipo"><option>Modifica</option><option>Richiesta</option><option>Domanda</option></select></label>
+    <label class="campo"><span>Riguarda</span><select id="ricSez">${['La festa', 'Le vostre scelte', 'Stile e colori', 'La giornata', 'Conti e pagamenti', 'Documenti', 'Ospiti', 'Altro'].map(x => `<option ${x === PRESEL ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>
+    <label class="campo"><span>Scrivete qui</span><textarea id="ricTesto" rows="4" required placeholder="Es. Possiamo aggiungere il verde salvia ai palloncini?"></textarea></label>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn btn-blu" type="submit">Invia la richiesta</button><span class="contatore">Richieste scritte: <b>${n} di ${MAX_RICHIESTE}</b>. Dopo la terza vi proponiamo un appuntamento.</span></div>
+    <div class="esito" id="ricEsito" role="status"></div></form>
+    <button class="chiedi" type="button" data-app="1">Preferite parlarne a voce? Fissate un appuntamento</button></div>`}
+  <div class="ric-l">${r.map(x => `<div class="ric-c"><div class="t"><b>${esc(x.tipo)} · ${esc(x.sezione)}</b>${st(x.stato === 'Fatta', x.stato === 'Nuova' ? 'Inviata' : x.stato)}</div><p>${esc(x.testo)}</p><p class="piccola">${new Date(x.t).toLocaleString('it-IT', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'})}</p>${x.risposta ? `<div class="risposta"><b>${pl[0].split(' ')[0]}:</b> ${esc(x.risposta)}</div>` : ''}</div>`).join('')}</div>`;
+}
+function giorni(){ const l = [], d = oggi(); d.setDate(d.getDate() + 1); while (l.length < 10) { if (d.getDay() !== 0) l.push(iso(d)); d.setDate(d.getDate() + 1); } return l; }
+const occupato = (g, o) => leggi(K_APP).some(a => a.data === g && a.ora === o && a.stato !== 'Annullato');
+
+function listaRegali(){
+  const kL = 'se_lista_' + C.pin, f = $('formLista'); if (!f) return;
+  const mostra = u => $('listaEsito').innerHTML = u ? `Lista collegata: <a href="${esc(u)}">${esc(u)}</a>` : 'Nessuna lista collegata.';
+  const u = localStorage.getItem(kL) || ''; $('listaUrl').value = u; mostra(u);
+  f.onsubmit = e => { e.preventDefault(); const v = $('listaUrl').value.trim(); if (v && !/^https?:\/\//.test(v)) { $('listaEsito').textContent = 'Il link deve iniziare con https://'; return; } v ? localStorage.setItem(kL, v) : localStorage.removeItem(kL); mostra(v); };
+}
+
+function mostra(c){
+  C = c; $('accesso').hidden = true; $('pannello').hidden = false;
+  apertura(); sez();
+  $('notaFine').textContent = c.esempio ? 'Point di prova con dati inventati, creato dalla X-DISK per mostrare come funziona l\'area clienti.' : 'Bozza dimostrativa: oggi l\'area si aggiorna in tempo reale sul dispositivo dove lavora la X-DISK. Quando sarà online, arriverà su qualsiasi telefono.';
+  // segna come lette le risposte quando si apre la sezione richieste
+}
+function aggiorna(){
+  if (!C) return;
+  const n = trovaPin(C.pin); if (!n) { esci(); $('errore').textContent = 'Questa area non è più disponibile. Contattate il vostro event planner.'; return; }
+  const testo = $('ricTesto')?.value, nota = $('appNota')?.value, y = scrollY;
+  C = n; apertura(); sez();
+  if (testo && $('ricTesto')) $('ricTesto').value = testo; if (nota && $('appNota')) $('appNota').value = nota;
+  scrollTo(0, y);
+}
+function vai(k){ SEZ = k; document.querySelectorAll('#sotto a').forEach(a => a.classList.toggle('on', a.dataset.sez === k)); { const el = $(k); if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - 110); } if (k === 'richieste') segnaLette(); }
+function segnaLette(){ const l = leggi(K_RIC); let x = false; l.forEach(r => { if (r.pin === C.pin && r.risposta && !r.letta) { r.letta = true; x = true; } }); if (x) { scrivi(K_RIC, l); apertura(); } }
+
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-sez]'); if (s) { e.preventDefault(); vai(s.dataset.sez); return; }
+  const ch = e.target.closest('[data-chiedi]'); if (ch) { PRESEL = ch.dataset.chiedi; sez(); vai('richieste'); setTimeout(() => $('ricTesto')?.focus(), 400); return; }
+  const ap = e.target.closest('[data-app]'); if (ap) { PRESEL = '__app'; sez(); vai('richieste'); return; }
+  const d = e.target.closest('[data-doc]'); if (d) { apriDoc(C.documenti[+d.dataset.doc]); return; }
+  const m = e.target.closest('[data-modo]'); if (m) { MODO = m.dataset.modo; ridisegnaApp(); return; }
+  const g = e.target.closest('[data-giorno]'); if (g) { GIORNO = g.dataset.giorno; ORA = ''; ridisegnaApp(); return; }
+  const o = e.target.closest('[data-ora]'); if (o && !o.disabled) { ORA = o.dataset.ora; ridisegnaApp(); return; }
+  if (e.target.id === 'appAnnulla') { PRESEL = ''; sez(); vai('richieste'); return; }
+  if (e.target.id === 'appInvia') {
+    if (!GIORNO || !ORA) { $('appEsito').textContent = 'Scegliete il giorno e l\'ora.'; return; }
+    if (occupato(GIORNO, ORA)) { $('appEsito').textContent = 'Quell\'orario è appena stato preso: sceglietene un altro.'; ORA = ''; ridisegnaApp(); return; }
+    const l = leggi(K_APP); l.push({id:uid(), pin:C.pin, t:Date.now(), modo:MODO, data:GIORNO, ora:ORA, nota:$('appNota').value.trim(), stato:'Richiesto'});
+    if (!scrivi(K_APP, l)) { $('appEsito').textContent = 'Non riusciamo a salvare: scriveteci su WhatsApp.'; return; }
+    GIORNO = ''; ORA = ''; PRESEL = ''; sez(); vai('richieste');
+  }
+});
+function ridisegnaApp(){ const nota = $('appNota')?.value; sez(); if ($('appNota')) $('appNota').value = nota || ''; $('meglio')?.scrollIntoView({block:'nearest'}); }
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'formRic') return;
+  e.preventDefault();
+  const t = $('ricTesto').value.trim(); if (t.length < 3) { $('ricEsito').textContent = 'Scrivete la vostra richiesta.'; return; }
+  if (contate() >= MAX_RICHIESTE) { sez(); vai('richieste'); return; }
+  const l = leggi(K_RIC); l.push({id:uid(), pin:C.pin, t:Date.now(), tipo:$('ricTipo').value, sezione:$('ricSez').value, testo:t, stato:'Nuova', risposta:''});
+  if (!scrivi(K_RIC, l)) { $('ricEsito').textContent = 'Non riusciamo a salvare: scriveteci su WhatsApp.'; return; }
+  PRESEL = ''; sez(); vai('richieste');
+  const es = $('ricEsito'); if (es) es.textContent = 'Richiesta inviata: vi rispondiamo qui il prima possibile.';
+});
+function apriDoc(d){
+  if (!d) return;
+  $('docTitolo').textContent = d.nome;
+  $('docIfr').srcdoc = `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><base href="${location.href.replace(/[#?].*$/, '')}"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Jost:wght@400;500&display=swap"><link rel="stylesheet" href="documenti.css"><title>${esc(d.nome)}</title></head><body><div class="a4">${d.html}</div></body></html>`;
+  $('docDlg').showModal();
+}
+$('docChiudi').onclick = () => $('docDlg').close();
+$('docStampa').onclick = () => { try { $('docIfr').contentWindow.focus(); $('docIfr').contentWindow.print(); } catch { alert('Usate il comando Stampa del browser.'); } };
+
+/* Aggiornamenti in tempo reale dalla X-DISK */
+addEventListener('storage', e => { if ([K_PIN, K_RIC, K_APP, K_NASC].includes(e.key)) aggiorna(); });
+const osserva = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { SEZ = x.target.id; document.querySelectorAll('#sotto a').forEach(a => a.classList.toggle('on', a.dataset.sez === SEZ)); if (SEZ === 'richieste') segnaLette(); } }), {rootMargin:'-45% 0px -50% 0px'});
+new MutationObserver(() => document.querySelectorAll('.sez').forEach(s => osserva.observe(s))).observe(document.getElementById('corpo'), {childList:true});
+
+/* Accesso con il PIN, dal link del Point */
+const pt = pointUrl && tutti().find(c => c.point === pointUrl);
+if (pt) { $('accTitolo').textContent = `L'area di ${pt.nome}`; $('accTesto').textContent = `${pt.evento} del ${it(pt.data)}. Inserite il PIN che vi ha dato ${(PLANNER[pt.planner] || PLANNER.G)[0]}.`; if (!pt.esempio) $('prova').hidden = true; }
+else if (pointUrl) $('accTesto').textContent = 'Questo link non è più attivo. Inserite il PIN o contattate il vostro event planner.';
+$('pin').innerHTML = Array.from({length:6}, (_, i) => `<input id="pin${i}" inputmode="numeric" maxlength="1" aria-label="Cifra ${i + 1}" pattern="[0-9]">`).join('');
 const campi = [...$('pin').querySelectorAll('input')];
-campi.forEach((c,i) => {
-  c.addEventListener('input', () => { c.value = c.value.replace(/\D/g,'').slice(-1); if (c.value && campi[i+1]) campi[i+1].focus(); });
-  c.addEventListener('keydown', e => { if (e.key === 'Backspace' && !c.value && campi[i-1]) campi[i-1].focus(); });
-  c.addEventListener('paste', e => { const t = (e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6); if (t.length > 1){ e.preventDefault(); t.split('').forEach((d,j) => campi[j] && (campi[j].value = d)); campi[Math.min(t.length,5)].focus(); } });
+campi.forEach((c, i) => {
+  c.addEventListener('input', () => { c.value = c.value.replace(/\D/g, '').slice(-1); if (c.value && campi[i + 1]) campi[i + 1].focus(); });
+  c.addEventListener('keydown', e => { if (e.key === 'Backspace' && !c.value && campi[i - 1]) campi[i - 1].focus(); });
+  c.addEventListener('paste', e => { const t = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6); if (t.length > 1) { e.preventDefault(); t.split('').forEach((d, j) => campi[j] && (campi[j].value = d)); campi[Math.min(t.length, 5)].focus(); } });
 });
 $('formPin').addEventListener('submit', e => {
   e.preventDefault();
   const pin = campi.map(c => c.value).join('');
   if (pin.length < 6) { $('errore').textContent = 'Il PIN ha 6 cifre.'; return; }
-  const c = trova(pin);
-  if (!c) { $('errore').textContent = 'PIN non riconosciuto. Controllate il messaggio del vostro event planner.'; return; }
+  const c = trovaPin(pin);
+  if (!c || (pt && c.point !== pt.point)) { $('errore').textContent = 'PIN non riconosciuto. Controllate il messaggio del vostro event planner.'; return; }
   $('errore').textContent = '';
   try { sessionStorage.setItem('se_pin', pin); } catch {}
-  mostra(c);
+  mostra(c); scrollTo(0, 0);
 });
-$('esci').onclick = () => { try { sessionStorage.removeItem('se_pin'); } catch {} campi.forEach(c => c.value=''); $('pannello').hidden = true; $('accesso').hidden = false; campi[0].focus(); };
-try { const s = sessionStorage.getItem('se_pin'); const c = s && trova(s); if (c) mostra(c); } catch {}
+function esci(){ try { sessionStorage.removeItem('se_pin'); } catch {} C = null; campi.forEach(c => c.value = ''); $('pannello').hidden = true; $('accesso').hidden = false; campi[0].focus(); }
+$('esci').onclick = esci;
+addEventListener('hashchange', () => { const n = (location.hash.match(/point=([a-z0-9]+)/) || [])[1] || ''; if (n && n !== pointUrl) location.reload(); });
+try { const s = sessionStorage.getItem('se_pin'); const c = s && trovaPin(s); if (c && (!pt || c.point === pt.point)) mostra(c); } catch {}
 }
 </script>
 </body>

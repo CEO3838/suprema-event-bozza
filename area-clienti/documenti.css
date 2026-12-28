@@ -1,0 +1,36 @@
+/* Stile dei documenti mostrati nell'area clienti: copia di quello della X-DISK */
+:root{--blu:#142A4E;--blu-3:#0F2140;--blu-2:#1d3a66;--oro:#C9A45C;--oro-chiaro:#E6CB8B;--avorio:#F6F1E7;--carta:#fbf8f2;--smeraldo:#0F5A47;--salvia:#8A9A82;--perla:#D8D6D0;--inchiostro:#1A2233;--grigio:#4a5263;--serif:"Bodoni Moda",Didot,serif;--sans:Jost,"Avenir Next",system-ui,sans-serif}
+.a4{max-width:820px;margin:0 auto;background:#fff;padding:48px 56px;color:var(--inchiostro);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.a4 .intesta{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:2px solid var(--oro);margin-bottom:24px}
+.a4 .intesta img{width:64px}
+.a4 .intesta b{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--blu);display:block}
+.a4 .intesta span{font-size:13px;color:var(--grigio)}
+.a4 h2{font-size:30px;margin-bottom:6px}
+.a4 h3{font-size:19px;margin:22px 0 8px}
+.a4 table{width:100%;border-collapse:collapse;font-size:14.5px}
+.a4 th,.a4 td{text-align:left;padding:7px 6px;border-bottom:1px solid #e6e0d3}
+.a4 td.n,.a4 th.n{text-align:right;font-variant-numeric:tabular-nums}
+.a4 .piede-doc{margin-top:36px;padding-top:12px;border-top:1px solid var(--perla);font-size:11.5px;color:var(--grigio)}
+.a4 .firme{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px;font-size:14px}
+.a4 .firme div{border-top:1px solid #999;padding-top:6px;min-height:90px}
+.a4 .firme img{max-height:70px;display:block}
+.bozza-filigrana{display:inline-block;margin-left:8px;padding:2px 10px;border:1px solid var(--oro);color:#8a6d2c;border-radius:999px;font-size:12px;vertical-align:middle;font-family:var(--sans)}
+.a4 .linea{display:inline-block;border-bottom:1px solid #9a9488;height:1.1em;vertical-align:bottom;max-width:100%}
+.a4 .timbro{display:grid;place-items:center;width:130px;height:80px;margin-top:10px;border:1px dashed #b9b19f;border-radius:8px;font-size:11px;color:#9a9488}
+.a4 .timbro img{max-width:100%;max-height:100%}
+.a4 .clausole{padding-left:20px;display:grid;gap:8px;font-size:14.5px}
+.a4 .piccolo{font-size:12.5px;color:var(--grigio)}
+.a4 .nota-modello{font-size:11.5px;color:#8a6d2c;margin-top:16px}
+.a4 table.scheda th{width:38%;font-weight:500;color:var(--grigio);vertical-align:top}
+.a4 .foto-doc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.a4 .foto-doc img{width:110px;height:110px;object-fit:cover;border-radius:6px}
+.a4 .domande-doc{padding-left:20px;display:grid;gap:10px;font-size:14.5px}
+.a4 .firme div{min-height:120px}
+.a4{box-shadow:none;max-width:none;padding:0}
+.a4{padding:28px 22px}
+.a4 .firme{grid-template-columns:1fr}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e4d8;font:15px/1.55 var(--sans);color:var(--inchiostro);padding:24px 12px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;color:var(--blu)}
+@media(max-width:700px){.a4{padding:26px 18px}.a4 .firme{grid-template-columns:1fr}body{padding:10px 0}}
+@media print{body{background:none;padding:0}.a4{box-shadow:none;max-width:none;padding:0}}

@@ -32,6 +32,7 @@ function vHome(){
   </div>
   <div class="flusso"><b>Videochiamata</b><span class="freccia">→</span><span>«Trasferisci in bozza»</span><span class="freccia">→</span><b>Bozza</b><span class="freccia">→</span><span>budget approvato e firma del cliente</span><span class="freccia">→</span><b>Definitivo</b><span>, con PIN e area clienti attivati da soli.</span></div>
   <div class="riquadro mattino"><h3>Il punto di oggi, ${new Date().toLocaleDateString('it-IT', {weekday:'long', day:'numeric', month:'long'})}</h3><div class="mattino-grid">
+    ${(() => { const r = nuoveRichieste(), ap = appDaConfermare(); return r.length || ap.length ? `<div><h4>Dai Point dei clienti</h4><ul class="lista">${r.length ? `<li><a href="#def/point">${r.length} ${r.length === 1 ? 'richiesta nuova' : 'richieste nuove'}</a></li>` : ''}${ap.length ? `<li><a href="#def/point">${ap.length} ${ap.length === 1 ? 'appuntamento' : 'appuntamenti'} da confermare</a></li>` : ''}</ul></div>` : ''; })()}
     <div><h4>In agenda oggi</h4>${oggi.length ? `<ul class="lista">${oggi.map(e => `<li><a href="${e.link}">${esc(e.t)}</a></li>`).join('')}</ul>` : '<p class="vuoto">Niente in agenda.</p>'}</div>
     <div><h4>Da fare entro 3 giorni</h4>${comp.length ? `<ul class="lista">${comp.map(x => `<li><a href="#def/c/${x.c.id}/checklist">${esc(x.t)} · ${esc(nome(x.c))}</a><time>${x.scad < oggiISO() ? 'in ritardo' : dIt(x.scad)}</time></li>`).join('')}</ul>` : '<p class="vuoto">Tutto in ordine.</p>'}</div>
     ${staff() ? '' : `<div><h4>Obiettivi dell'anno</h4>${obiettivi()}</div>`}

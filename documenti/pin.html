@@ -83,7 +83,7 @@ const scrivi = l => { try { localStorage.setItem(CHIAVE, JSON.stringify(l)); ret
 $('nEvento').innerHTML = ["Matrimonio","Compleanno","Diciottesimo","Aperitivo","Cena privata","Battesimo","Comunione o cresima","Laurea","Anniversario","Baby shower","Evento aziendale","Cena di gala","Altro"].map(t => `<option>${t}</option>`).join('');
 
 function nuovoPin(esistenti){
-  const usati = new Set([...esistenti.map(c => c.pin), '246810']);
+  const usati = new Set([...esistenti.map(c => c.pin), '246810', '404040', '181818']);
   let p;
   do { const a = new Uint32Array(1); crypto.getRandomValues(a); p = String(a[0] % 900000 + 100000); }
   while (usati.has(p) || /^(\d)\1+$/.test(p));

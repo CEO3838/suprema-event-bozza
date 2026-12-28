@@ -332,6 +332,13 @@
   .buono-doc .scheda{max-width:460px;margin:16px auto;text-align:left}
   .buono-doc .timbro{margin:16px auto 0}
   @media(max-width:760px){.mattino-grid{grid-template-columns:1fr}.grafico{height:120px}.tableau-grid{grid-template-columns:1fr 1fr}.cifra-grande{font-size:38px}}
+  .richieste{display:grid;gap:12px}
+  .richiesta{background:#fff;border:1px solid var(--perla);border-radius:12px;padding:16px}
+  .richiesta.nuova{border-color:var(--oro);box-shadow:0 0 0 2px rgba(201,164,92,.25)}
+  .r-testa{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .r-testa time{font-size:13px;color:var(--grigio)}
+  .richiesta p{margin:6px 0 10px}
+  .chip.oro{background:var(--oro);color:var(--blu-3)}
   @media print{
     body>*:not(.stampa){display:none!important}
     .stampa{position:static;background:none;padding:0;overflow:visible}
@@ -386,6 +393,7 @@
 <script src="js/viste.js"></script>
 <script src="js/definitivo.js"></script>
 <script src="js/documenti.js"></script>
+<script src="js/point.js"></script>
 <script src="js/azioni.js"></script>
 </body>
 </html>

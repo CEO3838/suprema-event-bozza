@@ -104,24 +104,18 @@ function nuovoCliente(){
 /* ================= Collegamento con l'area clienti ================= */
 function nuovoPin(){
   let l; try { l = JSON.parse(localStorage.getItem('se_pin_clienti') || '[]'); } catch { l = []; }
-  const usati = new Set([...l.map(x => x.pin), ...DB.clienti.map(x => x.pin).filter(Boolean), '246810']);
+  const usati = new Set([...l.map(x => x.pin), ...DB.clienti.map(x => x.pin).filter(Boolean), '246810', '404040', '181818']);
   let p; do { const a = new Uint32Array(1); crypto.getRandomValues(a); p = String(a[0] % 900000 + 100000); } while (usati.has(p) || /^(\d)\1+$/.test(p));
   return p;
 }
 function syncArea(c){
   if (!c.pin) return;
+  creaPoint(c);
   let l; try { l = JSON.parse(localStorage.getItem('se_pin_clienti') || '[]'); } catch { l = []; }
-  const I = IMP();
-  const rec = {pin:c.pin, nome:nome(c), evento:c.festa.tipo, data:c.festa.data, ospiti:+c.festa.ospiti || null, planner:c.planner || 'G', passo:+c.passo || 3, creato:c.creato, daXdisk:true,
-    scaletta:(c.scaletta || []).filter(r => r.cosa).map(r => [r.ora || '', r.cosa]),
-    fornitori:(c.fornEv || []).map(f => [f.cat || f.nome || 'Fornitore', f.stato === 'Confermato']),
-    pagamenti:(c.pagamenti || []).map(p => [p.voce, p.data, !!p.pagato]),
-    documenti:docDefinitivi(c).map(d => d.nome),
-    agg:(c.agg || []).map(a => [a.data, a.testo]), galleria:c.dopo?.galleria || '',
-    punti:puntiCliente(c).anno,
-    benessere:`Sconto del ${I.benessereSconto}% su un momento di benessere${I.benesserePartner ? ' presso ' + I.benesserePartner : ' presso i nostri partner (in definizione)'}. Stato: ${(c.benessere?.stato || 'da proporre').toLowerCase()}.`};
-  const i = l.findIndex(x => x.pin === c.pin); if (i >= 0) l[i] = rec; else l.unshift(rec);
-  try { localStorage.setItem('se_pin_clienti', JSON.stringify(l)); } catch {}
+  const i = l.findIndex(x => x.pin === c.pin);
+  if (c.point.attivo === false) { if (i >= 0) l.splice(i, 1); }
+  else { const rec = recordPoint(c); if (i >= 0) l[i] = rec; else l.unshift(rec); }
+  try { localStorage.setItem('se_pin_clienti', JSON.stringify(l)); } catch { avviso('Memoria del browser piena: il Point non si è aggiornato'); }
 }
 const areaUrl = new URL('../area-clienti/index.html', location.href).href;
 const msgPin = c => `Ciao ${nome(c)}! Da oggi potete seguire la vostra festa (${c.festa.tipo}, ${dLungo(c.festa.data)}) nella vostra area clienti Suprema Event.\n\nIndirizzo: ${areaUrl}\nIl vostro PIN personale: ${c.pin}\n\nTenetelo per voi: è la chiave della vostra area. A presto!`;
