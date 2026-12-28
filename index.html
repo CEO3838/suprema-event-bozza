@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suprema Event · Voi vi godete la festa, al resto pensiamo noi</title>
+<meta name="claude:search" content="Landing di un'agenzia di eventi elegante in blu notte e oro: dall'aperitivo al matrimonio, con event planner dedicato anche il giorno dell'evento. Schede di idee per ogni festa, un primo caffè in videochiamata, storia dei fondatori, pacchetti e richiesta di preventivo.">
+<meta name="description" content="Agenzia di eventi dall'aperitivo al matrimonio. Un event planner dedicato vi segue dal primo incontro fino all'ultimo ospite, anche il giorno dell'evento.">
+<meta name="theme-color" content="#142A4E">
+<link rel="icon" href="marchio/icona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blu:#142A4E; --blu-2:#1C3963; --blu-3:#0F2140; --oro:#C9A45C; --oro-chiaro:#E6CB8B;
+    --avorio:#F6F1E7; --smeraldo:#0F5A47; --salvia:#8A9A82; --perla:#D8D6D0; --inchiostro:#1A2233; --grigio:#4a5263;
+    --serif:"Bodoni Moda", Didot, "Bodoni 72", serif;
+    --sans:Jost, "Avenir Next", system-ui, sans-serif;
+    --dock:74px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--inchiostro);background:var(--avorio);padding-bottom:var(--dock)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0}
+  h2{font-size:clamp(34px,4.6vw,56px)}
+  p{margin:0 0 1em}
+  .sotto{color:var(--grigio);max-width:36em;margin:16px 0 0}
+  .scuro .sotto{color:rgba(246,241,231,.78)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:500;font-size:15px;text-decoration:none;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;transition:background .2s,border-color .2s}
+  .btn-oro{background:var(--oro);color:var(--blu)}
+  .btn-oro:hover{background:var(--oro-chiaro)}
+  .btn-filo{border:1px solid rgba(246,241,231,.55);color:var(--avorio);background:none}
+  .btn-filo:hover{border-color:var(--oro);color:var(--oro-chiaro)}
+  .btn-verde{background:var(--smeraldo);color:var(--avorio)}
+  .btn-verde:hover{background:#0c4a3a}
+  section{padding:112px 0}
+  .scuro{background:var(--blu);color:var(--avorio)}
+
+  /* ===== Barra in alto ===== */
+  .barra{position:fixed;inset:0 0 auto 0;z-index:40;height:72px;color:var(--avorio);transition:background .3s,box-shadow .3s}
+  .barra.piena{background:rgba(20,42,78,.97);box-shadow:0 1px 0 rgba(201,164,92,.35)}
+  .barra .wrap{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:none;padding:0 22px}
+  .hamb{justify-self:start;display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;padding:8px 4px;font-size:15px;letter-spacing:.04em}
+  .hamb span.linee{width:26px;height:16px;position:relative}
+  .hamb span.linee i{position:absolute;left:0;right:0;height:1.5px;background:currentColor}
+  .hamb span.linee i:nth-child(1){top:0}.hamb span.linee i:nth-child(2){top:7px;right:6px}.hamb span.linee i:nth-child(3){bottom:0}
+  .barra .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);font-size:22px;letter-spacing:.05em;white-space:nowrap}
+  .barra .logo img{width:46px;height:46px}
+  .barra .destra{justify-self:end;display:flex;gap:10px;align-items:center}
+  .barra .btn{padding:10px 18px;font-size:14px}
+
+  /* ===== Menu a sinistra ===== */
+  .velo{position:fixed;inset:0;background:rgba(8,16,32,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+  .velo.aperto{opacity:1;pointer-events:auto}
+  .menu{position:fixed;top:0;left:0;bottom:0;width:min(380px,88vw);z-index:70;background:var(--blu-3);color:var(--avorio);transform:translateX(-102%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;overflow-y:auto;border-right:1px solid rgba(201,164,92,.35)}
+  .menu.aperto{transform:none}
+  .menu .capo{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid rgba(201,164,92,.25)}
+  .menu .capo img{width:64px}
+  .chiudi{background:none;border:1px solid rgba(246,241,231,.35);border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:20px;line-height:1}
+  .menu nav{padding:14px 14px 0}
+  .menu nav a,.menu summary{display:block;padding:12px 12px;border-radius:8px;text-decoration:none;font-family:var(--serif);font-size:21px;cursor:pointer}
+  .menu nav a:hover,.menu summary:hover{background:rgba(246,241,231,.07);color:var(--oro-chiaro)}
+  .menu details{margin-top:6px;border-top:1px solid rgba(201,164,92,.2);padding-top:6px}
+  .menu details.sub{margin:0;border:0;padding:0}
+  .menu summary{list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu summary::after{content:"+";font-family:var(--sans);font-size:22px;color:var(--oro)}
+  .menu details[open] summary::after{content:"–"}
+  .menu details a{font-family:var(--sans);font-size:15.5px;padding:9px 12px 9px 26px;opacity:.88}
+  .menu .piedino{margin-top:auto;padding:22px 26px 28px;font-size:14px;opacity:.8;border-top:1px solid rgba(201,164,92,.2)}
+  .menu .piedino a{color:var(--oro-chiaro);text-decoration:none}
+
+  /* ===== Apertura ===== */
+  .apertura{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:var(--avorio);padding:110px 0 90px;overflow:hidden;background:var(--blu)}
+  .sfondi{position:absolute;inset:0}
+  .sfondi div{position:absolute;inset:0;background:center/cover;opacity:0;transition:opacity 1.8s ease}
+  .sfondi div.on{opacity:1}
+  .ora-in-scena{position:absolute;z-index:1;left:24px;bottom:22px;margin:0;display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.04em;color:var(--avorio);background:rgba(15,33,64,.55);border:1px solid rgba(201,164,92,.45);border-radius:999px;padding:7px 16px 7px 12px;backdrop-filter:blur(6px)}
+  .ora-in-scena .punto{width:8px;height:8px;border-radius:50%;background:var(--oro)}
+  #scenaTesto{transition:opacity .5s}
+  .apertura::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,33,64,.78) 0%,rgba(20,42,78,.62) 45%,rgba(15,33,64,.92) 100%)}
+  .apertura .dentro{position:relative;z-index:1;max-width:900px;padding:0 24px}
+  .apertura .sigillo{width:clamp(120px,14vw,170px);margin:0 auto 20px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+  .apertura .nome{font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);letter-spacing:.36em;margin-bottom:6px;padding-left:.36em}
+  .apertura .slogan{font-size:14px;letter-spacing:.3em;color:var(--oro-chiaro);margin-bottom:28px;padding-left:.3em}
+  .apertura h1{font-size:clamp(36px,5vw,68px)}
+  .apertura .promessa{font-size:clamp(17px,1.6vw,20px);max-width:36em;margin:24px auto 36px;opacity:.92}
+  .apertura .azioni{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .apertura .scendi{position:absolute;z-index:1;bottom:26px;left:50%;transform:translateX(-50%);font-size:13px;letter-spacing:.08em;opacity:.7;text-decoration:none}
+  @media (prefers-reduced-motion:no-preference){
+    .sfondi div.on{animation:respira 9s ease-out both}
+    .ora-in-scena .punto{animation:pulsa 1.6s ease-in-out infinite}
+    .apertura .sigillo{animation:timbra .9s cubic-bezier(.3,1.5,.5,1) .2s both}
+    .apertura .nome,.apertura .slogan,.apertura h1,.apertura .promessa,.apertura .azioni{animation:sale .9s ease .7s both}
+  }
+  @keyframes respira{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+  @keyframes pulsa{50%{opacity:.25}}
+  @keyframes timbra{from{opacity:0;transform:scale(1.7) rotate(-12deg)}to{opacity:1;transform:none}}
+  @keyframes sale{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  /* ===== Il motto ===== */
+  .motto{background:var(--avorio);text-align:center;padding:120px 0 100px}
+  .motto .grande{font-family:var(--serif);font-size:clamp(34px,5vw,64px);line-height:1.12;max-width:16em;margin:0 auto}
+  .motto .grande i{color:var(--smeraldo)}
+  .motto .riga{width:90px;height:1px;background:var(--oro);margin:34px auto}
+  .tre{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;text-align:left;border-top:1px solid var(--perla)}
+  .tre div{padding:30px 30px 0;border-right:1px solid var(--perla)}
+  .tre div:last-child{border-right:0}
+  .tre h3{font-size:25px;margin-bottom:10px;color:var(--blu)}
+  .tre p{color:var(--grigio);margin:0}
+
+  /* ===== Eventi (schede con foto) ===== */
+  .testa{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+  .eventi .griglia{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .scheda{position:relative;border:0;padding:0;text-align:left;cursor:pointer;border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:var(--blu);color:var(--avorio);isolation:isolate}
+  .scheda img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+  .scheda::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,33,64,0) 35%,rgba(15,33,64,.92) 100%)}
+  .scheda:hover img{transform:scale(1.05)}
+  .scheda .testo{position:absolute;left:0;right:0;bottom:0;padding:24px}
+  .scheda h3{font-size:30px}
+  .scheda p{font-size:15px;opacity:.85;margin:6px 0 14px}
+  .scheda .apri{font-size:14px;color:var(--oro-chiaro);border-bottom:1px solid currentColor;padding-bottom:2px}
+  .altre{margin-top:46px}
+  .altre h3{font-size:24px;margin-bottom:16px}
+  .chip{display:inline-block;margin:0 8px 10px 0;padding:9px 16px;border:1px solid #c9c2b2;border-radius:999px;background:#fbf8f2;cursor:pointer;font-size:15px}
+  .chip:hover{border-color:var(--oro);background:#fff}
+
+  /* Finestra scheda evento */
+  dialog{border:0;padding:0;border-radius:14px;width:min(860px,94vw);max-height:90vh;background:var(--avorio);color:var(--inchiostro);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  dialog::backdrop{background:rgba(8,16,32,.65)}
+  .dlg{display:grid;grid-template-columns:.9fr 1.1fr;max-height:90vh}
+  .dlg .img{background:center/cover var(--blu);min-height:280px}
+  .dlg .corpo{padding:34px 34px 30px;overflow-y:auto}
+  .dlg h3{font-size:36px;color:var(--blu)}
+  .dlg .frase{color:var(--grigio);margin:8px 0 20px}
+  .dlg h4{font-family:var(--sans);font-weight:500;font-size:15px;color:var(--smeraldo);margin:20px 0 8px}
+  .dlg ul{margin:0;padding-left:18px}
+  .dlg li{margin-bottom:5px}
+  .dlg li::marker{color:var(--oro)}
+  .dlg ol.scal{list-style:none;padding:0;margin:0;border-left:1px solid var(--oro)}
+  .dlg ol.scal li{padding:0 0 8px 16px;position:relative}
+  .dlg ol.scal li::before{content:"";position:absolute;left:-4px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--oro)}
+  .dlg ol.scal b{font-weight:500;color:var(--blu);margin-right:6px}
+  .dlg .consiglio{margin-top:22px;padding:16px 18px;background:#fff;border-left:3px solid var(--oro);border-radius:6px;font-size:15.5px}
+  .dlg .azioni{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+  .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(246,241,231,.92);cursor:pointer;font-size:20px;z-index:2}
+
+  .corto{display:none}
+  @media(max-width:760px){.lungo{display:none}.corto{display:inline}}
+  /* ===== Percorso + videochiamata ===== */
+  .percorso .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+  .passi{list-style:none;margin:36px 0 0;padding:0;counter-reset:p}
+  .passi li{counter-increment:p;display:grid;grid-template-columns:58px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid rgba(201,164,92,.28)}
+  .passi li::before{content:counter(p);font-family:var(--serif);font-style:italic;font-size:38px;line-height:1;color:var(--oro)}
+  .passi h3{font-size:23px;margin-bottom:4px}
+  .passi p{margin:0;opacity:.8;font-size:15.5px}
+  .prenota{position:sticky;top:96px;background:var(--avorio);color:var(--inchiostro);border-radius:14px;overflow:hidden}
+  .prenota .alto{background:url("foto/1513128034602-7814ccaddd4e.jpg") center/cover;height:170px;position:relative}
+  .prenota .alto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,42,78,.1),rgba(20,42,78,.75))}
+  .prenota .alto span{position:absolute;z-index:1;left:26px;bottom:18px;color:var(--avorio);font-family:var(--serif);font-size:28px}
+  .prenota form{padding:24px 26px 28px;display:grid;gap:14px}
+  .prenota .info{font-size:15px;color:var(--grigio);margin:0}
+
+  /* ===== Galleria ===== */
+  .galleria .muro{columns:3 280px;column-gap:14px}
+  .galleria figure{margin:0 0 14px;break-inside:avoid;position:relative;border-radius:8px;overflow:hidden}
+  .galleria figcaption{position:absolute;left:12px;bottom:12px;background:rgba(15,33,64,.8);color:var(--avorio);font-size:13px;padding:5px 11px;border-radius:999px}
+  .nota-prova{font-size:13.5px;color:var(--grigio);margin-top:14px}
+
+  /* ===== Pacchetti ===== */
+  .tris{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--perla);border-radius:12px;overflow:hidden;background:#fbf8f2;margin-top:46px}
+  .pacco{padding:36px 30px;border-right:1px solid var(--perla);display:flex;flex-direction:column}
+  .pacco:last-child{border-right:0;background:var(--blu);color:var(--avorio)}
+  .pacco h3{font-size:31px}
+  .pacco .per{font-size:15px;color:var(--smeraldo);margin:6px 0 20px}
+  .pacco:last-child .per{color:var(--oro-chiaro)}
+  .pacco ul{margin:0 0 24px;padding:0 0 0 18px;font-size:15.5px}
+  .pacco li{margin-bottom:8px}
+  .pacco li::marker{color:var(--oro)}
+  .pacco .btn{margin-top:auto;align-self:flex-start}
+  .pacco:not(:last-child) .btn{background:var(--blu);color:var(--avorio)}
+
+  /* ===== Chi siamo ===== */
+  .chi{background:#fbf8f2;border-top:1px solid var(--perla);border-bottom:1px solid var(--perla)}
+  .chi-testa{text-align:center;margin-bottom:34px}
+  .chi-testa img{width:92px;margin:0 auto 14px}
+  .chi-testa .sotto{margin:14px auto 0}
+  .schede-chi{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 auto 44px;padding:6px;background:#fff;border:1px solid var(--perla);border-radius:999px;width:fit-content;max-width:100%}
+  .schede-chi button{border:0;background:none;border-radius:999px;padding:11px 20px;cursor:pointer;font-size:15px;color:var(--grigio)}
+  .schede-chi button:hover{color:var(--blu)}
+  .schede-chi button[aria-selected=true]{background:var(--blu);color:var(--avorio)}
+  .racconto h3{font-size:clamp(28px,3.4vw,40px);text-align:center;margin-bottom:28px;color:var(--blu)}
+  .avanti{display:flex;margin:10px auto 0;width:fit-content}
+  .valori h4{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--blu);margin:0 0 8px}
+  .media{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:230px 230px;gap:14px}
+  .media figure{margin:0;border-radius:12px;background:var(--blu);color:var(--avorio);position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(201,164,92,.4)}
+  .media figure:first-child{grid-row:span 2}
+  .media figure:nth-child(4){grid-column:span 2}
+  .media figcaption{position:absolute;left:16px;bottom:14px;font-size:14px;opacity:.9}
+  .media figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:20px}
+  .play{width:74px;height:74px;border-radius:50%;border:2px solid var(--oro);position:relative}
+  .play::after{content:"";position:absolute;left:29px;top:22px;border-left:22px solid var(--oro);border-top:15px solid transparent;border-bottom:15px solid transparent}
+  .iniziale.grande{width:110px;height:110px;font-size:56px}
+  .racconto{max-width:720px;margin:0 auto}
+  .racconto h2{text-align:center;margin-bottom:34px}
+  .racconto p{font-size:18px;line-height:1.75;color:#2b3345}
+  .racconto .attacco{font-family:var(--serif);font-size:clamp(22px,2.4vw,27px);line-height:1.45;color:var(--blu)}
+  .racconto blockquote{margin:34px 0;padding:6px 0 6px 26px;border-left:2px solid var(--oro);font-family:var(--serif);font-style:italic;font-size:clamp(23px,2.6vw,30px);line-height:1.35;color:var(--blu)}
+  .valori{display:grid;grid-template-columns:repeat(3,1fr);margin:70px 0 0;border-top:1px solid var(--perla)}
+  .valori div{padding:28px 28px 0;border-right:1px solid var(--perla)}
+  .valori div:last-child{border-right:0}
+  .valori h3{font-size:26px;color:var(--blu);margin-bottom:8px}
+  .valori p{color:var(--grigio);margin:0}
+  .fondatori{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px;margin:70px auto 0;max-width:860px}
+  .fondatore{display:flex;align-items:center;gap:18px}
+  .fondatore:last-child{flex-direction:row-reverse;text-align:right}
+  .iniziale{flex:none;width:96px;height:96px;border-radius:50%;background:var(--blu);color:var(--oro-chiaro);display:grid;place-items:center;font-family:var(--serif);font-size:48px;border:2px solid var(--oro)}
+  .fondatore b{display:block;font-family:var(--serif);font-weight:400;font-size:25px;color:var(--blu)}
+  .fondatore span{display:block;font-size:15px;color:var(--grigio)}
+  .unione img{width:110px}
+  .firma-storia{text-align:center;color:var(--grigio);font-style:italic;margin:26px auto 0;max-width:34em}
+  /* ===== Lavora con noi ===== */
+  .lavora .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .ruoli{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+  .ruoli div{background:rgba(246,241,231,.06);border:1px solid rgba(201,164,92,.3);border-radius:10px;padding:16px 18px}
+  .ruoli b{display:block;font-weight:500;color:var(--oro-chiaro)}
+  .ruoli span{font-size:14.5px;opacity:.82}
+  .lavora .foto{border-radius:12px;aspect-ratio:1;background:url("foto/1529651737248-dad5e287768e.jpg") center/cover}
+
+  /* ===== Modulo ===== */
+  .racconta .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+  .racconta .contatti{margin-top:30px;line-height:2.1}
+  .racconta .contatti a{color:var(--oro-chiaro);text-decoration:none}
+  form.modulo{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;background:var(--avorio);color:var(--inchiostro);border-radius:14px;padding:32px}
+  .pieno{grid-column:1/-1}
+  label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+  input,select,textarea{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1px solid #c9c4b8;border-radius:8px;background:#fff;color:var(--inchiostro);width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--oro);outline-offset:0;border-color:var(--oro)}
+  textarea{min-height:110px;resize:vertical}
+  .consenso{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:14px}
+  .consenso input{margin-top:3px;width:18px;height:18px;flex:none}
+  .esito{grid-column:1/-1;margin:0;font-size:15px;color:var(--smeraldo);min-height:1.2em}
+
+  /* ===== Piede ===== */
+  footer{background:var(--blu-3);color:rgba(246,241,231,.78);font-size:15px;padding:80px 0 34px}
+  footer .alto{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(201,164,92,.25)}
+  footer .firma img{width:120px;margin-bottom:16px}
+  footer .firma .nome{font-family:var(--serif);font-size:24px;color:var(--avorio)}
+  footer .firma p{margin:8px 0 0;color:var(--oro-chiaro);font-family:var(--serif);font-style:italic;font-size:18px}
+  footer h4{font-family:var(--sans);font-weight:500;font-size:15px;color:var(--avorio);margin:0 0 14px}
+  footer ul{list-style:none;margin:0;padding:0;line-height:2}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--oro-chiaro)}
+  footer .basso{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding-top:24px;font-size:13px;opacity:.75}
+
+  /* ===== Barra scorciatoie (in basso) ===== */
+  .dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;gap:2px;background:rgba(15,33,64,.96);border:1px solid rgba(201,164,92,.45);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.35);color:var(--avorio)}
+  .dock a,.dock button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;white-space:nowrap;padding:7px 10px;border:0;background:none;border-radius:999px;text-decoration:none;font-size:11.5px;cursor:pointer;color:inherit}
+  .dock a:hover,.dock button:hover{background:rgba(246,241,231,.08);color:var(--oro-chiaro)}
+  .dock svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
+  .dock .prim{background:var(--oro);color:var(--blu)}
+  .dock .prim:hover{background:var(--oro-chiaro);color:var(--blu)}
+  .lingue{position:fixed;z-index:55;bottom:calc(var(--dock) + 18px);left:50%;transform:translateX(-50%);background:var(--avorio);border-radius:14px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:none;grid-template-columns:repeat(3,1fr);gap:6px;width:min(360px,92vw)}
+  .lingue.aperto{display:grid}
+  .lingue button{border:1px solid var(--perla);background:#fff;border-radius:8px;padding:9px 6px;cursor:pointer;font-size:14px}
+  .lingue button:hover,.lingue button.attiva{border-color:var(--oro);background:#fbf3e0}
+  .tit-lingue{grid-column:1/-1;margin:0 0 6px;font-family:var(--serif);font-size:19px;color:var(--blu);text-align:center}
+  .persone{grid-template-columns:1fr}
+  .persone a{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--perla);background:#fff;border-radius:8px;padding:12px 14px;text-decoration:none;color:var(--inchiostro)}
+  .persone a:hover{border-color:var(--oro)}
+  .persone a span{color:var(--smeraldo)}
+  .persone p{margin:0 0 4px;font-size:13px;color:var(--grigio)}
+  /* nasconde la barra di Google Traduttore */
+  .goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt{display:none!important}
+  body{top:0!important}
+
+  /* ===== Tablet e telefono ===== */
+  @media (max-width:980px){
+    .eventi .griglia{grid-template-columns:1fr 1fr}
+    .percorso .wrap,.lavora .wrap,.racconta .wrap{grid-template-columns:1fr;gap:44px}
+    .prenota{position:static}
+    .tris{grid-template-columns:1fr}
+    .pacco{border-right:0;border-bottom:1px solid var(--perla)}
+    footer .alto{grid-template-columns:1fr 1fr}
+    .dlg{grid-template-columns:1fr}
+    .dlg .img{min-height:200px}
+  }
+  @media (max-width:720px){
+    body{font-size:16px}
+    section{padding:80px 0}
+    .barra .logo span,.barra .destra .btn{display:none}
+    .barra .hamb .parola{display:none}
+    .ora-in-scena{left:50%;transform:translateX(-50%);bottom:auto;top:84px;font-size:12.5px;white-space:nowrap}
+    .apertura .scendi{display:none}
+    .tre{grid-template-columns:1fr}
+    .tre div{border-right:0;border-bottom:1px solid var(--perla);padding:24px 4px}
+    .eventi .griglia{grid-template-columns:1fr}
+    .scheda{aspect-ratio:5/4}
+    form.modulo{grid-template-columns:1fr;padding:22px}
+    .ruoli,.valori{grid-template-columns:1fr}
+    .schede-chi{border-radius:14px;width:100%}
+    .schede-chi button{flex:1 1 45%;padding:10px 8px;font-size:14px}
+    .media{grid-template-columns:1fr 1fr;grid-template-rows:200px 170px 170px}
+    .media figure:first-child{grid-column:span 2;grid-row:auto}
+    .valori div{border-right:0;border-bottom:1px solid var(--perla);padding:22px 4px}
+    .fondatori{grid-template-columns:1fr;justify-items:center;text-align:center}
+    .fondatore,.fondatore:last-child{flex-direction:column;text-align:center}
+    .unione{order:-1}
+    .racconto p{font-size:17px}
+    footer .alto{grid-template-columns:1fr}
+    .dock{left:8px;right:8px;transform:none;justify-content:space-between;border-radius:18px}
+    .dock a,.dock button{min-width:0;flex:1;padding:7px 1px;font-size:9.5px}
+    .dock svg{width:19px;height:19px}
+    .dlg .corpo{padding:26px 22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Barra in alto ===== -->
+<header class="barra" id="barra">
+  <div class="wrap">
+    <button class="hamb" id="apriMenu" aria-expanded="false" aria-controls="menu">
+      <span class="linee" aria-hidden="true"><i></i><i></i><i></i></span><span class="parola">Menu</span>
+    </button>
+    <a class="logo" href="#inizio" aria-label="Torna all'inizio"><img src="marchio/sigillo-su-blu.svg" alt=""><span data-nome>Suprema Event</span></a>
+    <div class="destra"><a class="btn btn-oro" href="#percorso"><span class="lungo">Un caffè con noi, a distanza</span><span class="corto">Un caffè con noi</span></a></div>
+  </div>
+</header>
+
+<!-- ===== Menu a sinistra ===== -->
+<div class="velo" id="velo"></div>
+<aside class="menu" id="menu" aria-label="Menu principale" aria-hidden="true">
+  <div class="capo">
+    <img src="marchio/sigillo-su-blu.svg" alt="Sigillo A&amp;G">
+    <button class="chiudi" id="chiudiMenu" aria-label="Chiudi il menu">×</button>
+  </div>
+  <nav>
+    <a href="#inizio">Inizio</a>
+    <a href="#motto">La nostra promessa</a>
+    <details class="sub">
+      <summary>Chi siamo</summary>
+      <a href="#chi-storia">La nostra storia</a>
+      <a href="#chi-nascita">Perché è nata Suprema Event</a>
+      <a href="#chi-fondatori">I fondatori</a>
+      <a href="#chi-media">Foto e video</a>
+    </details>
+    <a href="#eventi">Eventi e idee</a>
+    <a href="#percorso">Un caffè con noi</a>
+    <a href="#galleria">Eventi realizzati</a>
+    <a href="#pacchetti">Pacchetti</a>
+    <a href="#lavora">Lavora con noi</a>
+    <a href="#racconta">Richiedi un preventivo</a>
+    <details>
+      <summary>Area documenti</summary>
+      <a href="documenti/index.html#primo-contatto">Scheda primo contatto</a>
+      <a href="documenti/index.html#briefing">Briefing evento</a>
+      <a href="documenti/index.html#preventivo">Preventivo</a>
+      <a href="documenti/index.html#scaletta">Scaletta del giorno</a>
+      <a href="documenti/index.html#fornitori">Checklist fornitori</a>
+      <a href="documenti/index.html#ricevuta">Ricevuta di pagamento</a>
+    </details>
+  </nav>
+  <div class="piedino">
+    Giuliano Caratelli · <a href="tel:+393474429091">+39 347 442 9091</a><br>
+    Alba Galeotti · <a href="tel:+393880640372">+39 388 064 0372</a><br>
+    <a href="mailto:eventi@supremaofficial.com">eventi@supremaofficial.com</a>
+  </div>
+</aside>
+
+<main>
+  <!-- ===== Apertura ===== -->
+  <section class="apertura" id="inizio">
+    <div class="sfondi" id="sfondi" aria-hidden="true"></div>
+    <p class="ora-in-scena" id="oraInScena" aria-live="off"><span class="punto"></span><span id="scenaTesto">Il vostro event planner al lavoro</span></p>
+    <div class="dentro">
+      <img class="sigillo" src="marchio/sigillo-su-blu.svg" alt="Sigillo A&amp;G di Suprema Event">
+      <div class="nome" data-nome-maiusc>SUPREMA EVENT</div>
+      <div class="slogan">Dall'aperitivo al matrimonio</div>
+      <h1>Voi vi godete la festa.<br>Al resto pensiamo noi.</h1>
+      <p class="promessa">Un event planner dedicato vi segue dal primo incontro all'ultimo ospite, ed è con voi anche il giorno dell'evento. La scaletta, i fornitori e gli imprevisti sono affar nostro.</p>
+      <div class="azioni">
+        <a class="btn btn-oro" href="#racconta">Raccontaci la tua festa</a>
+        <a class="btn btn-filo" href="#percorso">Prendiamo un caffè, a distanza</a>
+      </div>
+    </div>
+    <a class="scendi" href="#motto">Scopri come lavoriamo</a>
+  </section>
+
+  <!-- ===== La promessa ===== -->
+  <section class="motto" id="motto">
+    <div class="wrap">
+      <p class="grande">Il giorno della vostra festa avete un solo compito: <i>godervela</i>.</p>
+      <div class="riga"></div>
+      <p class="sotto" style="margin:0 auto">È la nostra promessa, e il motivo per cui esistiamo.</p>
+      <div class="tre">
+        <div><h3>Un event planner tutto per voi</h3><p>Dal primo messaggio avete un referente con nome e numero. Non vi rimbalziamo tra uffici e fornitori.</p></div>
+        <div><h3>Presente il giorno dell'evento</h3><p>Il vostro event planner è sul posto dall'allestimento all'ultimo ospite, e risolve gli imprevisti prima che ve ne accorgiate.</p></div>
+        <div><h3>La scaletta la gestiamo noi</h3><p>Orari, ingressi, musica, torta, brindisi: tutto scorre secondo i tempi. Voi non guardate mai l'orologio.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Chi siamo (schede) ===== -->
+  <section class="chi" id="chi">
+    <div class="wrap">
+      <div class="chi-testa">
+        <img src="marchio/sigillo-su-avorio.svg" alt="">
+        <h2>Chi siamo</h2>
+        <p class="sotto">Prima di raccontarci la vostra festa, è giusto che sappiate chi siamo noi.</p>
+      </div>
+      <div class="schede-chi" role="tablist" aria-label="Chi siamo">
+        <button role="tab" id="t-chi-storia" aria-controls="chi-storia" aria-selected="true">La nostra storia</button>
+        <button role="tab" id="t-chi-nascita" aria-controls="chi-nascita" aria-selected="false">Perché è nata <span data-nome>Suprema Event</span></button>
+        <button role="tab" id="t-chi-fondatori" aria-controls="chi-fondatori" aria-selected="false">I fondatori</button>
+        <button role="tab" id="t-chi-media" aria-controls="chi-media" aria-selected="false">Foto e video</button>
+      </div>
+
+      <div class="pannello" role="tabpanel" id="chi-storia" aria-labelledby="t-chi-storia">
+        <div class="racconto">
+          <h3>Due persone, la stessa idea di festa</h3>
+          <p class="attacco">Ci sono persone che a una festa guardano la pista. E persone che guardano tutto il resto: le luci, i tempi, il bicchiere vuoto in fondo alla sala, la nonna che cerca una sedia.</p>
+          <p>Giuliano e Alba sono di quelle che guardano tutto il resto. Quando le loro strade si sono incrociate, si sono riconosciuti subito: la stessa passione per gli eventi, lo stesso modo di lavorare. Ascoltare prima di proporre. Curare ogni dettaglio come se la festa fosse la propria. Esserci fino all'ultimo ospite.</p>
+          <p>Non è stata un'idea nata a tavolino. È nata parlando di feste: di quelle riuscite, e di quelle che potevano esserlo. Più ne parlavano, più diventava chiaro che da soli avrebbero fatto bene, ma insieme avrebbero fatto qualcosa di speciale.</p>
+          <blockquote>Due persone, una sola promessa: prendersi cura del giorno degli altri come fosse il proprio.</blockquote>
+          <button class="btn btn-verde avanti" data-vai="chi-nascita">Leggi perché è nata <span data-nome>Suprema Event</span></button>
+        </div>
+      </div>
+
+      <div class="pannello" role="tabpanel" id="chi-nascita" aria-labelledby="t-chi-nascita" hidden>
+        <div class="racconto">
+          <h3>Perché è nata <span data-nome>Suprema Event</span></h3>
+          <p class="attacco">Giuliano e Alba avevano visto entrambi la stessa cosa, troppe volte.</p>
+          <p>Persone che nel giorno più importante della loro vita passano le ore a guardare l'orologio. Una madre che al matrimonio della figlia corre in cucina a controllare il catering. Un festeggiato che rincorre il fotografo invece di abbracciare gli amici. Feste bellissime, vissute a metà.</p>
+          <p>Da lì è nata la decisione di unire le forze. Mettere insieme passione, creatività e metodo, e costruire un servizio per tutti: per l'aperitivo tra amici come per il matrimonio. Con un event planner accanto dal primo incontro fino all'ultimo ospite, anche il giorno della festa.</p>
+          <blockquote>Che ognuno possa vivere la propria festa per intero, dal primo brindisi all'ultimo abbraccio, senza la paura della scaletta.</blockquote>
+          <p>Così è nata <span data-nome>Suprema Event</span>. Non per organizzare eventi, ma per restituire alle persone il loro giorno.</p>
+        </div>
+        <div class="valori">
+          <div><h4>Passione</h4><p>Amiamo le feste ben fatte. Si vede nei dettagli che nessuno nota, perché funzionano.</p></div>
+          <div><h4>Creazione</h4><p>Ogni evento nasce su misura, dal vostro racconto. Non esiste un modello da copiare.</p></div>
+          <div><h4>Professionalità</h4><p>Percorsi di formazione completati e collaborazioni scelte con cura, per far riuscire ogni evento al meglio.</p></div>
+        </div>
+      </div>
+
+      <div class="pannello" role="tabpanel" id="chi-fondatori" aria-labelledby="t-chi-fondatori" hidden>
+        <div class="fondatori">
+          <div class="fondatore">
+            <div class="iniziale" aria-hidden="true">G</div>
+            <div><b>Giuliano Caratelli</b><span>Socio fondatore</span><span>+39 347 442 9091</span></div>
+          </div>
+          <div class="unione" aria-hidden="true"><img src="marchio/sigillo-su-avorio.svg" alt=""></div>
+          <div class="fondatore">
+            <div class="iniziale" aria-hidden="true">A</div>
+            <div><b>Alba Galeotti</b><span>Socia fondatrice</span><span>+39 388 064 0372</span></div>
+          </div>
+        </div>
+        <p class="firma-storia">Dalla loro unione è nato il Sigillo A&amp;G: le due iniziali intrecciate, come le due metà di ogni festa riuscita.</p>
+      </div>
+
+      <div class="pannello" role="tabpanel" id="chi-media" aria-labelledby="t-chi-media" hidden>
+        <div class="media">
+          <figure class="video"><div class="play" aria-hidden="true"></div><figcaption><b>Video di presentazione</b>Giuliano e Alba si raccontano</figcaption></figure>
+          <figure><div class="iniziale grande" aria-hidden="true">G</div><figcaption><b>Giuliano Caratelli</b>Foto personale</figcaption></figure>
+          <figure><div class="iniziale grande" aria-hidden="true">A</div><figcaption><b>Alba Galeotti</b>Foto personale</figcaption></figure>
+          <figure class="video"><div class="play" aria-hidden="true"></div><figcaption><b>Dietro le quinte</b>Un giorno di lavoro a una festa</figcaption></figure>
+        </div>
+        <p class="nota-prova">Spazi pronti per le vostre foto e i video di presentazione: li inseriamo appena ce li mandate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Eventi e idee ===== -->
+  <section class="eventi" id="eventi">
+    <div class="wrap">
+      <div class="testa">
+        <h2>Ogni festa ha la sua idea</h2>
+        <p class="sotto" style="margin:0">Aprite una scheda: vi mostriamo come impostiamo quell'evento, con idee, una scaletta tipo e un consiglio dell'event planner.</p>
+      </div>
+      <div class="griglia" id="griglia"></div>
+      <div class="altre">
+        <h3>Altre occasioni che organizziamo</h3>
+        <div id="chips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Percorso e videochiamata ===== -->
+  <section class="percorso scuro" id="percorso">
+    <div class="wrap">
+      <div>
+        <h2>Prima un caffè a distanza, poi ci incontriamo</h2>
+        <p class="sotto">Si comincia comodi da casa, senza impegno. Quando l'idea prende forma, ci vediamo di persona.</p>
+        <ol class="passi">
+          <li><div><h3>Un caffè su Google Meet</h3><p>Venti minuti gratuiti, ognuno con la sua tazzina, per conoscerci e capire che festa avete in mente.</p></div></li>
+          <li><div><h3>Incontro e briefing</h3><p>Ci vediamo di persona o in sopralluogo: stile, ospiti, budget, gusti e cose da evitare.</p></div></li>
+          <li><div><h3>Proposta e preventivo</h3><p>Idea completa con location, fornitori e costi voce per voce. Nessuna sorpresa.</p></div></li>
+          <li><div><h3>Organizzazione</h3><p>Il vostro event planner prenota, coordina e vi aggiorna a ogni passo.</p></div></li>
+          <li><div><h3>Il giorno della festa</h3><p>Siamo con voi dall'inizio alla fine. Voi brindate, noi teniamo i tempi.</p></div></li>
+        </ol>
+      </div>
+      <div class="prenota">
+        <div class="alto"><span>Il vostro primo caffè con noi</span></div>
+        <form id="formMeet" novalidate>
+          <p class="info">Scegliete giorno e fascia oraria. Vi mandiamo il link di Google Meet per email.</p>
+          <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Giorno preferito<input type="date" name="giorno" required></label>
+          <label>Fascia oraria
+            <select name="ora"><option>Mattina (10–13)</option><option>Pomeriggio (14–18)</option><option>Sera (18–20)</option></select>
+          </label>
+          <button class="btn btn-verde" type="submit">Scegliete il momento</button>
+          <p class="esito" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Galleria ===== -->
+  <section class="galleria" id="galleria">
+    <div class="wrap">
+      <div class="testa">
+        <h2>I nostri eventi</h2>
+        <p class="sotto" style="margin:0">Atmosfere, tavole, brindisi e balli: uno sguardo a come vestiamo una festa.</p>
+      </div>
+      <div class="muro" id="muro"></div>
+      <p class="nota-prova">Foto dimostrative: saranno sostituite con le foto degli eventi realizzati.</p>
+    </div>
+  </section>
+
+  <!-- ===== Pacchetti ===== -->
+  <section class="pacchetti" id="pacchetti" style="padding-top:0">
+    <div class="wrap">
+      <h2>Tre modi di lavorare insieme</h2>
+      <p class="sotto">In tutti e tre c'è il vostro event planner, anche il giorno della festa. Il preventivo arriva dopo il briefing, su quello che vi serve davvero.</p>
+      <div class="tris">
+        <div class="pacco"><h3>Essenziale</h3><div class="per">Aperitivi e feste piccole</div>
+          <ul><li>Scelta della location</li><li>Catering e bevande</li><li>Allestimento semplice</li><li>Event planner presente il giorno della festa</li></ul>
+          <a class="btn" href="#racconta">Chiedi un preventivo</a></div>
+        <div class="pacco"><h3>Signature</h3><div class="per">Compleanni, feste ed eventi aziendali</div>
+          <ul><li>Tutto l'Essenziale</li><li>Progetto di allestimento e fiori</li><li>Musica, foto e video</li><li>Inviti e grafica coordinati</li></ul>
+          <a class="btn" href="#racconta">Chiedi un preventivo</a></div>
+        <div class="pacco"><h3>Sigillo d'oro</h3><div class="per">Matrimoni e gala</div>
+          <ul><li>Tutto il Signature</li><li>Regia completa dell'evento</li><li>Gestione di tutti i fornitori</li><li>Prove, sopralluoghi e scaletta minuto per minuto</li></ul>
+          <a class="btn btn-oro" href="#racconta">Chiedi un preventivo</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Lavora con noi ===== -->
+  <section class="lavora scuro" id="lavora">
+    <div class="wrap">
+      <div>
+        <h2>Lavora con noi</h2>
+        <p class="sotto">Cerchiamo persone precise, gentili e appassionate di feste ben fatte. Scriveteci con il vostro profilo e il ruolo che vi interessa.</p>
+        <div class="ruoli">
+          <div><b>Event planner</b><span>Segue i clienti dal briefing al giorno dell'evento.</span></div>
+          <div><b>Assistente di sala</b><span>Coordina accoglienza, tempi e fornitori sul posto.</span></div>
+          <div><b>Hostess e staff</b><span>Accoglienza ospiti, guardaroba, supporto.</span></div>
+          <div><b>Fornitori partner</b><span>Location, catering, fiori, musica, foto e video.</span></div>
+        </div>
+        <p style="margin-top:28px"><a class="btn btn-oro" href="mailto:eventi@supremaofficial.com?subject=Lavora%20con%20noi">Invia la tua candidatura</a></p>
+      </div>
+      <div class="foto" role="img" aria-label="Agenda di un event planner"></div>
+    </div>
+  </section>
+
+  <!-- ===== Richiesta preventivo ===== -->
+  <section class="racconta" id="racconta">
+    <div class="wrap">
+      <div>
+        <h2>Raccontaci la tua festa</h2>
+        <p class="sotto">Bastano due minuti. Vi richiamiamo entro un giorno lavorativo e vi presentiamo il vostro event planner.</p>
+        <div class="contatti">
+          Giuliano Caratelli · <a href="tel:+393474429091">+39 347 442 9091</a> · <a href="https://wa.me/393474429091">WhatsApp</a><br>
+          Alba Galeotti · <a href="tel:+393880640372">+39 388 064 0372</a> · <a href="https://wa.me/393880640372">WhatsApp</a><br>
+          <a href="mailto:eventi@supremaofficial.com">eventi@supremaofficial.com</a>
+        </div>
+      </div>
+      <form class="modulo" id="formPrev" novalidate>
+        <label>Che evento è?
+          <select name="tipo" id="tipoEvento" required><option value="">Scegli</option></select>
+        </label>
+        <label>Data (anche indicativa)<input type="date" name="data"></label>
+        <label>Quanti ospiti?<input type="number" name="ospiti" min="1" inputmode="numeric"></label>
+        <label>Città o zona<input name="zona" autocomplete="address-level2"></label>
+        <label class="pieno">Budget indicativo
+          <select name="budget"><option value="">Preferisco parlarne</option><option>Fino a 2.000 €</option><option>2.000 – 5.000 €</option><option>5.000 – 15.000 €</option><option>Oltre 15.000 €</option></select>
+        </label>
+        <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
+        <label>Telefono<input type="tel" name="telefono" autocomplete="tel"></label>
+        <label class="pieno">Email<input type="email" name="email" autocomplete="email" required></label>
+        <label class="pieno">Come immaginate la vostra festa?<textarea name="messaggio" placeholder="Stile, colori, atmosfera, cose che amate e cose da evitare"></textarea></label>
+        <label class="consenso pieno"><input type="checkbox" name="privacy" required> Ho letto l'informativa privacy e acconsento a essere ricontattato per questa richiesta.</label>
+        <button class="btn btn-verde" type="submit">Invia la richiesta</button>
+        <p class="esito" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Piede ===== -->
+<footer>
+  <div class="wrap">
+    <div class="alto">
+      <div class="firma">
+        <img src="marchio/sigillo-su-blu.svg" alt="">
+        <div class="nome" data-nome>Suprema Event</div>
+        <p>Voi vi godete la festa. Al resto pensiamo noi.</p>
+      </div>
+      <div>
+        <h4>Contatti</h4>
+        <ul>
+          <li>Giuliano Caratelli · <a href="tel:+393474429091">+39 347 442 9091</a> · <a href="https://wa.me/393474429091">WhatsApp</a></li>
+          <li>Alba Galeotti · <a href="tel:+393880640372">+39 388 064 0372</a> · <a href="https://wa.me/393880640372">WhatsApp</a></li>
+          <li><a href="mailto:eventi@supremaofficial.com">eventi@supremaofficial.com</a></li>
+          <li><a href="https://supremaofficial.com">supremaofficial.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Soci fondatori</h4>
+        <ul><li>Giuliano Caratelli</li><li>Alba Galeotti</li></ul>
+        <h4 style="margin-top:20px">Quando ci trovate</h4>
+        <ul><li>Incontri su appuntamento</li><li>Il giorno dell'evento: sempre con voi</li></ul>
+      </div>
+      <div>
+        <h4>Esplora</h4>
+        <ul>
+          <li><a href="#eventi">Eventi e idee</a></li>
+          <li><a href="#percorso">Un caffè con noi</a></li>
+          <li><a href="#pacchetti">Pacchetti</a></li>
+          <li><a href="#chi-storia">Chi siamo</a></li>
+          <li><a href="#lavora">Lavora con noi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="basso">
+      <span>© 2027 <span data-nome>Suprema Event</span> · un marchio Suprema · P. IVA da inserire</span>
+      <span><a href="#">Privacy</a> · <a href="#">Cookie</a></span>
+      <span>Testi e grafica realizzati con l'aiuto dell'intelligenza artificiale. Foto dimostrative da Unsplash.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Barra scorciatoie ===== -->
+<nav class="dock" aria-label="Scorciatoie">
+  <button type="button" id="dockMenu" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h16"/></svg>Menu</button>
+  <button type="button" class="sceltaContatto" data-modo="tel" aria-controls="chi-chiamo"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>Chiama</button>
+  <button type="button" class="sceltaContatto" data-modo="wa" aria-controls="chi-chiamo"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2 3.6 4 4.3"/></svg>WhatsApp</button>
+  <a href="#chi-storia"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c.5-3.5 3-5 6-5s5.5 1.5 6 5M14 14.5c2.8-.6 5.6.8 6.5 4.5"/></svg>Chi siamo</a>
+  <a href="#percorso"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/></svg>Video</a>
+  <button type="button" id="dockLingua" aria-controls="lingue" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="linguaAttiva">IT</span></button>
+  <a class="prim" href="#racconta"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M10 13h5M10 16h5"/></svg>Preventivo</a>
+</nav>
+<div class="lingue" id="lingue" role="dialog" aria-label="Suprema Language: scegli la lingua"></div>
+<div class="lingue persone" id="chi-chiamo" role="dialog" aria-label="Scegli chi contattare"></div>
+<div id="gt" style="display:none"></div>
+
+<!-- ===== Finestra scheda evento ===== -->
+<dialog id="dlg" aria-labelledby="dlgTitolo">
+  <button class="x" id="dlgX" aria-label="Chiudi la scheda">×</button>
+  <div class="dlg">
+    <div class="img" id="dlgImg"></div>
+    <div class="corpo">
+      <h3 id="dlgTitolo"></h3>
+      <p class="frase" id="dlgFrase"></p>
+      <h4>Idee per impostarla</h4><ul id="dlgIdee"></ul>
+      <h4>Scaletta tipo</h4><ol class="scal" id="dlgScal"></ol>
+      <div class="consiglio" id="dlgCons"></div>
+      <div class="azioni">
+        <a class="btn btn-verde" id="dlgPrev" href="#racconta">Voglio questa festa</a>
+        <a class="btn" style="border:1px solid #c9c2b2" href="#percorso">Prendiamo un caffè, a distanza</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ============ Il nome del marchio sta solo qui ============ */
+const NOME = "Suprema Event";
+document.querySelectorAll('[data-nome]').forEach(e => e.textContent = NOME);
+document.querySelectorAll('[data-nome-maiusc]').forEach(e => e.textContent = NOME.toUpperCase());
+document.title = NOME + " · Voi vi godete la festa, al resto pensiamo noi";
+
+const U = id => `foto/${id}.jpg`;
+
+/* ============ Eventi con idee e scaletta ============ */
+const EVENTI = [
+  {t:"Matrimoni", f:U("1595407753234-0882f1e77954"), s:"Dalla promessa al ricevimento: un giorno intero curato in ogni dettaglio.",
+   idee:["Tema e palette coordinati su inviti, fiori e tavoli","Cerimonia e ricevimento nella stessa location, per non far spostare gli ospiti","Tableau de mariage e segnaposto personalizzati","Angolo foto con luci calde e fondale di verde"],
+   sc:[["17:00","Cerimonia"],["18:00","Aperitivo in giardino"],["20:00","Cena servita"],["22:30","Taglio torta e primo ballo"],["23:00","Festa e open bar"]],
+   c:"Il giorno del matrimonio teniamo noi il telefono di tutti i fornitori: gli sposi non devono rispondere a nessuno."},
+  {t:"Aperitivi", f:U("1776530899794-aaaa3b9dd1a1"), s:"Inaugurazioni, brindisi e serate in terrazza, eleganti senza essere impegnative.",
+   idee:["Formula a buffet con finger food e bollicine","Musica dal vivo acustica o DJ set leggero","Luci a festone per terrazze e giardini","Benvenuto con cocktail firmato dal barman"],
+   sc:[["19:00","Arrivo ospiti e welcome drink"],["19:30","Buffet e musica"],["20:30","Brindisi o discorso"],["21:30","Chiusura"]],
+   c:"Per un aperitivo contate circa 8–10 bocconi a persona: meglio pochi tipi fatti bene che tanti assaggi."},
+  {t:"Compleanni", f:U("1631857455684-a54a2f03665f"), s:"Diciottesimi, cinquantesimi e feste a sorpresa, con il festeggiato al centro.",
+   idee:["Festa a tema scelta con il festeggiato","Torta scenografica e tavolo dei dolci","Video o slideshow di ricordi","Gadget o bomboniera con il nome del festeggiato"],
+   sc:[["20:00","Arrivo e aperitivo"],["20:45","Cena o buffet"],["22:30","Sorpresa e torta"],["23:00","Musica e balli"]],
+   c:"Per le feste a sorpresa coordiniamo noi l'arrivo del festeggiato con chi lo accompagna, minuto per minuto."},
+  {t:"Feste private", f:U("1781184307914-00ea8c9b3f6f"), s:"Anniversari, lauree, battesimi e comunioni, con l'atmosfera di casa e la cura di un ricevimento.",
+   idee:["Cena a tavola unica all'aperto","Fiori e candele per una sera intima","Menù pensato per bambini e adulti","Libro delle dediche per gli ospiti"],
+   sc:[["12:30","Arrivo e aperitivo"],["13:15","Pranzo"],["15:30","Torta e confetti"],["16:30","Saluti"]],
+   c:"Per battesimi e comunioni prevediamo sempre un angolo bimbi con animazione: i genitori si godono la festa."},
+  {t:"Eventi aziendali", f:U("1519167758481-83f550bb49b3"), s:"Cene di gala, lanci di prodotto, convention e feste di Natale aziendali.",
+   idee:["Allestimento con i colori del marchio","Accoglienza con accrediti e badge","Palco, microfoni e proiezioni","Foto e video per i social dell'azienda"],
+   sc:[["18:30","Accrediti"],["19:00","Interventi e presentazione"],["20:00","Cena"],["22:00","Premiazioni e musica"]],
+   c:"Per gli eventi aziendali prepariamo una scaletta tecnica a parte per regia, audio e luci."},
+  {t:"Gala e cerimonie", f:U("1648154164366-d067faecdc51"), s:"Serate eleganti, premiazioni ed eventi di beneficenza, con un servizio impeccabile.",
+   idee:["Dress code indicato sull'invito","Ingresso scenografico con luci calde e fiori bianchi","Orchestra o quartetto d'archi","Asta o raccolta fondi gestita sul posto"],
+   sc:[["19:30","Ingresso e photocall"],["20:15","Cena di gala"],["22:00","Cerimonia o premiazione"],["22:45","Ballo"]],
+   c:"Nei gala il servizio fa la differenza: un cameriere ogni 8–10 ospiti mantiene i tempi della cena."}
+];
+const ALTRE = [
+  ["Battesimo","Pranzo leggero, confettata e angolo bimbi. Colori tenui e fiori bianchi."],
+  ["Comunione e cresima","Ricevimento di giorno, buffet dei dolci e animazione per i ragazzi."],
+  ["Laurea","Aperitivo con brindisi, libro delle dediche e foto con la corona d'alloro."],
+  ["Anniversario","Cena intima con musica dal vivo e un video dei momenti più belli."],
+  ["Addio al nubilato o al celibato","Esperienza a sorpresa, cena e serata in un locale riservato."],
+  ["Baby shower","Merenda elegante, giochi tra amiche e tavolo dei regali."],
+  ["Festa a tema","Anni '20, notte bianca, giardino d'estate: allestimento e dress code coordinati."],
+  ["Capodanno","Cenone, countdown con spumante e musica fino a tardi."],
+  ["Inaugurazione","Taglio del nastro, aperitivo e foto per stampa e social."],
+  ["Team building","Attività di gruppo, pranzo e premiazione finale."],
+  ["Cena di Natale aziendale","Menù delle feste, scambio di auguri e piccolo omaggio per i dipendenti."],
+  ["Rinnovo delle promesse","Cerimonia simbolica, cena e il primo ballo, di nuovo."]
+];
+
+const $ = id => document.getElementById(id);
+const g = $('griglia');
+EVENTI.forEach((e,i) => {
+  const b = document.createElement('button');
+  b.className = 'scheda'; b.type = 'button';
+  b.innerHTML = `<img src="${e.f}" alt="" loading="lazy"><div class="testo"><h3>${e.t}</h3><p>${e.s}</p><span class="apri">Scopri come la impostiamo</span></div>`;
+  b.onclick = () => apriScheda(i);
+  g.appendChild(b);
+});
+ALTRE.forEach(([t,d]) => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.type = 'button'; b.textContent = t;
+  b.onclick = () => apriAltra(t,d);
+  $('chips').appendChild(b);
+});
+const sel = $('tipoEvento');
+[...EVENTI.map(e=>e.t), ...ALTRE.map(a=>a[0]), "Altro"].forEach(t => sel.add(new Option(t)));
+
+/* Finestra scheda */
+const dlg = $('dlg');
+function riempi(t, foto, frase, idee, sc, cons){
+  $('dlgTitolo').textContent = t; $('dlgFrase').textContent = frase;
+  $('dlgImg').style.backgroundImage = `url("${foto}")`;
+  $('dlgIdee').innerHTML = idee.map(x=>`<li>${x}</li>`).join('');
+  $('dlgScal').innerHTML = sc.map(([o,x])=>`<li><b>${o}</b>${x}</li>`).join('');
+  $('dlgScal').previousElementSibling.hidden = !sc.length;
+  $('dlgCons').innerHTML = `<b>Il consiglio dell'event planner.</b> ${cons}`;
+  $('dlgPrev').onclick = () => { dlg.close(); sel.value = t; };
+  dlg.showModal();
+}
+function apriScheda(i){ const e = EVENTI[i]; riempi(e.t, e.f, e.s, e.idee, e.sc, e.c); }
+function apriAltra(t,d){ riempi(t, U("1561593367-66c79c2294e6"), d, ["Ve la impostiamo su misura nel briefing","Scegliamo insieme location, stile e menù","Il vostro event planner è presente il giorno della festa"], [], "Raccontateci la vostra idea: anche una festa che non vedete in elenco la organizziamo con la stessa cura."); }
+$('dlgX').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* ============ Apertura: le scene di ogni festa ============ */
+const SCENE = [
+  ["1513128034602-7814ccaddd4e","Il vostro event planner al lavoro"],
+  ["1776530899794-aaaa3b9dd1a1","Stasera: aperitivo in terrazza"],
+  ["1631857455684-a54a2f03665f","Sabato: una festa di compleanno"],
+  ["1768508950719-4d76978fdf44","Giovedì: cena di gala aziendale"],
+  ["1640687997745-11fd29b470a5","Domenica: festa privata sotto le stelle"],
+  ["1583939003579-730e3918a45a","E poi, il matrimonio"]
+];
+$('sfondi').innerHTML = SCENE.map(([id],i) => `<div class="${i?'':'on'}" style="background-image:url('foto/${id}.jpg')"></div>`).join('');
+const piani = [...$('sfondi').children];
+let scena = 0;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+  piani[scena].classList.remove('on');
+  scena = (scena + 1) % SCENE.length;
+  piani[scena].classList.add('on');
+  const t = $('scenaTesto'); t.style.opacity = 0;
+  setTimeout(() => { t.textContent = SCENE[scena][1]; t.style.opacity = 1; }, 500);
+}, 5500);
+
+/* ============ Chi siamo: schede ============ */
+const schede = [...document.querySelectorAll('.schede-chi [role=tab]')];
+function apriChi(id, scorri){
+  schede.forEach(t => { const si = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', si); t.tabIndex = si ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !si; });
+  if (scorri) $('chi').scrollIntoView({behavior:'smooth'});
+}
+schede.forEach((t,i) => {
+  t.onclick = () => apriChi(t.getAttribute('aria-controls'));
+  t.onkeydown = e => { const k = {ArrowRight:1, ArrowLeft:-1}[e.key]; if (k){ const n = schede[(i+k+schede.length)%schede.length]; n.focus(); n.click(); } };
+});
+document.querySelectorAll('[data-vai]').forEach(b => b.onclick = () => apriChi(b.dataset.vai, true));
+const daHash = () => { const h = location.hash.slice(1); if (h.startsWith('chi-') && $(h)) apriChi(h, true); };
+addEventListener('hashchange', daHash); daHash();
+
+/* ============ Galleria ============ */
+const FOTO = [
+  ["1583939003579-730e3918a45a","Matrimonio"],["1519225421980-715cb0215aed","Ricevimento"],["1519671482749-fd09be7ccebf","Aperitivo"],
+  ["1768508950719-4d76978fdf44","Cena di gala"],["1640687997745-11fd29b470a5","Festa in terrazza"],["1527529482837-4698179dc6ce","Brindisi"],
+  ["1561593367-66c79c2294e6","Tavola all'aperto"],["1700514077430-3659e38eb5e7","Evento aziendale"],["1502635385003-ee1e6a1a742d","Allestimento"]
+];
+$('muro').innerHTML = FOTO.map(([id,c]) => `<figure><img src="foto/${id}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+
+/* ============ Menu a sinistra ============ */
+const menu = $('menu'), velo = $('velo'), apri = $('apriMenu');
+function menuAperto(si){
+  menu.classList.toggle('aperto', si); velo.classList.toggle('aperto', si);
+  menu.setAttribute('aria-hidden', !si); apri.setAttribute('aria-expanded', si);
+  if (si) $('chiudiMenu').focus();
+}
+apri.onclick = () => menuAperto(true);
+$('dockMenu').onclick = () => menuAperto(!menu.classList.contains('aperto'));
+$('chiudiMenu').onclick = velo.onclick = () => menuAperto(false);
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menuAperto(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ menuAperto(false); $('lingue').classList.remove('aperto'); $('chi-chiamo').classList.remove('aperto'); } });
+
+/* Chiama / WhatsApp: si sceglie la persona */
+const PERSONE = [["Giuliano Caratelli","393474429091","+39 347 442 9091"],["Alba Galeotti","393880640372","+39 388 064 0372"]];
+document.querySelectorAll('.sceltaContatto').forEach(b => b.onclick = () => {
+  const box = $('chi-chiamo'), modo = b.dataset.modo, gia = box.classList.contains('aperto') && box.dataset.modo === modo;
+  $('lingue').classList.remove('aperto');
+  box.dataset.modo = modo;
+  box.innerHTML = `<p>${modo === 'tel' ? 'Chi vuoi chiamare?' : 'A chi vuoi scrivere su WhatsApp?'}</p>` +
+    PERSONE.map(([n,num,vis]) => `<a href="${modo === 'tel' ? 'tel:+' + num : 'https://wa.me/' + num}">${n}<span>${vis}</span></a>`).join('');
+  box.classList.toggle('aperto', !gia);
+});
+
+/* Barra in alto che si riempie scorrendo */
+const barra = $('barra');
+const suScroll = () => barra.classList.toggle('piena', scrollY > 40);
+addEventListener('scroll', suScroll, {passive:true}); suScroll();
+
+/* ============ Lingue (Google Traduttore) ============ */
+const LINGUE = [["it","Italiano"],["en","English"],["fr","Français"],["de","Deutsch"],["es","Español"],["sq","Shqip"],["ro","Română"]];
+const attuale = (document.cookie.match(/googtrans=\/it\/(\w+)/)||[])[1] || 'it';
+$('linguaAttiva').textContent = attuale.toUpperCase();
+$('lingue').innerHTML = '<p class="tit-lingue">Suprema Language</p>' + LINGUE.map(([c,n]) => `<button type="button" data-l="${c}" class="${c===attuale?'attiva':''}">${n}</button>`).join('');
+$('dockLingua').onclick = () => { $('chi-chiamo').classList.remove('aperto'); const a = $('lingue').classList.toggle('aperto'); $('dockLingua').setAttribute('aria-expanded', a); };
+$('lingue').addEventListener('click', e => {
+  const l = e.target.dataset.l; if (!l) return;
+  const v = l === 'it' ? '' : `/it/${l}`;
+  const scad = l === 'it' ? ';expires=Thu, 01 Jan 1970 00:00:00 GMT' : '';
+  document.cookie = `googtrans=${v};path=/${scad}`;
+  document.cookie = `googtrans=${v};path=/;domain=${location.hostname}${scad}`;
+  location.reload();
+});
+if (attuale !== 'it') {
+  window.gtInit = () => new google.translate.TranslateElement({pageLanguage:'it', includedLanguages:LINGUE.map(l=>l[0]).join(','), autoDisplay:false}, 'gt');
+  const s = document.createElement('script'); s.src = 'https://translate.google.com/translate_a/element.js?cb=gtInit'; document.body.appendChild(s);
+}
+
+/* ============ Moduli (anteprima: non inviano ancora) ============ */
+function controlla(form, campi, ok){
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const es = form.querySelector('.esito');
+    const manca = campi.filter(n => { const c = form.elements[n]; return c.type === 'checkbox' ? !c.checked : !c.value.trim() || (c.type==='email' && !c.value.includes('@')); });
+    es.textContent = manca.length ? "Completate i campi obbligatori: " + manca.map(n => form.elements[n].closest('label').firstChild.textContent.trim()).join(', ') + "." : ok;
+  });
+}
+controlla($('formPrev'), ['tipo','nome','email','privacy'], "Richiesta pronta. In questa anteprima il modulo non invia ancora: lo collegheremo al CRM della X-DISK.");
+controlla($('formMeet'), ['nome','email','giorno'], "Prenotazione pronta. In anteprima non parte ancora: poi vi arriverà il link Google Meet per email.");
+</script>
+</body>
+</html>

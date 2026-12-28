@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Area documenti · Suprema Event</title>
+<meta name="claude:search" content="Area documenti riservata di un'agenzia di eventi: schede da compilare per primo contatto, briefing, preventivo con calcolo IVA, scaletta del giorno, checklist fornitori e ricevuta. Fogli con intestazione blu e oro e sigillo A&amp;G.">
+<link rel="icon" href="../marchio/icona.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--blu:#142A4E;--blu-3:#0F2140;--oro:#C9A45C;--oro-chiaro:#E6CB8B;--avorio:#F6F1E7;--smeraldo:#0F5A47;--perla:#D8D6D0;--inchiostro:#1A2233;--grigio:#4a5263;
+    --serif:"Bodoni Moda",Didot,"Bodoni 72",serif;--sans:Jost,"Avenir Next",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);font-size:15.5px;line-height:1.5;color:var(--inchiostro);background:#e9e5dc}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+  .app{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+
+  /* colonna a sinistra */
+  .lato{background:var(--blu-3);color:var(--avorio);padding:26px 18px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+  .lato .marchio{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin:0 6px 26px}
+  .lato .marchio img{width:52px}
+  .lato .marchio b{display:block;font-family:var(--serif);font-weight:400;font-size:20px}
+  .lato .marchio span{font-size:12.5px;opacity:.7}
+  .lato nav button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;color:inherit;padding:11px 12px;border-radius:8px;margin-bottom:2px}
+  .lato nav button:hover{background:rgba(246,241,231,.07)}
+  .lato nav button.attivo{background:rgba(201,164,92,.16);color:var(--oro-chiaro)}
+  .lato nav i{font-style:normal;font-family:var(--serif);font-style:italic;color:var(--oro);width:18px}
+  .lato .nota{margin-top:auto;font-size:12.5px;opacity:.7;padding:16px 8px 0;border-top:1px solid rgba(201,164,92,.25)}
+  .lato .nota a{color:var(--oro-chiaro)}
+
+  /* area di lavoro */
+  .lavoro{padding:26px 30px 60px}
+  .comandi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto 18px}
+  .comandi .titolo{font-family:var(--serif);font-size:26px}
+  .comandi .bot{display:flex;gap:8px;flex-wrap:wrap}
+  .b{border:1px solid #bdb6a6;background:#fff;border-radius:999px;padding:9px 18px}
+  .b:hover{border-color:var(--oro)}
+  .b.prim{background:var(--smeraldo);border-color:var(--smeraldo);color:var(--avorio)}
+  .stato{font-size:13px;color:var(--smeraldo);max-width:900px;margin:-8px auto 12px;min-height:1em}
+
+  /* il foglio */
+  .foglio{max-width:900px;margin:0 auto;background:var(--avorio);box-shadow:0 6px 30px rgba(0,0,0,.12);border-radius:4px;overflow:hidden}
+  .intest{background:var(--blu);color:var(--avorio);display:flex;align-items:center;gap:18px;padding:22px 34px;border-bottom:3px solid var(--oro)}
+  .intest img{width:74px}
+  .intest .n{font-family:var(--serif);font-size:24px;letter-spacing:.22em}
+  .intest .s{font-size:10px;letter-spacing:.34em;color:var(--oro)}
+  .intest .doc{margin-left:auto;text-align:right}
+  .intest .doc b{display:block;font-family:var(--serif);font-weight:400;font-size:20px}
+  .intest .doc span{font-size:12.5px;opacity:.8}
+  .corpo{padding:28px 34px 34px}
+  .sez{margin-bottom:26px}
+  .sez h3{font-family:var(--serif);font-weight:400;font-size:21px;color:var(--blu);margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--oro)}
+  .campi{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 16px}
+  .campi .lungo{grid-column:1/-1}
+  label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--grigio)}
+  input,select,textarea{font:inherit;font-size:15px;padding:9px 11px;border:1px solid #cfc9bc;border-radius:6px;background:#fff;color:var(--inchiostro);width:100%}
+  textarea{min-height:76px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--oro);outline-offset:0}
+  .spunte{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:4px}
+  .spunte label{flex-direction:row;align-items:center;gap:6px;font-weight:400;color:var(--inchiostro);font-size:14.5px}
+  .spunte input{width:16px;height:16px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th{text-align:left;font-weight:500;font-size:12.5px;color:var(--grigio);padding:6px 6px;border-bottom:1px solid var(--oro)}
+  td{padding:4px 4px;border-bottom:1px solid #e2ddd2;vertical-align:top}
+  td input,td select{padding:7px 8px;font-size:14.5px}
+  td.togli{width:34px}
+  td.togli button{border:0;background:none;color:var(--grigio);font-size:18px}
+  .aggiungi{margin-top:8px;border:1px dashed #bdb6a6;background:none;border-radius:6px;padding:7px 14px;font-size:14px}
+  .totali{margin-top:14px;margin-left:auto;width:min(320px,100%);font-size:15px}
+  .totali div{display:flex;justify-content:space-between;padding:4px 0}
+  .totali .tot{border-top:1px solid var(--oro);margin-top:4px;padding-top:8px;font-family:var(--serif);font-size:21px;color:var(--blu)}
+  .firme{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px}
+  .firme div{border-top:1px solid var(--inchiostro);padding-top:6px;font-size:13px;color:var(--grigio)}
+  .piede{border-top:1px solid var(--oro);margin:0 34px;padding:12px 0 22px;font-size:11.5px;color:var(--grigio);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  /* telefono */
+  .apriLato{display:none}
+  @media (max-width:860px){
+    .app{grid-template-columns:1fr}
+    .lato{position:fixed;inset:0 auto 0 0;width:84vw;z-index:20;transform:translateX(-102%);transition:transform .3s}
+    .lato.aperto{transform:none}
+    .apriLato{display:inline-flex}
+    .lavoro{padding:16px 12px 50px}
+    .campi{grid-template-columns:1fr}
+    .corpo{padding:20px 16px}
+    .intest{padding:16px;flex-wrap:wrap}
+    .intest .doc{margin-left:0;text-align:left;width:100%}
+    table,thead,tbody,tr,td{display:block}
+    thead{display:none}
+    tr{border:1px solid #e2ddd2;border-radius:6px;padding:6px;margin-bottom:8px}
+    td{border:0}
+  }
+
+  /* stampa / PDF */
+  @media print{
+    @page{size:A4;margin:12mm}
+    body{background:#fff}
+    .lato,.comandi,.stato,.aggiungi,td.togli,.apriLato{display:none!important}
+    .app{display:block}.lavoro{padding:0}
+    .foglio{box-shadow:none;max-width:none}
+    .intest,.intest *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    input,select,textarea{border:0;border-bottom:1px solid #cfc9bc;border-radius:0;padding:4px 2px;background:none}
+    textarea{min-height:0;resize:none}
+    .sez{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="lato" id="lato">
+    <a class="marchio" href="../index.html"><img src="../marchio/sigillo-su-blu.svg" alt=""><div><b data-nome>Suprema Event</b><span>Area documenti</span></div></a>
+    <nav id="elenco" aria-label="Documenti"></nav>
+    <div class="nota">Area riservata allo staff. In questa anteprima i dati restano salvati solo su questo dispositivo; poi saranno collegati al CRM della X-DISK.<br><br><a href="../index.html">Torna al sito</a></div>
+  </aside>
+
+  <div class="lavoro">
+    <div class="comandi">
+      <button class="b apriLato" id="apriLato">☰ Documenti</button>
+      <div class="titolo" id="titolo"></div>
+      <div class="bot">
+        <button class="b" id="nuovo">Nuovo documento</button>
+        <button class="b" id="salva">Salva bozza</button>
+        <button class="b prim" id="stampa">Stampa o salva PDF</button>
+      </div>
+    </div>
+    <div class="stato" id="stato" role="status" aria-live="polite"></div>
+
+    <div class="foglio">
+      <div class="intest">
+        <img src="../marchio/sigillo-su-blu.svg" alt="">
+        <div><div class="n" data-nome-maiusc>SUPREMA EVENT</div><div class="s">DALL'APERITIVO AL MATRIMONIO</div></div>
+        <div class="doc"><b id="docNome"></b><span id="docNum"></span></div>
+      </div>
+      <form class="corpo" id="corpo" autocomplete="off"></form>
+      <div class="piede">
+        <span><span data-nome>Suprema Event</span> · un marchio Suprema · P. IVA da inserire</span>
+        <span>Giuliano Caratelli +39 347 442 9091 · Alba Galeotti +39 388 064 0372 · eventi@supremaofficial.com · supremaofficial.com</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const NOME = "Suprema Event";
+document.querySelectorAll('[data-nome]').forEach(e => e.textContent = NOME);
+document.querySelectorAll('[data-nome-maiusc]').forEach(e => e.textContent = NOME.toUpperCase());
+
+const TIPI = ["Aperitivo","Compleanno","Festa privata","Evento aziendale","Gala o cerimonia","Matrimonio","Battesimo","Comunione o cresima","Laurea","Anniversario","Festa a tema","Altro"];
+
+/* Ogni documento: sezioni → campi.  [nome, etichetta, tipo, opzioni, lungo] */
+const DOC = {
+ "primo-contatto": {t:"Scheda primo contatto", sigla:"PC", sez:[
+   ["Il contatto",[["data","Data del contatto","date"],["canale","Come ci ha contattato","select",["Telefono","WhatsApp","Modulo del sito","Videochiamata Meet","Email","Social","Passaparola"]],
+     ["nome","Nome e cognome","text"],["telefono","Telefono","tel"],["email","Email","email"],["conosciuti","Come ci ha conosciuto","text"]]],
+   ["L'idea di festa",[["tipo","Tipo di evento","select",TIPI],["dataEv","Data indicativa","date"],["ospiti","Numero ospiti","number"],["zona","Città o zona","text"],
+     ["budget","Budget indicativo","select",["Da definire","Fino a 2.000 €","2.000 – 5.000 €","5.000 – 15.000 €","Oltre 15.000 €"]],["referente","Event planner assegnato","text"],
+     ["idea","Cosa ci ha raccontato della festa","textarea",null,1]]],
+   ["Prossimo passo",[["passo","Prossimo passo","select",["Videochiamata su Meet","Incontro di briefing","Sopralluogo","Invio preventivo","Da richiamare"]],["quando","Quando","datetime-local"],
+     ["stato","Stato","select",["Nuovo","Contattato","Videochiamata fissata","Briefing fatto","Preventivo inviato","Confermato","Non interessato"]],["note","Note","textarea",null,1]]]
+ ]},
+ "briefing": {t:"Briefing evento", sigla:"BR", sez:[
+   ["Cliente ed evento",[["cliente","Cliente","text"],["telefono","Telefono","tel"],["tipo","Tipo di evento","select",TIPI],["dataEv","Data dell'evento","date"],
+     ["orario","Orario indicativo","text"],["ospiti","Ospiti (adulti / bambini)","text"],["festeggiati","Per chi è la festa","text",null,1]]],
+   ["Stile e atmosfera",[["stile","Stile","spunte",["Elegante","Romantico","Moderno","Rustico","Bohémien","Minimal","Glamour","Naturale"]],
+     ["colori","Colori preferiti","text",null,1],["atmosfera","Come vuole sentirsi durante la festa","textarea",null,1],
+     ["ispirazioni","Link o foto di ispirazione","textarea",null,1]]],
+   ["Location",[["luogo","Location scelta o desiderata","text"],["dove","Al chiuso o all'aperto","select",["Al chiuso","All'aperto","Entrambi","Da decidere"]],
+     ["pianoB","Piano B in caso di pioggia","text",null,1]]],
+   ["Cibo e bevande",[["formula","Formula","select",["Aperitivo","Buffet","Cena servita","Pranzo","Brunch","Da decidere"]],["torta","Torta e dolci","text"],
+     ["esigenze","Allergie, intolleranze, menù speciali","textarea",null,1],["bevande","Bevande e open bar","text",null,1]]],
+   ["Servizi richiesti",[["servizi","Cosa serve","spunte",["Fiori e allestimento","Musica / DJ","Musica dal vivo","Foto","Video","Animazione","Inviti e grafica","Trasporti","Hostess","Bomboniere","Luci","Photobooth"]]]],
+   ["Momenti chiave",[["momenti","Momenti da non perdere (ingresso, discorsi, torta, primo ballo…)","textarea",null,1],["evitare","Cose da evitare assolutamente","textarea",null,1]]],
+   ["Budget e note",[["budget","Budget complessivo","text"],["priorita","Su cosa investire di più","text"],["note","Note dell'event planner","textarea",null,1]]]
+ ]},
+ "preventivo": {t:"Preventivo", sigla:"PR", sez:[
+   ["Intestatario",[["cliente","Cliente","text"],["cf","Codice fiscale / P. IVA","text"],["indirizzo","Indirizzo","text",null,1],["tipo","Evento","select",TIPI],["dataEv","Data evento","date"]]],
+   ["Voci",[["voci","","righe",[["desc","Descrizione","text"],["qta","Q.tà","number"],["prezzo","Prezzo unitario €","number"]]]]],
+   ["Condizioni",[["acconto","Acconto alla conferma (%)","number"],["validita","Valido fino al","date"],["condizioni","Condizioni e note","textarea",null,1]]]
+ ], calcolo:true, firme:["Per accettazione, il cliente","Per "+NOME]},
+ "scaletta": {t:"Scaletta del giorno", sigla:"SC", sez:[
+   ["Evento",[["cliente","Cliente","text"],["dataEv","Data","date"],["luogo","Location","text"],["planner","Event planner sul posto","text"]]],
+   ["Scaletta",[["righe","","righe",[["ora","Ora","time"],["cosa","Momento","text"],["chi","Chi se ne occupa","text"],["nota","Note","text"]]]]],
+   ["Contatti del giorno",[["contatti","Fornitori e numeri utili","textarea",null,1]]]
+ ]},
+ "fornitori": {t:"Checklist fornitori", sigla:"FO", sez:[
+   ["Evento",[["cliente","Cliente","text"],["dataEv","Data","date"]]],
+   ["Fornitori",[["righe","","righe",[["servizio","Servizio","text"],["nome","Fornitore","text"],["tel","Telefono","tel"],["costo","Costo €","number"],["stato","Stato","select",["Da contattare","Preventivo chiesto","Confermato","Acconto pagato","Saldato"]]]]]]
+ ], calcolo:"costi"},
+ "ricevuta": {t:"Ricevuta di pagamento", sigla:"RI", sez:[
+   ["Pagamento",[["data","Data","date"],["cliente","Ricevuto da","text"],["importo","Importo €","number"],["metodo","Metodo","select",["Bonifico","Carta","Contanti","Altro"]],
+     ["causale","Causale","select",["Acconto","Saldo","Pagamento parziale"]],["evento","Per l'evento","text"],["note","Note","textarea",null,1]]]
+ ], firme:["Il cliente","Per "+NOME]}
+};
+
+const corpo = document.getElementById('corpo'), stato = document.getElementById('stato');
+let attuale = null;
+
+/* elenco a sinistra */
+const elenco = document.getElementById('elenco');
+Object.entries(DOC).forEach(([k,d],i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k;
+  b.innerHTML = `<i>${i+1}</i>${d.t}`;
+  b.onclick = () => { location.hash = k; document.getElementById('lato').classList.remove('aperto'); };
+  elenco.appendChild(b);
+});
+document.getElementById('apriLato').onclick = () => document.getElementById('lato').classList.toggle('aperto');
+
+function campo([n,et,tipo,op,lungo]){
+  const w = document.createElement('label'); if (lungo || tipo==='spunte') w.className = 'lungo';
+  w.append(et);
+  let el;
+  if (tipo==='select'){ el = document.createElement('select'); el.add(new Option('—','')); op.forEach(o=>el.add(new Option(o))); }
+  else if (tipo==='textarea'){ el = document.createElement('textarea'); }
+  else if (tipo==='spunte'){ el = document.createElement('div'); el.className='spunte'; op.forEach(o=>{ const l=document.createElement('label'); l.innerHTML=`<input type="checkbox" name="${n}" value="${o}"> ${o}`; el.appendChild(l); }); w.appendChild(el); return w; }
+  else { el = document.createElement('input'); el.type = tipo; if (tipo==='number') el.step='any'; }
+  el.name = n; w.appendChild(el); return w;
+}
+function tabella([n,,,col]){
+  const box = document.createElement('div'); box.className='lungo';
+  const t = document.createElement('table'); t.dataset.righe = n;
+  t.innerHTML = `<thead><tr>${col.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody></tbody>`;
+  const agg = document.createElement('button'); agg.type='button'; agg.className='aggiungi'; agg.textContent='+ Aggiungi riga';
+  agg.onclick = () => { riga(t,col); calcola(); };
+  box.append(t, agg); t._col = col; return box;
+}
+function riga(t,col,val={}){
+  const tr = document.createElement('tr');
+  col.forEach(([n,et,tipo,op]) => {
+    const td = document.createElement('td'); let el;
+    if (tipo==='select'){ el=document.createElement('select'); op.forEach(o=>el.add(new Option(o))); } else { el=document.createElement('input'); el.type=tipo; if(tipo==='number') el.step='any'; }
+    el.dataset.col = n; el.placeholder = et; el.value = val[n] ?? ''; td.appendChild(el); tr.appendChild(td);
+  });
+  const td = document.createElement('td'); td.className='togli';
+  td.innerHTML = '<button type="button" aria-label="Togli riga">×</button>'; td.firstChild.onclick = () => { tr.remove(); calcola(); };
+  tr.appendChild(td); t.tBodies[0].appendChild(tr);
+}
+
+function mostra(k){
+  if (!DOC[k]) k = 'primo-contatto';
+  attuale = k; const d = DOC[k];
+  document.querySelectorAll('#elenco button').forEach(b => b.classList.toggle('attivo', b.dataset.k===k));
+  document.getElementById('titolo').textContent = d.t;
+  document.getElementById('docNome').textContent = d.t;
+  document.title = d.t + ' · ' + NOME;
+  corpo.innerHTML = '';
+  d.sez.forEach(([titolo,campi]) => {
+    const s = document.createElement('div'); s.className='sez';
+    s.innerHTML = `<h3>${titolo}</h3>`;
+    const g = document.createElement('div'); g.className='campi';
+    campi.forEach(c => g.appendChild(c[2]==='righe' ? tabella(c) : campo(c)));
+    s.appendChild(g); corpo.appendChild(s);
+  });
+  if (d.calcolo){
+    const tot = document.createElement('div'); tot.className='totali'; tot.id='totali'; corpo.appendChild(tot);
+  }
+  if (d.firme){
+    const f = document.createElement('div'); f.className='firme'; f.innerHTML = d.firme.map(x=>`<div>${x}</div>`).join(''); corpo.appendChild(f);
+  }
+  carica(); calcola(); stato.textContent = '';
+}
+
+const euro = v => v.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+function calcola(){
+  const d = DOC[attuale], box = document.getElementById('totali'); if (!d.calcolo || !box) return;
+  const t = corpo.querySelector('table');
+  if (d.calcolo === 'costi'){
+    const s = [...t.tBodies[0].rows].reduce((a,r)=>a+(+r.querySelector('[data-col=costo]').value||0),0);
+    box.innerHTML = `<div class="tot"><span>Totale fornitori</span><span>${euro(s)}</span></div>`; return;
+  }
+  const imp = [...t.tBodies[0].rows].reduce((a,r)=>a+(+r.querySelector('[data-col=qta]').value||0)*(+r.querySelector('[data-col=prezzo]').value||0),0);
+  const iva = imp*0.22, tot = imp+iva, acc = tot*((+corpo.elements.acconto?.value||0)/100);
+  box.innerHTML = `<div><span>Imponibile</span><span>${euro(imp)}</span></div><div><span>IVA 22%</span><span>${euro(iva)}</span></div>
+    <div class="tot"><span>Totale</span><span>${euro(tot)}</span></div>${acc?`<div><span>Acconto alla conferma</span><span>${euro(acc)}</span></div>`:''}`;
+}
+corpo.addEventListener('input', calcola);
+
+/* salvataggio locale */
+const chiave = () => 'se_doc_' + attuale;
+function leggi(){
+  const o = {};
+  [...corpo.elements].forEach(el => {
+    if (!el.name || el.closest('table')) return;
+    if (el.type==='checkbox'){ (o[el.name] ||= []); if (el.checked) o[el.name].push(el.value); }
+    else o[el.name] = el.value;
+  });
+  corpo.querySelectorAll('table').forEach(t => o[t.dataset.righe] = [...t.tBodies[0].rows].map(r => Object.fromEntries([...r.querySelectorAll('[data-col]')].map(i=>[i.dataset.col,i.value]))));
+  return o;
+}
+function carica(){
+  let o = {}; try { o = JSON.parse(localStorage.getItem(chiave())) || {}; } catch {}
+  o.num ||= DOC[attuale].sigla + '-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random()*900)+100);
+  document.getElementById('docNum').textContent = 'N. ' + o.num;
+  corpo._num = o.num;
+  [...corpo.elements].forEach(el => {
+    if (!el.name || el.closest('table') || o[el.name]==null) return;
+    if (el.type==='checkbox') el.checked = o[el.name].includes(el.value); else el.value = o[el.name];
+  });
+  corpo.querySelectorAll('table').forEach(t => {
+    const rr = o[t.dataset.righe]; (rr && rr.length ? rr : [{},{},{}]).forEach(v => riga(t, t._col, v));
+  });
+}
+document.getElementById('salva').onclick = () => {
+  const o = leggi(); o.num = corpo._num;
+  try { localStorage.setItem(chiave(), JSON.stringify(o)); } catch { stato.textContent = 'Questo browser non permette di salvare la bozza.'; return; }
+  stato.textContent = 'Bozza salvata su questo dispositivo alle ' + new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}) + '.';
+};
+/* "Nuovo documento": serve un secondo clic per confermare (niente finestre di sistema) */
+let conferma = 0;
+document.getElementById('nuovo').onclick = e => {
+  if (Date.now() - conferma > 4000){ conferma = Date.now(); e.target.textContent = 'Clicca di nuovo per svuotare'; stato.textContent = 'La bozza di questa scheda verrà svuotata.'; setTimeout(()=>e.target.textContent='Nuovo documento', 4000); return; }
+  conferma = 0; e.target.textContent = 'Nuovo documento';
+  try { localStorage.removeItem(chiave()); } catch {}
+  mostra(attuale); stato.textContent = 'Documento nuovo pronto.';
+};
+document.getElementById('stampa').onclick = () => window.print();
+
+addEventListener('hashchange', () => mostra(location.hash.slice(1)));
+mostra(location.hash.slice(1));
+</script>
+</body>
+</html>
