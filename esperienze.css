@@ -1,0 +1,193 @@
+/* Suprema Event · strumenti interattivi della landing (i 30 suggerimenti) */
+.prova-festa{background:var(--blu-3);color:var(--avorio);padding:90px 0;position:relative;overflow:hidden}
+.prova-festa::before{content:"";position:absolute;inset:-40% -10% auto auto;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.16),transparent 60%);pointer-events:none}
+.prova-festa h2{color:var(--avorio)}
+.prova-festa .sotto{color:rgba(246,241,231,.8);max-width:62ch}
+.esp-griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px;position:relative}
+.esp-griglia a{display:grid;grid-template-rows:150px auto;text-decoration:none;color:var(--avorio);background:rgba(246,241,231,.05);border:1px solid rgba(201,164,92,.28);border-radius:16px;overflow:hidden;transition:border-color .25s,transform .25s}
+.esp-griglia a:hover{border-color:var(--oro);transform:translateY(-2px)}
+.esp-griglia a:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.esp-griglia .anteprima{display:grid;place-items:center;background:linear-gradient(160deg,rgba(201,164,92,.14),rgba(15,33,64,.2))}
+.esp-griglia .anteprima svg{width:78%;height:120px}
+.esp-griglia .t{padding:16px 18px 20px}
+.esp-griglia b{display:block;font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.15}
+.esp-griglia span{display:block;font-size:14.5px;opacity:.78;margin-top:6px}
+.esp-altri{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;position:relative}
+.esp-altri a{color:var(--avorio);text-decoration:none;border:1px solid rgba(201,164,92,.45);border-radius:999px;padding:8px 16px;font-size:14.5px}
+.esp-altri a:hover{border-color:var(--oro);color:var(--oro-chiaro)}
+@media(max-width:860px){.esp-griglia{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.esp-griglia{grid-template-columns:1fr}.esp-griglia a{grid-template-rows:110px auto}.prova-festa{padding:64px 0}}
+
+/* Fogli degli strumenti */
+.esp{padding-block:40px 120px}
+.esp .wrap{max-width:900px}
+.esp h2{font-size:clamp(30px,4.5vw,44px);color:var(--blu);margin-bottom:8px}
+.esp .sotto{color:var(--grigio);margin:0 0 24px;max-width:66ch}
+.esp-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.esp-pannello{display:grid;gap:14px;background:#fff;border:1px solid var(--perla);border-radius:14px;padding:18px}
+.esp-pannello label{display:grid;gap:6px;font-size:14.5px;color:var(--grigio)}
+.esp-pannello input,.esp-pannello select,.esp-pannello textarea,.esp-campo{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #c9c2b2;border-radius:8px;background:#fff;color:var(--inchiostro);width:100%}
+.esp-pannello input[type=range]{padding:0;border:0;accent-color:var(--smeraldo)}
+.esp-pannello input[type=checkbox]{width:auto;accent-color:var(--smeraldo)}
+.esp-spunte{display:grid;gap:6px}
+.esp-spunte label{display:flex;flex-direction:row;gap:10px;align-items:center;justify-content:flex-start;color:var(--inchiostro);text-align:left}
+.esp-tela{background:#fff;border:1px solid var(--perla);border-radius:14px;padding:14px;position:relative;overflow:hidden}
+.esp-tela svg{width:100%;height:auto;display:block}
+.esp-dati{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:14.5px;color:var(--grigio)}
+.esp-dati b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--blu)}
+.esp-azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.esp-nota{font-size:13.5px;color:var(--grigio);margin-top:12px}
+.esp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.esp-chips button{font:inherit;font-size:14px;border:1px solid var(--perla);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--inchiostro);min-height:36px}
+.esp-chips button[aria-pressed="true"]{background:var(--blu);color:var(--avorio);border-color:var(--blu)}
+.campioni{display:flex;flex-wrap:wrap;gap:6px}
+.campioni button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--perla);cursor:pointer}
+.campioni button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--blu)}
+.esp-btn{font:inherit;font-size:15px;border-radius:999px;padding:11px 20px;cursor:pointer;border:1px solid var(--blu);background:var(--blu);color:var(--avorio);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.esp-btn.chiaro{background:none;color:var(--blu)}
+.esp-btn.oro{background:var(--oro);border-color:var(--oro);color:var(--blu-3)}
+@media(max-width:760px){.esp-layout{grid-template-columns:1fr}}
+
+/* Palloncini nella vostra sala */
+.foto-sala{position:relative;border-radius:10px;overflow:hidden;background:#eee8dc;min-height:220px;touch-action:none}
+.foto-sala img{width:100%;display:block}
+.foto-sala .sovra{position:absolute;left:20%;top:10%;width:60%;cursor:grab}
+.foto-sala .sovra:active{cursor:grabbing}
+
+/* Moodboard */
+.mood{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:120px;gap:8px}
+.mood img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.mood .grande{grid-column:span 2;grid-row:span 2}
+.mood .palette{grid-column:span 2;display:flex;border-radius:8px;overflow:hidden}
+.mood .palette div{flex:1;display:flex;align-items:flex-end;padding:6px;font-size:11.5px}
+.mood .testo{grid-column:span 2;background:var(--avorio);border-radius:8px;padding:12px;font-size:14px;overflow:auto}
+@media(max-width:600px){.mood{grid-template-columns:1fr 1fr;grid-auto-rows:110px}.mood .testo{grid-row:span 2}}
+
+/* Tour */
+.tour{height:min(62vh,460px);border-radius:14px;background-size:auto 100%;background-repeat:repeat-x;cursor:grab;touch-action:pan-y;position:relative}
+.tour .eti{position:absolute;left:14px;bottom:14px;background:rgba(15,33,64,.82);color:var(--avorio);padding:6px 12px;border-radius:999px;font-size:14px}
+
+/* Anteprima animata */
+.film{position:relative;aspect-ratio:9/12;max-height:72vh;margin:0 auto;border-radius:16px;overflow:hidden;background:var(--blu-3);color:var(--avorio)}
+@media(min-width:760px){.film{aspect-ratio:16/9}}
+.film .scena{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.film .scena.on{opacity:1}
+.film .scena img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.film .scena.on img{animation:kb 4.2s ease-out forwards}
+@keyframes kb{to{transform:scale(1.14) translate(-2%,-2%)}}
+.film .scena .didascalia{position:absolute;left:0;right:0;bottom:0;padding:40px 24px 26px;background:linear-gradient(transparent,rgba(15,33,64,.9));font-family:var(--serif);font-size:clamp(22px,4vw,36px)}
+.film .titolo{display:grid;place-items:center;text-align:center;padding:30px;background:radial-gradient(circle at 50% 40%,var(--blu-2),var(--blu-3))}
+.film .titolo img{width:90px;margin:0 auto 14px}
+.film .titolo h3{font-size:clamp(30px,6vw,56px);color:var(--avorio)}
+.film .titolo p{color:var(--oro-chiaro);margin:8px 0 0}
+.film .barra{position:absolute;left:0;top:0;height:3px;background:var(--oro);width:0}
+@media(prefers-reduced-motion:reduce){.film .scena.on img{animation:none}}
+
+/* Alison */
+.alison-bolla{position:fixed;right:16px;bottom:96px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--blu);color:var(--avorio);border:1px solid var(--oro);border-radius:999px;padding:8px 16px 8px 8px;font:inherit;font-size:15px;cursor:pointer;box-shadow:0 10px 30px rgba(15,33,64,.35)}
+.alison-bolla i{width:34px;height:34px;border-radius:50%;background:var(--oro);color:var(--blu-3);display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-size:20px}
+.chat{display:grid;gap:10px;background:#fff;border:1px solid var(--perla);border-radius:14px;padding:16px;min-height:340px;max-height:56vh;overflow:auto}
+.msg{max-width:84%;padding:10px 14px;border-radius:14px;font-size:15.5px;line-height:1.45}
+.msg.a{background:var(--avorio);border-bottom-left-radius:4px}
+.msg.u{background:var(--blu);color:var(--avorio);justify-self:end;border-bottom-right-radius:4px}
+.chat-in{display:flex;gap:8px;margin-top:10px}
+.chat-in input{flex:1}
+.risposte{display:flex;flex-wrap:wrap;gap:6px}
+.mic{width:46px;height:46px;border-radius:50%;border:1px solid var(--perla);background:#fff;cursor:pointer;flex:none;display:grid;place-items:center}
+.mic.va{background:var(--smeraldo);border-color:var(--smeraldo);color:#fff}
+.mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+
+/* Calendario date */
+.mesi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:640px){.mesi{grid-template-columns:1fr}}
+.mese h3{font-size:21px;color:var(--blu);margin-bottom:8px;text-transform:capitalize}
+.giorni{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:13.5px}
+.giorni .gs{text-align:center;color:var(--grigio);font-size:12px}
+.giorni button{aspect-ratio:1;border:1px solid var(--perla);background:#fff;border-radius:8px;font:inherit;font-size:14px;cursor:pointer;color:var(--inchiostro)}
+.giorni button.we{border-color:var(--oro)}
+.giorni button.poche{background:#f3ead6}
+.giorni button.piena{background:#e4e9f2;color:#8792a6;text-decoration:line-through;cursor:not-allowed}
+.giorni button[aria-pressed="true"]{background:var(--blu);color:var(--avorio)}
+.legenda{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--grigio);margin:6px 0 16px}
+.legenda i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--perla);vertical-align:-2px;margin-right:6px}
+
+/* Meteo */
+.meteo-esito{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.meteo-esito div{background:#fff;border:1px solid var(--perla);border-radius:12px;padding:14px}
+.meteo-esito b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;color:var(--blu)}
+@media(max-width:560px){.meteo-esito{grid-template-columns:1fr}}
+.consiglio-meteo{margin-top:12px;background:var(--avorio);border-left:3px solid var(--oro);padding:12px 14px;border-radius:0 10px 10px 0}
+
+/* Confronto */
+.confronto{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+.confronto th,.confronto td{padding:12px;border-bottom:1px solid #eee8dc;text-align:left;vertical-align:top}
+.confronto thead th{background:var(--blu);color:var(--avorio);font-family:var(--serif);font-weight:400;font-size:20px}
+.confronto td.si{color:var(--smeraldo)}
+.tab-scorri{overflow-x:auto}
+
+/* Mappa */
+.zone{display:grid;gap:10px}
+.zona{background:#fff;border:1px solid var(--perla);border-radius:12px;padding:14px;display:grid;gap:6px}
+.zona.off{display:none}
+.zona b{font-family:var(--serif);font-weight:400;font-size:21px;color:var(--blu)}
+.mappa-box{border-radius:14px;overflow:hidden;border:1px solid var(--perla);background:#eee8dc;min-height:320px;display:grid;place-items:center;text-align:center;padding:0}
+.mappa-box iframe{width:100%;height:420px;border:0}
+
+/* Galleria a parole */
+.cerca-foto{display:flex;gap:8px;margin:0 0 14px}
+.cerca-foto input{flex:1;font:inherit;font-size:16px;padding:11px 14px;border:1px solid #c9c2b2;border-radius:999px}
+
+/* Inviti */
+.invito-prev{border-radius:16px;padding:30px 24px;text-align:center;min-height:380px;display:grid;align-content:center;gap:8px;border:1px solid var(--perla);animation:apri .8s ease-out}
+@keyframes apri{from{transform:scale(.96);opacity:.3}}
+.invito-prev img{width:70px;margin:0 auto}
+.invito-prev h3{font-size:clamp(28px,5vw,42px)}
+.invito-prev .data{font-size:20px;letter-spacing:.04em}
+
+/* In diretta */
+.telefono-demo{width:260px;margin:0 auto;border-radius:34px;border:10px solid var(--blu-3);background:#fff;padding:14px;min-height:430px;box-shadow:0 20px 50px rgba(15,33,64,.25)}
+.telefono-demo h4{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--blu);margin:4px 0 10px}
+.telefono-demo ul{list-style:none;margin:0;padding:0;font-size:14px}
+.telefono-demo li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee8dc}
+.telefono-demo li.dentro span{color:var(--smeraldo)}
+.live-foto{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.live-foto img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;animation:apri .6s}
+.due-demo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.due-demo{grid-template-columns:1fr}}
+
+/* Carta punti digitale */
+.carta-digitale{max-width:380px;aspect-ratio:1.6;border-radius:18px;padding:20px;color:var(--avorio);background:linear-gradient(135deg,var(--blu) 0%,var(--blu-3) 55%,#2b3e63 100%);border:1px solid var(--oro);display:grid;grid-template-rows:auto 1fr auto;box-shadow:0 16px 40px rgba(15,33,64,.3);margin-top:16px}
+.carta-digitale .alto{display:flex;justify-content:space-between;align-items:center}
+.carta-digitale img{width:44px}
+.carta-digitale .pt{align-self:center;font-family:var(--serif);font-size:44px;color:var(--oro-chiaro)}
+.carta-digitale .pt small{font-family:var(--sans);font-size:15px;color:var(--avorio)}
+
+/* Recensioni */
+.recensioni-v{background:#fff;border:1px solid var(--perla);border-radius:16px;padding:26px;margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.recensioni-v .bollo{width:74px;height:74px;border-radius:50%;border:2px solid var(--oro);display:grid;place-items:center;font-family:var(--serif);font-size:30px;color:var(--blu)}
+@media(max-width:560px){.recensioni-v{grid-template-columns:1fr}}
+
+/* Documento da stampare */
+.doc-stampa{width:min(860px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;margin:0 auto;padding:0;border:0;background:#e9e4d8}
+.doc-stampa .barra-doc{position:sticky;top:0;display:flex;gap:10px;justify-content:flex-end;padding:10px 14px;background:var(--blu)}
+.foglio-a4{background:#fff;max-width:800px;margin:20px auto;padding:44px 50px;color:var(--inchiostro);font-size:15px}
+.foglio-a4 .int{display:flex;gap:14px;align-items:center;border-bottom:2px solid var(--oro);padding-bottom:14px;margin-bottom:20px}
+.foglio-a4 .int img{width:56px}
+.foglio-a4 h2{font-size:30px;color:var(--blu)}
+.foglio-a4 table{width:100%;border-collapse:collapse}
+.foglio-a4 td{padding:8px 4px;border-bottom:1px solid #e6e0d3}
+.foglio-a4 td.n{text-align:right}
+.foglio-a4 .piccolo{font-size:12px;color:var(--grigio)}
+@media(max-width:600px){.foglio-a4{padding:24px 18px}}
+@media print{
+  body.stampa-doc>*:not(.doc-stampa){display:none!important}
+  body.stampa-doc .doc-stampa{position:static;display:block;height:auto;width:auto;background:none}
+  body.stampa-doc .barra-doc{display:none}
+  body.stampa-doc .foglio-a4{margin:0;padding:0;max-width:none}
+}
+
+/* Palloncini che ondeggiano piano */
+.esp-tela .galleggia,.foto-sala .galleggia{animation:galleggia 3.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes galleggia{from{transform:translateY(0) rotate(-.4deg)}to{transform:translateY(-5px) rotate(.4deg)}}
+@media(prefers-reduced-motion:reduce){.esp-tela .galleggia,.foto-sala .galleggia{animation:none}}
+@media(max-width:860px){.alison-bolla{bottom:calc(var(--dock) + 12px);right:12px;padding:5px;font-size:0;gap:0}.alison-bolla i{width:42px;height:42px;font-size:22px}}

@@ -113,6 +113,7 @@ document.addEventListener('click', e => {
     case 'statoPoint': c.point.attivo = c.point.attivo === false; storia(c, c.point.attivo ? 'Point riattivato' : 'Point sospeso'); salva(); syncArea(c); render(); avviso(c.point.attivo ? 'Point riattivato' : 'Point sospeso: il cliente non può entrare'); break;
     case 'rispondi': { const t = $('risp-' + b.dataset.id).value.trim(); cambiaRichiesta(b.dataset.id, r => { r.risposta = t; if (r.stato === 'Nuova') r.stato = 'Presa in carico'; r.letta = false; }); if (c) storia(c, 'Risposta a una richiesta del cliente'); salva(); render(); avviso('Risposta inviata nell\'area del cliente'); break; }
     case 'confermaApp': { const a = cambiaApp(b.dataset.id, x => x.stato = 'Confermato'); if (a) { DB.agenda.push({id:uid(), data:a.data, ora:a.ora, titolo:`${a.modo} con ${nome(c)}`}); storia(c, `Appuntamento confermato: ${a.modo}, ${dIt(a.data)} ${a.ora}`); } salva(); render(); avviso('Appuntamento confermato e messo in agenda'); break; }
+    case 'azzeraVisite': if (confirm('Azzero il contatore delle visite di questo dispositivo?')) { localStorage.removeItem(K_VIS); render(); avviso('Contatore azzerato'); } break;
     case 'creaPointProva': creaPointProva(); render(); avviso('Point di prova creati: PIN 404040 e 181818'); break;
     case 'togliPointProva': conferma(b, 'Tocca di nuovo per cancellare i Point di prova', () => { togliPointProva(); render(); avviso('Point di prova cancellati'); }); break;
     case 'esempi': caricaEsempi(); render(); avviso('Dati di esempio caricati'); break;

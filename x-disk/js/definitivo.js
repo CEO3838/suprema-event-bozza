@@ -63,7 +63,7 @@ const MESI = Array.from({length:12}, (_, i) => new Date(2000, i, 1).toLocaleDate
 
 function vDef(tab){
   ROOT = null;
-  const tutte = [['panoramica','Panoramica'],['clienti','Clienti'],['point','Point clienti'],['calendario','Calendario'],['conti','Conti'],['commercialista','Commercialista'],['documenti','Documenti e modulistica'],['fornitori','Fornitori e magazzino'],['statistiche','Statistiche'],['impostazioni','Impostazioni']];
+  const tutte = [['panoramica','Panoramica'],['clienti','Clienti'],['point','Point clienti'],['calendario','Calendario'],['conti','Conti'],['commercialista','Commercialista'],['documenti','Documenti e modulistica'],['fornitori','Fornitori e magazzino'],['statistiche','Statistiche'],['visite','Visite del sito'],['impostazioni','Impostazioni']];
   const T = staff() ? tutte.filter(t => !['conti', 'commercialista'].includes(t[0])) : tutte;
   if (!T.some(t => t[0] === tab)) tab = 'panoramica';
   briciole([['#def', 'X-DISK definitivo'], ['', T.find(t => t[0] === tab)?.[1] || '']]);
@@ -82,6 +82,7 @@ function vDef(tab){
     </div>`;
   }
   if (tab === 'point') corpo = vPointTutti();
+  if (tab === 'visite') corpo = vVisite();
   if (tab === 'clienti') {
     const q = FILTRO.q.toLowerCase(), y = new Date().getFullYear();
     const l = DB.clienti.filter(c => (!q || [nome(c), c.cliente.tel, c.cliente.email, c.festa.locNome].join(' ').toLowerCase().includes(q)) && (!FILTRO.tipo || c.festa.tipo === FILTRO.tipo));
