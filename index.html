@@ -275,7 +275,7 @@
   .t-agg span{display:block;font-size:12px;color:var(--grigio)}
   .t-planner{margin-top:10px;padding:10px 12px;border-radius:10px;background:#eef1ec;color:var(--smeraldo);font-size:14px}
   .organizza{background:#fbf8f2;border-top:1px solid var(--perla)}
-  .strumenti{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+  .strumenti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
   .strumenti a{display:grid;gap:6px;align-content:start;padding:20px 20px 22px;background:#fff;border:1px solid var(--perla);border-radius:12px;text-decoration:none;color:var(--blu);transition:border-color .2s}
   .strumenti a:hover{border-color:var(--oro)}
   .strumenti b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2}
@@ -284,6 +284,16 @@
   @media(max-width:860px){.vetrina-area .wrap{grid-template-columns:1fr;gap:40px}.strumenti{grid-template-columns:1fr 1fr}}
   @media(max-width:860px){.annuncio-area{margin-top:34px}}
   @media(max-width:480px){.strumenti{gap:8px}.strumenti a{padding:14px 14px 16px}.strumenti b{font-size:18px}.strumenti span{font-size:13px}.annuncio-area{font-size:13px}}
+  .in-ogni{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+  .in-ogni div{display:grid;gap:4px;padding:16px 18px;border:1px solid var(--perla);border-radius:12px;background:#fbf8f2}
+  .in-ogni b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--blu)}
+  .in-ogni span{font-size:15px;color:var(--grigio)}
+  .punti-sez h2{color:var(--blu)}
+  .punti-calc{display:flex;flex-wrap:wrap;gap:20px;align-items:end;margin-top:22px;padding:20px;border-radius:14px;background:var(--blu);color:var(--avorio)}
+  .punti-calc label{display:grid;gap:6px;font-size:15px}
+  .punti-calc input{font:inherit;font-size:20px;padding:10px 12px;border-radius:8px;border:1px solid var(--oro);width:200px}
+  .punti-esito b{font-family:var(--serif);font-weight:400;font-size:44px;color:var(--oro-chiaro);margin-right:8px}
+  @media(max-width:860px){.in-ogni{grid-template-columns:1fr}}
   /* ===== Nuove sezioni ===== */
   .stagione{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--oro);color:var(--blu-3);padding:10px 50px 10px 16px;position:relative;text-align:center}
   .stagione a{color:inherit;text-decoration:none;font-weight:500}
@@ -531,6 +541,7 @@
       <a href="#giorno">Il giorno della festa</a>
       <a href="#location">Le location</a>
       <a href="#regala">Regala una festa</a>
+      <a href="#punti">Carta punti e regalo benessere</a>
     </details>
     <a href="#domande">Domande frequenti</a>
     <a href="#lavora">Lavora con noi</a>
@@ -698,6 +709,11 @@
           <ul><li>Tutto il Signature</li><li>Regia completa dell'evento</li><li>Gestione di tutti i fornitori</li><li>Prove, sopralluoghi e scaletta minuto per minuto</li></ul>
           <a class="btn btn-oro" href="#racconta">Chiedi un preventivo</a></div>
       </div>
+      <div class="in-ogni">
+        <div><b>In regalo, in ogni pacchetto</b><span>Uno sconto del 50% su un momento di benessere presso i nostri partner, per riposarvi prima o dopo la festa. Partner in definizione.</span></div>
+        <div><b>Carta punti Suprema</b><span>Un punto ogni 10 € spesi con noi nell'anno. <a href="#punti">Come funziona</a></span></div>
+        <div><b>Allestimenti con palloncini</b><span>Archi, colonne e composizioni in ogni pacchetto, oppure da soli per allestire una sala.</span></div>
+      </div>
     </div>
   </section>
 
@@ -715,6 +731,7 @@
         <a href="#regala"><b>Regala una festa</b><span>Un buono regalo per chi amate</span></a>
         <a href="#galleria"><b>Foto degli eventi</b><span>Atmosfere e allestimenti, divisi per tipo</span></a>
         <a href="#domande"><b>Domande frequenti</b><span>Costi, tempi e fornitori in breve</span></a>
+        <a href="#punti"><b>Carta punti e regalo benessere</b><span>Un punto ogni 10 € e uno sconto del 50% sul benessere</span></a>
       </div>
     </div>
   </section>
@@ -1000,6 +1017,7 @@
           <span class="etichetta">Fascia indicativa</span>
           <div class="cifra" id="cTot">–</div>
           <div class="per" id="cPer"></div>
+          <div class="per" id="cPunti"></div>
           <ul class="voci" id="cVoci"></ul>
           <div class="calc-azioni">
             <button type="button" class="btn btn-oro" id="calcAllega">Allega alla richiesta</button>
@@ -1068,6 +1086,22 @@
     </div>
   </section>
 </dialog>
+<dialog class="foglio" id="f-punti" aria-label="Carta punti e regalo benessere">
+  <div class="foglio-testa"><span>Carta punti e regalo benessere</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div>
+  <section class="punti-sez"><div class="wrap">
+    <h2>Carta punti Suprema</h2>
+    <p class="sotto">Ogni 10 € che spendete con noi diventano un punto. I punti si sommano per tutto l'anno in corso, dal 1° gennaio al 31 dicembre, e li vedete nella vostra area clienti.</p>
+    <div class="punti-calc">
+      <label>Quanto pensate di spendere?<input type="number" id="pSpesa" min="0" step="100" value="3000" inputmode="numeric"></label>
+      <div class="punti-esito"><b id="pPunti">300</b><span>punti</span></div>
+    </div>
+    <p class="nota-prova">Come usare i punti lo annunciamo a breve: vi scriviamo noi appena è pronto.</p>
+    <h2 style="margin-top:40px">Il regalo benessere</h2>
+    <p class="sotto">In ogni pacchetto, per chi festeggia, c'è uno sconto del 50% su un momento di benessere presso i nostri partner. È il nostro modo di dirvi: riposatevi, al resto pensiamo noi.</p>
+    <p class="nota-prova">Partner e trattamenti sono in definizione: li trovate qui appena pronti.</p>
+    <p style="margin-top:26px"><a class="btn btn-oro" href="#racconta">Raccontaci la tua festa</a></p>
+  </div></section>
+</dialog>
 <dialog id="dlg" aria-labelledby="dlgTitolo">
   <button class="x" id="dlgX" aria-label="Chiudi la scheda">×</button>
   <div class="dlg">
@@ -1134,6 +1168,7 @@ const ALTRE = [
   ["Inaugurazione","Taglio del nastro, aperitivo e foto per stampa e social."],
   ["Team building","Attività di gruppo, pranzo e premiazione finale."],
   ["Cena di Natale aziendale","Menù delle feste, scambio di auguri e piccolo omaggio per i dipendenti."],
+  ["Allestimenti con palloncini","Archi, colonne, ghirlande e composizioni di palloncini nei vostri colori: per la festa o, a richiesta, solo per allestire la sala."],
   ["Rinnovo delle promesse","Cerimonia simbolica, cena e il primo ballo, di nuovo."]
 ];
 
@@ -1271,6 +1306,9 @@ function allega(titolo, testo, tipo){
 }
 const waLink = (num, testo) => `https://wa.me/${num}?text=${encodeURIComponent(testo)}`;
 
+/* ============ Carta punti ============ */
+$('pSpesa').addEventListener('input', () => $('pPunti').textContent = Math.max(0, Math.floor((+$('pSpesa').value || 0) / 10)));
+
 /* ============ Banner stagionale (accendere o spegnere qui) ============ */
 const BANNER_ATTIVO = true;
 const STAGIONI = [
@@ -1403,7 +1441,7 @@ const PACCHETTI = { essenziale:[600,1200,"Event planner · Essenziale"], signatu
 const SERVIZI = [
   ["catering","Catering",35,80,"ospite",1],["location","Location",15,45,"ospite",1],["fiori","Fiori e allestimento",8,25,"ospite",1],
   ["musica","Musica o DJ",500,1800,"",0],["foto","Foto e video",800,2800,"",0],["torta","Torta e confettata",4,10,"ospite",0],
-  ["animazione","Animazione bambini",250,650,"",0],["inviti","Inviti e grafica",150,600,"",0]
+  ["animazione","Animazione bambini",250,650,"",0],["palloncini","Allestimenti con palloncini",250,900,"",0],["inviti","Inviti e grafica",150,600,"",0]
 ];
 $('cTipo').innerHTML = ["Matrimonio","Compleanno","Diciottesimo","Aperitivo","Cena privata","Battesimo","Comunione o cresima","Laurea","Anniversario","Evento aziendale","Cena di gala","Altro"].map(t=>`<option>${t}</option>`).join('');
 $('cServizi').innerHTML = SERVIZI.map(([k,n,,,,on]) => `<label class="serv"><input type="checkbox" id="cS-${k}" value="${k}" ${on?'checked':''}> ${n}</label>`).join('');
@@ -1414,6 +1452,7 @@ function calcola(){
   let lo = pk[0], hi = pk[1]; const voci = [[pk[2], pk[0], pk[1]]];
   SERVIZI.forEach(([k,n,a,b,u]) => { if ($('cS-'+k).checked){ const m = u ? o : 1; lo += a*m; hi += b*m; voci.push([n, a*m, b*m]); } });
   $('cTot').textContent = `${eur(Math.round(lo/50)*50)} – ${eur(Math.round(hi/50)*50)}`;
+  $('cPunti').innerHTML = `Con questa festa accumulate circa <b>${Math.floor(lo/10)}–${Math.floor(hi/10)} punti</b> della <a href="#punti">Carta punti</a>`;
   $('cPer').textContent = `circa ${eur(Math.round(lo/o))} – ${eur(Math.round(hi/o))} a ospite · ${$('cTipo').value}`;
   $('cVoci').innerHTML = voci.map(([n,a,b]) => `<li><span>${n}</span><span>${eur(a)} – ${eur(b)}</span></li>`).join('');
 }
@@ -1432,6 +1471,8 @@ const FAQ = [
   ["Organizzate anche feste piccole?","Certo: dall'aperitivo per pochi amici al matrimonio. Il pacchetto Essenziale nasce proprio per gli eventi più semplici."],
   ["Come funzionano preventivo e pagamenti?","Dopo il briefing ricevete un preventivo scritto e dettagliato. Acconto e saldo sono indicati lì, senza sorprese."],
   ["Possiamo seguire i preparativi da casa?","Sì. Nell'area clienti, con il vostro PIN personale, vedete scaletta, fornitori, documenti e ogni aggiornamento della vostra festa."],
+  ["Fate anche allestimenti con palloncini?","Sì: archi, colonne, ghirlande e composizioni nei colori della vostra festa. Li inseriamo nel pacchetto oppure, a richiesta, allestiamo solo la sala."],
+  ["Come funzionano i punti?","Ogni 10 € spesi con noi nell'anno valgono un punto. Li vedete nella vostra area clienti; come usarli lo annunciamo a breve."],
   ["In che zone lavorate?","Diteci dove vorreste festeggiare: valutiamo insieme location e spostamenti, anche fuori città."]
 ];
 $('faq').innerHTML = FAQ.map(([d,r]) => `<details><summary>${d}</summary><p>${r}</p></details>`).join('');

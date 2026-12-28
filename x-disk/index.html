@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>X-DISK · Suprema Event</title>
-<meta name="claude:search" content="X-DISK, archivio privato di Suprema Event: schede videochiamata, bozze in approvazione con preventivo e firma, area definitiva con CRM, calendario, documenti, pagamenti, fornitori, ospiti e statistiche">
+<meta name="claude:search" content="X-DISK, archivio privato di Suprema Event: schede videochiamata con preventivo presunto, bozze in approvazione con preventivo e firma, area definitiva con CRM, calendario, conti, commercialista e scadenze fiscali, documenti e modulistica, fornitori, ospiti e statistiche">
 <link rel="icon" href="../marchio/icona.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +63,7 @@
   .riquadro{min-width:0;background:#fff;border:1px solid var(--perla);border-radius:14px;padding:20px 22px}
   .riquadro h3{font-size:22px;margin-bottom:10px}
   .lista{list-style:none;padding:0;margin:0}
-  .lista li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #eee8dc;font-size:15px}
+  .lista li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #eee8dc;font-size:15px}
   .lista li:first-child{border-top:0}
   .lista time{color:var(--grigio);white-space:nowrap;font-size:14px}
   .vuoto{color:var(--grigio);font-size:15px;margin:6px 0}
@@ -106,6 +106,8 @@
   .x-riga,.az-riga{min-width:36px;height:36px;border-radius:8px;border:1px solid #d8d1c2;background:#fff;cursor:pointer;color:var(--grigio)}
   .az-riga{padding:0 10px;font-size:13.5px;white-space:nowrap}
   .totale-riga{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .righe td:first-child input:not([type=checkbox]),.righe td:nth-child(2) input[data-b$='.t'],.righe td:nth-child(2) input[data-b*='.cosa'],.righe td input[data-b$='.voce']{min-width:220px}
+  .righe input[type=number]{min-width:86px}
 
   /* Videochiamata */
   .call{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:20px;align-items:start}
@@ -235,6 +237,101 @@
   .a4 .firme div{border-top:1px solid #999;padding-top:6px;min-height:90px}
   .a4 .firme img{max-height:70px;display:block}
   .bozza-filigrana{display:inline-block;margin-left:8px;padding:2px 10px;border:1px solid var(--oro);color:#8a6d2c;border-radius:999px;font-size:12px;vertical-align:middle;font-family:var(--sans)}
+
+  /* Conti, stime e nuove sezioni */
+  .totali .info{color:var(--grigio);font-size:14px}
+  .stima{background:#fff;border:1px solid var(--perla);border-radius:14px;padding:18px 20px}
+  .riquadro .stima,.lato .stima{border:0;padding:0}
+  .stima-testa{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .verdetto{padding:4px 14px;border-radius:999px;font-size:14px;background:var(--perla);color:var(--blu)}
+  .stima.buono .verdetto{background:var(--smeraldo);color:#fff}
+  .stima.medio .verdetto{background:var(--oro);color:var(--blu-3)}
+  .stima.basso .verdetto{background:var(--blu);color:var(--avorio)}
+  .avviso-stime{margin:0 0 16px;padding:10px 14px;border-left:3px solid var(--oro);background:#fbf3e1;font-size:14px;color:var(--inchiostro);border-radius:0 8px 8px 0}
+  .avviso-box{margin-bottom:18px;border-color:var(--oro)}
+  .mattino{margin-top:18px}
+  .mattino-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .mattino h4,.riquadro h4{margin:0 0 6px;font-weight:500;color:var(--smeraldo);font-size:14.5px}
+  .obiettivo{display:grid;gap:4px;margin:6px 0 10px;font-size:14.5px}
+  .obiettivo s{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--smeraldo) var(--p),var(--perla) var(--p));text-decoration:none}
+  .area-lib{width:100%;padding:10px 12px;border:1px solid #cfc8b8;border-radius:8px;background:#fff;font-size:15px;resize:vertical}
+  .alison{border-color:var(--oro)}
+  .alison h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .banda{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;padding:10px 16px;border-radius:10px;background:var(--perla);color:var(--blu)}
+  .perdi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 16px}
+  .perdi select{padding:8px 10px;border:1px solid #cfc8b8;border-radius:8px;background:#fff}
+  .riep-prezzo{display:grid;gap:2px;margin-top:14px;padding:18px 20px;border-radius:12px;background:var(--blu);color:var(--avorio)}
+  .riep-prezzo b{font-family:var(--serif);font-weight:400;font-size:40px;color:var(--oro-chiaro);line-height:1.1}
+  .riep-prezzo small{opacity:.85;font-size:14px}
+  .foto-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+  .foto-griglia figure{position:relative;margin:0;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--avorio)}
+  .foto-griglia img{width:100%;height:100%;object-fit:cover;display:block}
+  .foto-griglia .x-riga{position:absolute;top:4px;right:4px;min-width:30px;height:30px;background:rgba(255,255,255,.9)}
+  .foto-griglia.piccola{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+  .foto-agg{display:grid;place-items:center;aspect-ratio:1;border:1px dashed #b9b19f;border-radius:10px;cursor:pointer;font-size:14px;color:var(--blu);text-align:center;padding:8px}
+  .campo .mic{justify-self:start;border:1px solid #d8d1c2;background:#fff;border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer;color:var(--blu)}
+  .consensi{border:1px solid var(--perla);border-radius:10px;padding:10px 14px;display:grid;gap:8px}
+  .consensi legend{font-size:14px;color:var(--grigio);padding:0 6px}
+  .grafico{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:170px;align-items:end;margin:6px 0 4px}
+  .col-m{display:grid;grid-template-rows:1fr auto;height:100%;gap:4px;text-align:center;font-size:12px;color:var(--grigio)}
+  .barre-m{display:flex;gap:2px;align-items:end;justify-content:center}
+  .barre-m s{display:block;width:42%;border-radius:4px 4px 0 0;text-decoration:none;min-height:1px}
+  .barre-m s.e{background:var(--smeraldo)}
+  .barre-m s.u{background:var(--salvia)}
+  table.tab td.n,table.tab th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tab tr.totale td{font-weight:500;background:var(--carta)}
+  table.tab tr.fatta td{color:var(--grigio);text-decoration:line-through}
+  table.tab tr.fatta td:last-child,table.tab tr.fatta td:nth-last-child(2){text-decoration:none}
+  table.tab small{color:var(--grigio)}
+  .cifra-grande{font-family:var(--serif);font-size:46px;color:var(--blu);line-height:1.1;margin:10px 0 4px}
+  .passi{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px}
+  .moduli{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .modulo{display:grid;gap:6px;align-content:start;padding:14px 16px;background:#fff;border:1px solid var(--perla);border-radius:12px;text-align:left;font:inherit;color:inherit}
+  .modulo b{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--blu)}
+  .modulo span{font-size:14px;color:var(--grigio)}
+  .modulo select{padding:8px 10px;border:1px solid #cfc8b8;border-radius:8px;background:#fff;min-width:0}
+  .modulo-az{display:flex;gap:6px;flex-wrap:wrap}
+  .moduli.piccoli .modulo{cursor:pointer}
+  .moduli.piccoli .modulo:hover{border-color:var(--oro)}
+  .timbro-carica{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .timbro-carica img{max-height:70px;border:1px solid var(--perla);border-radius:8px}
+  .giorno-testa{display:grid;gap:2px;padding:16px 20px;border-radius:12px;background:var(--smeraldo);color:#fff;margin-bottom:16px}
+  .giorno-testa b{font-family:var(--serif);font-weight:400;font-size:30px}
+  .scaletta-giorno{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  .scaletta-giorno li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:10px 0;border-top:1px solid #eee8dc;font-size:17px}
+  .scaletta-giorno li:first-child{border-top:0}
+  .scaletta-giorno time{font-variant-numeric:tabular-nums;color:var(--smeraldo);font-weight:500}
+  .scaletta-giorno small{display:block;color:var(--grigio);font-size:13.5px}
+  .scaletta-giorno li.passato{opacity:.45}
+  .ev.uscita{background:#e3e8df;color:#3f4b3a}
+  .ev.compito{background:#efede8;color:var(--grigio)}
+  .ev.fisco{background:#fbf3e1;color:var(--blu);box-shadow:inset 2px 0 0 var(--oro)}
+  .a4 .linea{display:inline-block;border-bottom:1px solid #9a9488;height:1.1em;vertical-align:bottom;max-width:100%}
+  .a4 .timbro{display:grid;place-items:center;width:130px;height:80px;margin-top:10px;border:1px dashed #b9b19f;border-radius:8px;font-size:11px;color:#9a9488}
+  .a4 .timbro img{max-width:100%;max-height:100%}
+  .a4 .clausole{padding-left:20px;display:grid;gap:8px;font-size:14.5px}
+  .a4 .piccolo{font-size:12.5px;color:var(--grigio)}
+  .a4 .nota-modello{font-size:11.5px;color:#8a6d2c;margin-top:16px}
+  .a4 table.scheda th{width:38%;font-weight:500;color:var(--grigio);vertical-align:top}
+  .a4 .foto-doc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .a4 .foto-doc img{width:110px;height:110px;object-fit:cover;border-radius:6px}
+  .a4 .domande-doc{padding-left:20px;display:grid;gap:10px;font-size:14.5px}
+  .a4 .firme div{min-height:120px}
+  .segnaposti{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .segnaposto{display:grid;justify-items:center;gap:4px;padding:22px 14px;border:1px solid var(--oro);border-radius:6px;text-align:center;break-inside:avoid}
+  .segnaposto img{width:34px}
+  .segnaposto b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--blu)}
+  .segnaposto span{font-size:13px;color:var(--grigio)}
+  .tableau{text-align:center}
+  .tableau>img{width:60px}
+  .tableau-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px;text-align:center}
+  .tableau-grid h3{color:var(--smeraldo)}
+  .tableau-grid p{margin:2px 0}
+  .buono-doc{text-align:center;border:2px solid var(--oro);padding:30px}
+  .buono-doc>img{width:70px}
+  .buono-doc .scheda{max-width:460px;margin:16px auto;text-align:left}
+  .buono-doc .timbro{margin:16px auto 0}
+  @media(max-width:760px){.mattino-grid{grid-template-columns:1fr}.grafico{height:120px}.tableau-grid{grid-template-columns:1fr 1fr}.cifra-grande{font-size:38px}}
   @media print{
     body>*:not(.stampa){display:none!important}
     .stampa{position:static;background:none;padding:0;overflow:visible}
@@ -284,670 +381,11 @@
 </div>
 <div class="avviso" id="avviso" role="status" hidden></div>
 
-<script>
-{
-/* ================= Basi ================= */
-const $ = id => document.getElementById(id);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const oggiISO = () => iso(new Date());
-const piuGiorni = (n, base = new Date()) => { const d = new Date(base); d.setDate(d.getDate() + n); return iso(d); };
-const dIt = s => s ? new Date(s + 'T00:00:00').toLocaleDateString('it-IT', {day:'numeric', month:'short', year:'numeric'}) : '—';
-const dLungo = s => s ? new Date(s + 'T00:00:00').toLocaleDateString('it-IT', {weekday:'long', day:'numeric', month:'long', year:'numeric'}) : 'da definire';
-const quando = t => new Date(t).toLocaleString('it-IT', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
-const eur = n => { const [i, d] = (Math.round((+n || 0) * 100) / 100).toFixed(2).split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d === '00' ? '' : ',' + d) + ' €'; };
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const getP = (o, p) => p.split('.').reduce((x, k) => x == null ? undefined : x[k], o);
-const setP = (o, p, v) => { const k = p.split('.'); let x = o; for (let i = 0; i < k.length - 1; i++) x = x[k[i]] ?? (x[k[i]] = {}); x[k.at(-1)] = v; };
-function avviso(t){ const a = $('avviso'); a.textContent = t; a.hidden = false; clearTimeout(avviso.t); avviso.t = setTimeout(() => a.hidden = true, 2600); }
-
-const wa = (tel, testo) => `https://wa.me/${String(tel || '').replace(/\D/g, '').replace(/^(?!39)(?=\d{9,10}$)/, '39')}?text=${encodeURIComponent(testo)}`;
-const LEGALE = "Suprema Event è un marchio di Suprema Future X di Giuliano Caratelli · P. IVA 17548131006 · Via Mazzini 47, 00030 Montelanico (RM) · eventi@supremaofficial.com";
-const PLANNER = {G:["Giuliano Caratelli","393474429091","+39 347 442 9091"], A:["Alba Galeotti","393880640372","+39 388 064 0372"]};
-const TIPI = ["Matrimonio","Compleanno","Diciottesimo","Aperitivo","Cena privata","Battesimo","Comunione o cresima","Laurea","Anniversario","Baby shower","Evento aziendale","Cena di gala","Capodanno","Altro"];
-const FONTI = ["","Instagram","Facebook","Google","Sito web","Passaparola","Evento a cui ha partecipato","Altro"];
-const SERVIZI = ["Location","Catering","Torta","Fiori e allestimento","Musica e DJ","Foto e video","Inviti e grafica","Animazione","Luci e audio","Noleggio arredi","Bomboniere","Transfer ospiti","Hostess e staff"];
-const STILI = [["Elegante classico","1758705477576-8783430d55b6"],["Giardino romantico","1534710961216-75c88202f43e"],["Sera glamour","1536392706976-e486e2ba97af"],["Tavola conviviale","1547573854-74d2a71d0826"],["Festa in musica","1517263904808-5dc91e3e7044"],["Pranzo all'aperto","1561593367-66c79c2294e6"],["Luci e stelle","1640687997745-11fd29b470a5"],["Brindisi e bollicine","1519671482749-fd09be7ccebf"]];
-const COLORI = [["Blu notte","#142A4E"],["Oro champagne","#C9A45C"],["Avorio","#F6F1E7"],["Verde salvia","#8A9A82"],["Verde smeraldo","#0F5A47"],["Grigio perla","#D8D6D0"],["Lavanda","#A9A6CB"],["Sabbia","#D8C6A5"],["Azzurro polvere","#9DB4C8"],["Bianco latte","#FBF8F2"]];
-const PASSI = ["Caffè a distanza","Briefing","Preventivo","Organizzazione","Il grande giorno"];
-const STATI_DOC = ["Bozza","Inviato","Visto dal cliente","Approvato","Firmato"];
-
-const GRUPPO = t => /Matrimonio/.test(t) ? 'matrimonio' : /Compleanno|Diciottesimo|Laurea|Anniversario|Capodanno/.test(t) ? 'compleanno' : /Aperitivo|Cena privata/.test(t) ? 'aperitivo' : /aziendale|gala/i.test(t) ? 'azienda' : /Battesimo|Comunione|Baby/.test(t) ? 'famiglia' : 'altro';
-const PAGINA = t => /gala/i.test(t) ? 'eventi/gala-e-cerimonie.html' : ({matrimonio:'eventi/matrimoni.html', compleanno:'eventi/compleanni.html', aperitivo:'eventi/aperitivi.html', azienda:'eventi/eventi-aziendali.html'})[GRUPPO(t)] || 'eventi/feste-private.html';
-
-const DOMANDE = {
-  g:["Cosa festeggiate e perché è importante per voi?","Come vorreste che si sentissero gli ospiti entrando?","C'è qualcosa che NON volete assolutamente?","Qual è il momento che non deve mancare?","Avete già una data, o un periodo?","Chi altro decide con voi?","Ospiti con esigenze particolari: bambini, anziani, accessibilità, allergie?"],
-  matrimonio:["Rito civile, religioso o simbolico?","Cerimonia e ricevimento nello stesso posto?","Avete già testimoni, fotografo o altri fornitori?","Primo ballo, taglio della torta, lancio del bouquet: cosa sì e cosa no?","Partecipazioni, tableau e segnaposto: che stile?","Lista nozze o viaggio di nozze?"],
-  compleanno:["È una festa a sorpresa?","Età del festeggiato e degli ospiti?","Tema o dress code?","Musica dal vivo, DJ o playlist?","Torta e brindisi: come li immaginate?"],
-  aperitivo:["In piedi o seduti?","Orario di inizio e durata?","Bevande: open bar, vini, analcolici?","Menù: finger food, buffet o servito?"],
-  azienda:["Qual è l'obiettivo dell'evento?","Servono palco, microfoni, proiettore?","Logo e colori aziendali da usare?","Chi è il referente in azienda?","Dati per la fattura?","Ci sono relatori o ospiti importanti?"],
-  famiglia:["Cerimonia in chiesa o in un altro luogo?","Quanti bambini? Serve animazione o uno spazio per loro?","Bomboniere o confetti?","Tema e colori?"],
-  altro:["Come immaginate la festa dall'inizio alla fine?","Cosa vi è piaciuto in altre feste a cui siete stati?"]
-};
-const CHECKLIST = {
-  base:["Preventivo firmato e acconto ricevuto","Sopralluogo della location","Catering e menù confermati","Prova menù","Fiori e allestimento confermati","Musica confermata","Foto e video confermati","Scaletta definitiva condivisa con i fornitori","Lista ospiti definitiva","Piantina dei tavoli","Briefing con lo staff","Conferma finale a tutti i fornitori, 7 giorni prima","Saldo ricevuto","Questionario di gradimento inviato"],
-  matrimonio:["Documenti per il rito","Partecipazioni inviate","Tableau de mariage e segnaposto","Bomboniere","Prova trucco e acconciatura","Auto degli sposi"],
-  compleanno:["Torta personalizzata","Inviti inviati","Allestimento a tema"],
-  aperitivo:["Carta dei drink","Permessi per musica e orari"],
-  azienda:["Dati per la fattura","Materiali con logo","Prova audio e video","Accrediti e lista nominativa"],
-  famiglia:["Accordi con la parrocchia o il luogo della cerimonia","Animazione per bambini","Confetti e bomboniere"],
-  altro:[]
-};
-
-/* ================= Archivio (su questo dispositivo) ================= */
-const K = 'se_xdisk';
-let DB = carica();
-function carica(){ try { return Object.assign({clienti:[], fornitori:[], agenda:[]}, JSON.parse(localStorage.getItem(K) || '{}')); } catch { return {clienti:[], fornitori:[], agenda:[]}; } }
-function salva(){
-  try { localStorage.setItem(K, JSON.stringify(DB)); $('salvato').textContent = 'Salvato ' + new Date().toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'}); }
-  catch { $('salvato').textContent = 'Non salvato: memoria piena'; }
-}
-const trova = id => DB.clienti.find(c => c.id === id);
-const nome = c => c.cliente.nome || 'Cliente senza nome';
-const storia = (c, testo) => (c.storia ||= []).unshift({t:Date.now(), testo});
-const linkCli = c => c.stato === 'call' ? `#call/${c.id}` : c.stato === 'bozza' ? `#bozze/${c.id}` : `#def/c/${c.id}`;
-
-function nuovoCliente(){
-  const c = {id:uid(), stato:'call', creato:Date.now(), planner:'G',
-    cliente:{nome:'', tel:'', email:'', fonte:'', decide:''},
-    festa:{tipo:'Matrimonio', data:'', flessibile:false, ospiti:'', zona:'', location:'Da trovare', locNome:'', momento:'Sera'},
-    domande:{}, stile:{s:[], c:[], note:''}, servizi:{}, budget:{min:'', max:'', pacchetto:'Signature', note:''},
-    scalettaDes:[], appunti:{testo:'', prossimi:'', ricontatto:''}, durata:0, storia:[]};
-  storia(c, 'Scheda videochiamata aperta');
-  DB.clienti.unshift(c); salva(); return c;
-}
-
-/* ================= Collegamento con l'area clienti ================= */
-function nuovoPin(){
-  let l; try { l = JSON.parse(localStorage.getItem('se_pin_clienti') || '[]'); } catch { l = []; }
-  const usati = new Set([...l.map(x => x.pin), ...DB.clienti.map(x => x.pin).filter(Boolean), '246810']);
-  let p; do { const a = new Uint32Array(1); crypto.getRandomValues(a); p = String(a[0] % 900000 + 100000); } while (usati.has(p) || /^(\d)\1+$/.test(p));
-  return p;
-}
-function syncArea(c){
-  if (!c.pin) return;
-  let l; try { l = JSON.parse(localStorage.getItem('se_pin_clienti') || '[]'); } catch { l = []; }
-  const rec = {pin:c.pin, nome:nome(c), evento:c.festa.tipo, data:c.festa.data, ospiti:+c.festa.ospiti || null, planner:c.planner || 'G', passo:+c.passo || 3, creato:c.creato, daXdisk:true,
-    scaletta:(c.scaletta || []).filter(r => r.cosa).map(r => [r.ora || '', r.cosa]),
-    fornitori:(c.fornEv || []).map(f => [f.cat || f.nome || 'Fornitore', f.stato === 'Confermato']),
-    pagamenti:(c.pagamenti || []).map(p => [p.voce, p.data, !!p.pagato]),
-    documenti:docDefinitivi(c).map(d => d.nome),
-    agg:(c.agg || []).map(a => [a.data, a.testo]),
-    galleria:c.dopo?.galleria || ''};
-  const i = l.findIndex(x => x.pin === c.pin); if (i >= 0) l[i] = rec; else l.unshift(rec);
-  try { localStorage.setItem('se_pin_clienti', JSON.stringify(l)); } catch {}
-}
-const areaUrl = new URL('../area-clienti/index.html', location.href).href;
-const msgPin = c => `Ciao ${nome(c)}! Da oggi potete seguire la vostra festa (${c.festa.tipo}, ${dLungo(c.festa.data)}) nella vostra area clienti Suprema Event.\n\nIndirizzo: ${areaUrl}\nIl vostro PIN personale: ${c.pin}\n\nTenetelo per voi: è la chiave della vostra area. A presto!`;
-
-/* ================= Campi collegati ================= */
-let ROOT = null;           // l'oggetto che i campi modificano (un cliente o l'archivio)
-const campo = (p, label, o = {}) => {
-  const v = getP(ROOT, p) ?? '';
-  const r = o.r ? ` data-r="${o.r}"` : '';
-  let ctl;
-  if (o.area) ctl = `<textarea data-b="${p}" rows="${o.rows || 3}" placeholder="${esc(o.ph || '')}"${r}>${esc(v)}</textarea>`;
-  else if (o.sel) ctl = `<select data-b="${p}"${r}>${o.sel.map(x => Array.isArray(x) ? `<option value="${esc(x[0])}" ${String(v) === String(x[0]) ? 'selected' : ''}>${esc(x[1])}</option>` : `<option ${v === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
-  else ctl = `<input data-b="${p}" type="${o.type || 'text'}"${o.type === 'number' ? ' data-num inputmode="decimal"' : ''} value="${esc(v)}" placeholder="${esc(o.ph || '')}"${o.auto ? ` autocomplete="${o.auto}"` : ''}${r}>`;
-  return `<label class="campo ${o.pieno ? 'pieno' : ''}"><span>${label}</span>${ctl}</label>`;
-};
-const spunta = (p, label, r) => `<label class="spunta"><input type="checkbox" data-b="${p}" ${getP(ROOT, p) ? 'checked' : ''}${r ? ` data-r="${r}"` : ''}><span>${label}</span></label>`;
-const COLS = {
-  scalettaDes:[{k:'ora', l:'Ora', t:'time'}, {k:'cosa', l:'Momento'}],
-  scalettaProp:[{k:'ora', l:'Ora', t:'time'}, {k:'cosa', l:'Momento'}],
-  scaletta:[{k:'ora', l:'Ora', t:'time'}, {k:'cosa', l:'Momento'}, {k:'chi', l:'Chi se ne occupa'}],
-  righe:[{k:'voce', l:'Voce'}, {k:'qta', l:'Quantità', t:'number', r:'tot', d:1}, {k:'prezzo', l:'Prezzo unitario €', t:'number', r:'tot'}, {k:'_tot', l:'Totale', calc:true}],
-  fornitori:[{k:'nome', l:'Fornitore'}, {k:'cat', l:'Categoria', sel:['', ...SERVIZI, 'Altro']}, {k:'tel', l:'Telefono', t:'tel'}, {k:'email', l:'Email', t:'email'}, {k:'prezzo', l:'Prezzo indicativo'}, {k:'voto', l:'Valutazione', sel:['', '★', '★★', '★★★', '★★★★', '★★★★★']}, {k:'disp', l:'Disponibilità e note'}],
-  fornEv:[{k:'cat', l:'Servizio', sel:['', ...SERVIZI, 'Altro']}, {k:'nome', l:'Fornitore', fornitori:true}, {k:'stato', l:'Stato', sel:['Da contattare', 'Richiesto', 'Confermato']}, {k:'costo', l:'Costo €', t:'number'}, {k:'note', l:'Note'}, {k:'_ordine', l:'', az:'ordine', testo:'Ordine'}],
-  ospiti:[{k:'nome', l:'Ospite'}, {k:'gruppo', l:'Gruppo'}, {k:'conf', l:'Presenza', sel:['In attesa', 'Sì', 'No']}, {k:'tavolo', l:'Tavolo', t:'number'}, {k:'menu', l:'Menù', sel:['Standard', 'Vegetariano', 'Vegano', 'Bambino', 'Senza glutine', 'Altro']}, {k:'allergie', l:'Allergie e note'}],
-  pagamenti:[{k:'voce', l:'Voce'}, {k:'data', l:'Scadenza', t:'date'}, {k:'importo', l:'Importo €', t:'number'}, {k:'pagato', l:'Pagato', t:'chk'}, {k:'_prom', l:'', az:'promemoria', testo:'Promemoria'}],
-  staff:[{k:'nome', l:'Nome'}, {k:'ruolo', l:'Ruolo', sel:['Event planner', 'Assistente di sala', 'Hostess', 'Staff', 'Tecnico', 'Altro']}, {k:'dalle', l:'Dalle', t:'time'}, {k:'alle', l:'Alle', t:'time'}, {k:'costo', l:'Costo €', t:'number'}],
-  costiExtra:[{k:'voce', l:'Voce di costo'}, {k:'importo', l:'Importo €', t:'number'}]
-};
-function righe(path, testoAgg = 'Aggiungi una riga'){
-  const nomeL = path.split('.').at(-1), cols = COLS[nomeL], l = getP(ROOT, path) || [];
-  const nomiForn = DB.fornitori.map(f => f.nome).filter(Boolean);
-  const cella = (p, v, c, i) => {
-    if (c.calc) return `<span class="totale-riga" id="rt-${i}">${eur((+l[i].qta || 0) * (+l[i].prezzo || 0))}</span>`;
-    if (c.az) return `<button type="button" class="az-riga" data-az="${c.az}" data-i="${i}">${c.testo}</button>`;
-    if (c.t === 'chk') return `<input type="checkbox" data-b="${p}" ${v ? 'checked' : ''} aria-label="${c.l}">`;
-    if (c.fornitori) return `<input data-b="${p}" list="dlForn" value="${esc(v ?? '')}" aria-label="${c.l}">`;
-    if (c.sel) return `<select data-b="${p}" aria-label="${c.l}">${c.sel.map(x => `<option ${v === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
-    return `<input data-b="${p}" type="${c.t || 'text'}"${c.t === 'number' ? ' data-num inputmode="decimal"' : ''} value="${esc(v ?? '')}" aria-label="${c.l}"${c.r ? ` data-r="${c.r}"` : ''}>`;
-  };
-  return `<div class="righe">${l.length ? `<table><thead><tr>${cols.map(c => `<th>${c.l}</th>`).join('')}<th></th></tr></thead><tbody>${
-    l.map((r, i) => `<tr>${cols.map(c => `<td>${cella(`${path}.${i}.${c.k}`, r[c.k], c, i)}</td>`).join('')}<td><button type="button" class="x-riga" data-rm="${path}" data-i="${i}" aria-label="Togli la riga">×</button></td></tr>`).join('')
-  }</tbody></table>` : '<p class="vuoto">Ancora niente.</p>'}<button type="button" class="btn btn-piccolo" data-add="${path}">${testoAgg}</button>${nomiForn.length ? `<datalist id="dlForn">${nomiForn.map(n => `<option value="${esc(n)}">`).join('')}</datalist>` : ''}</div>`;
-}
-function onCampo(e){
-  const el = e.target.closest('[data-b]'); if (!el || !ROOT) return;
-  if (e.type === 'change' && el.tagName !== 'SELECT' && el.type !== 'checkbox' && el.type !== 'date' && el.type !== 'time') return;
-  let v = el.type === 'checkbox' ? el.checked : el.value;
-  if (el.hasAttribute('data-num')) v = v === '' ? '' : +String(v).replace(',', '.');
-  setP(ROOT, el.dataset.b, v);
-  if (ROOT.id) ROOT.mod = Date.now();
-  salva();
-  if (ROOT.stato === 'definitivo') { clearTimeout(onCampo.t); onCampo.t = setTimeout(() => syncArea(ROOT), 400); }
-  if (el.dataset.r === 'tot') aggiornaTot();
-  if (el.dataset.r === 'render') render();
-}
-document.addEventListener('input', onCampo);
-document.addEventListener('change', onCampo);
-
-/* Doppio tocco per le azioni importanti */
-function conferma(btn, testo, fn){
-  if (btn.dataset.pronto) { fn(); return; }
-  btn.dataset.pronto = 1; const prima = btn.textContent; btn.textContent = testo;
-  setTimeout(() => { if (btn.isConnected) { delete btn.dataset.pronto; btn.textContent = prima; } }, 4000);
-}
-
-/* ================= Navigazione ================= */
-let timer = null;
-const rotta = () => { const [v = '', a = '', b = '', c = ''] = decodeURIComponent(location.hash.slice(1)).split('/'); return {v, a, b, c}; };
-function briciole(parti){ $('briciole').innerHTML = [['#', 'Le tre stanze'], ...parti].map(([h, t], i, arr) => i === arr.length - 1 ? `<span>${esc(t)}</span>` : `<a href="${h}">${esc(t)}</a><span class="sep">›</span>`).join(''); }
-function render(){
-  const {v, a, b, c} = rotta();
-  if (timer && !(v === 'call' && a)) fermaTimer();
-  let html;
-  if (v === 'call' && a && trova(a)?.stato === 'call') html = vCall(trova(a), b || 'cliente');
-  else if (v === 'call') html = vElenco('call');
-  else if (v === 'bozze' && a && trova(a)?.stato === 'bozza') html = vBozza(trova(a), b || 'preventivo');
-  else if (v === 'bozze') html = vElenco('bozza');
-  else if (v === 'def' && a === 'c' && trova(b)?.stato === 'definitivo') html = vCliente(trova(b), c || 'riepilogo');
-  else if (v === 'def') html = vDef(a || 'panoramica');
-  else html = vHome();
-  $('vista').innerHTML = html;
-  dopoRender();
-}
-addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
-
-/* ================= Home: le tre stanze ================= */
-function vHome(){
-  ROOT = null; briciole([]);
-  const n = s => DB.clienti.filter(c => c.stato === s).length;
-  const stanza = (h, num, t, d, k, eti) => `<a class="stanza" href="${h}"><span class="num">${num}</span><h2>${t}</h2><p>${d}</p><div class="conta"><span>${eti}</span><b>${k}</b></div></a>`;
-  const ev = eventi().filter(e => e.d >= oggiISO() && e.d <= piuGiorni(14)).sort((x, y) => x.d.localeCompare(y.d)).slice(0, 8);
-  const pag = scadenze().slice(0, 6);
-  const h = new Date().getHours();
-  return `<section class="saluto"><h1>${h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera'}, Suprema Event</h1>
-    <p>Questa è la X-DISK, l'archivio privato di Suprema Event. Ogni festa passa da tre stanze. Si passa da una all'altra con un click e non si cancella niente: la storia della scheda viaggia con lei.</p></section>
-  <div class="stanze">
-    ${stanza('#call', '1', 'Schede videochiamata', "Il caffè a distanza. Appunti per ogni tipo di festa, domande guida, stile e budget. Accanto, la landing e i documenti da mostrare al cliente in diretta, come in un incontro dal vivo.", n('call'), 'Schede aperte')}
-    ${stanza('#bozze', '2', 'Bozze in approvazione', "Quello che emerge in videochiamata diventa preventivo, briefing e scaletta in bozza. Qui si corregge senza paura finché il cliente non approva il budget e firma.", n('bozza'), 'In attesa del cliente')}
-    ${stanza('#def', '3', 'X-DISK definitivo', "Solo feste approvate e firmate. Qui vivono CRM, calendario, documenti definitivi, pagamenti, fornitori, ospiti, staff e statistiche. Da qui si aggiorna l'area clienti.", n('definitivo'), 'Feste confermate')}
-  </div>
-  <div class="flusso"><b>Videochiamata</b><span class="freccia">→</span><span>«Trasferisci in bozza»</span><span class="freccia">→</span><b>Bozza</b><span class="freccia">→</span><span>budget approvato e firma del cliente</span><span class="freccia">→</span><b>Definitivo</b><span>, con PIN e area clienti attivati da soli.</span></div>
-  <div class="colonne">
-    <div class="riquadro"><h3>Prossimi 14 giorni</h3>${ev.length ? `<ul class="lista">${ev.map(e => `<li><a href="${e.link}">${esc(e.t)}</a><time>${dIt(e.d)}</time></li>`).join('')}</ul>` : '<p class="vuoto">Niente in agenda.</p>'}</div>
-    <div class="riquadro"><h3>Pagamenti da seguire</h3>${pag.length ? `<ul class="lista">${pag.map(p => `<li><a href="#def/c/${p.c.id}/pagamenti">${esc(p.voce)} · ${esc(nome(p.c))}</a><time>${p.scaduto ? 'scaduto ' : ''}${dIt(p.data)}</time></li>`).join('')}</ul>` : '<p class="vuoto">Nessun pagamento in sospeso.</p>'}</div>
-    <div class="riquadro"><h3>Strumenti</h3><div class="strumenti-home">
-      <a class="btn btn-blu" href="#call" data-az="nuovaCall">Nuova videochiamata</a>
-      <a class="btn btn-linea" href="../documenti/index.html">Modelli dei documenti</a>
-      <button type="button" class="btn btn-linea" data-az="esporta">Scarica una copia di sicurezza</button>
-      <label class="btn btn-linea" style="cursor:pointer">Ripristina da una copia<input type="file" accept="application/json,.json" id="importa" hidden></label>
-      ${DB.clienti.some(c => c.esempio) ? '<button type="button" class="btn btn-linea" data-az="togliEsempi">Togli i dati di esempio</button>' : '<button type="button" class="btn btn-linea" data-az="esempi">Carica dati di esempio</button>'}
-    </div><p class="nota">I dati restano su questo dispositivo. La copia automatica su Google Drive arriva quando la X-DISK sarà online.</p></div>
-  </div>`;
-}
-
-/* ================= Elenchi delle stanze ================= */
-function vElenco(stato){
-  ROOT = null;
-  const T = {call:['Schede videochiamata', 'Una scheda per ogni caffè a distanza. Apritela durante la chiamata: a sinistra gli appunti, a destra quello che mostrate al cliente.'],
-             bozza:['Bozze in approvazione', 'Preventivi e documenti da far approvare. Diventano definitivi quando il cliente approva il budget e firma.']}[stato];
-  briciole([['', T[0]]]);
-  const l = DB.clienti.filter(c => c.stato === stato);
-  return `<div class="testa-vista"><div><h1>${T[0]}</h1><p>${T[1]}</p></div>${stato === 'call' ? '<button type="button" class="btn btn-oro" data-az="nuovaCall">Nuova videochiamata</button>' : ''}</div>
-  ${l.length ? `<div class="carte">${l.map(carta).join('')}</div>` : `<p class="vuoto">${stato === 'call' ? 'Nessuna scheda aperta. Iniziate una nuova videochiamata.' : 'Nessuna bozza. Le bozze nascono dalle schede videochiamata.'}</p>`}`;
-}
-function carta(c){
-  const p = c.docs?.preventivo;
-  return `<a class="carta" href="${linkCli(c)}"><b>${esc(nome(c))}</b><span>${esc(c.festa.tipo)} · ${dIt(c.festa.data)}${c.festa.ospiti ? ' · ' + c.festa.ospiti + ' ospiti' : ''}</span>
-    <small>Aggiornata ${quando(c.mod || c.creato)}</small><span>${p ? `<span class="chip ${chipStato(p.stato)}">${esc(p.stato)}</span> ` : ''}${c.esempio ? '<span class="chip esempio">Esempio</span>' : ''}</span></a>`;
-}
-const chipStato = s => s === 'Firmato' || s === 'Approvato' ? 'verde' : s === 'Bozza' ? '' : 'salvia';
-
-/* ================= 1. Videochiamata ================= */
-let SCHERMO = {modo:'sito', url:'../index.html', chiave:'inizio'};
-function vCall(c, tab){
-  ROOT = c; briciole([['#call', 'Videochiamata'], ['', nome(c)]]);
-  const T = [['cliente','Cliente'],['festa','La festa'],['domande','Domande guida'],['stile','Stile'],['servizi','Servizi'],['budget','Budget'],['scaletta','Scaletta'],['appunti','Appunti']];
-  const gr = GRUPPO(c.festa.tipo);
-  let corpo = '';
-  if (tab === 'cliente') corpo = `<div class="campi">${campo('cliente.nome', 'Nome o nomi', {auto:'name', ph:'Es. Sofia e Marco', r:'nome'})}${campo('cliente.tel', 'Telefono / WhatsApp', {type:'tel', auto:'tel'})}${campo('cliente.email', 'Email', {type:'email', auto:'email'})}${campo('cliente.fonte', 'Come ci ha conosciuto', {sel:FONTI})}${campo('cliente.decide', 'Chi decide con loro', {ph:'Es. i genitori della sposa', pieno:true})}${campo('planner', 'Event planner che segue la festa', {sel:[['G','Giuliano Caratelli'],['A','Alba Galeotti']], pieno:true})}</div>`;
-  if (tab === 'festa') corpo = `<div class="campi">${campo('festa.tipo', 'Tipo di festa', {sel:TIPI, r:'render'})}${campo('festa.data', 'Data', {type:'date'})}<div class="campo pieno">${spunta('festa.flessibile', 'La data è flessibile')}</div>${campo('festa.ospiti', 'Ospiti', {type:'number'})}${campo('festa.momento', 'Momento', {sel:['Mattina','Pranzo','Pomeriggio','Sera','Tutto il giorno']})}${campo('festa.zona', 'Zona o città')}${campo('festa.location', 'Location', {sel:['Da trovare','Già scelta','Hanno delle idee']})}${campo('festa.locNome', 'Nome o idee di location', {pieno:true})}</div>`;
-  if (tab === 'domande') {
-    const blocco = (k, tit) => `<h3 class="sezione-t">${tit}</h3>${DOMANDE[k].map((q, i) => `<label class="domanda"><span>${esc(q)}</span><textarea data-b="domande.${k}_${i}" rows="1">${esc(c.domande[k + '_' + i] || '')}</textarea></label>`).join('')}`;
-    corpo = blocco(gr, 'Per ' + c.festa.tipo.toLowerCase()) + blocco('g', 'Per ogni festa') + '<p class="nota">Le domande cambiano con il tipo di festa scelto nella scheda «La festa».</p>';
-  }
-  if (tab === 'stile') corpo = `<h3 class="sezione-t">Atmosfere</h3><p class="nota" style="margin:-4px 0 10px">Mostratele anche a schermo: il cliente vi dice quali sente sue.</p><div class="mood">${STILI.map(([n, id]) => `<button type="button" class="${c.stile.s.includes(n) ? 'on' : ''}" data-az="stile" data-n="${esc(n)}" aria-pressed="${c.stile.s.includes(n)}" style="background-image:url('../foto/${id}.jpg')"><span>${n}</span></button>`).join('')}</div>
-    <h3 class="sezione-t">Colori</h3><div class="colori">${COLORI.map(([n, h]) => `<button type="button" class="${c.stile.c.includes(n) ? 'on' : ''}" data-az="colore" data-n="${esc(n)}" aria-pressed="${c.stile.c.includes(n)}"><i style="background:${h}"></i>${n}</button>`).join('')}</div>
-    <div class="campi" style="margin-top:16px">${campo('stile.note', 'Note su stile, fiori, materiali', {area:true, pieno:true})}</div>`;
-  if (tab === 'servizi') corpo = `<p class="nota" style="margin:0 0 12px">Spuntate quello che serve. Diventerà una riga del preventivo.</p><div class="servizi">${SERVIZI.map(s => `<div class="servizio">${spunta(`servizi.${s}.on`, s)}<input type="text" data-b="servizi.${s}.note" value="${esc(c.servizi[s]?.note || '')}" placeholder="Note" aria-label="Note su ${s}"></div>`).join('')}</div>`;
-  if (tab === 'budget') corpo = `<div class="campi">${campo('budget.min', 'Budget da €', {type:'number'})}${campo('budget.max', 'Budget fino a €', {type:'number'})}${campo('budget.pacchetto', 'Pacchetto che sembra adatto', {sel:['Essenziale','Signature',"Sigillo d'oro",'Da capire']})}${campo('budget.note', 'Note su budget e pagamenti', {area:true, pieno:true, ph:'Es. preferiscono pagare in tre rate'})}</div><p class="nota">Per una cifra indicativa davanti al cliente aprite «Calcola la tua festa» nello schermo a destra.</p>`;
-  if (tab === 'scaletta') corpo = `<p class="nota" style="margin:0 0 12px">Come immagina la giornata il cliente. Diventerà la scaletta proposta nella bozza.</p>${righe('scalettaDes', 'Aggiungi un momento')}`;
-  if (tab === 'appunti') corpo = `<div class="campi">${campo('appunti.testo', 'Appunti liberi', {area:true, rows:8, pieno:true})}${campo('appunti.prossimi', 'Prossimi passi concordati', {area:true, pieno:true})}${campo('appunti.ricontatto', 'Data per risentirsi', {type:'date'})}</div><p class="nota">La data per risentirsi compare nel calendario della X-DISK.</p>`;
-  const durata = `${String(Math.floor((c.durata || 0) / 60)).padStart(2, '0')}:${String((c.durata || 0) % 60).padStart(2, '0')}`;
-  return `<div class="call">
-    <div class="call-sx">
-      <div class="call-testa"><input class="nome-grande" data-b="cliente.nome" value="${esc(c.cliente.nome)}" placeholder="Nome del cliente" aria-label="Nome del cliente">
-        <div class="timer ${timer ? 'va' : ''}" id="timerBox"><span class="punto"></span><span id="tempo">${durata}</span><button type="button" class="btn btn-piccolo" data-az="timer">${timer ? 'Pausa' : 'Avvia'}</button></div></div>
-      <nav class="tabs" aria-label="Schede di appunti">${T.map(([k, t]) => `<a href="#call/${c.id}/${k}" class="${k === tab ? 'on' : ''}">${t}</a>`).join('')}</nav>
-      <div>${corpo}</div>
-      <div class="call-piede"><button type="button" class="btn btn-linea" data-az="eliminaCall">Elimina la scheda</button><button type="button" class="btn btn-oro" data-az="aBozza">Trasferisci in bozza di approvazione</button></div>
-    </div>
-    <div class="call-dx">${vSchermo(c)}</div>
-  </div>`;
-}
-function vSchermo(c){
-  const pag = PAGINA(c.festa.tipo);
-  const SITO = [['inizio','La landing','../index.html'],['eventi','Cosa organizziamo','../index.html#eventi'],['pagina','Pagina ' + c.festa.tipo.toLowerCase(),'../' + pag],['galleria','Foto','../index.html#galleria'],['pacchetti','Pacchetti','../index.html#pacchetti'],['calcola','Calcola la festa','../index.html#calcola'],['stile','Il vostro stile','../index.html#stile'],['area','Area clienti','../area-clienti/index.html'],['aziende','Per le aziende','../aziende.html']];
-  const DOC = [['briefing','Briefing','../documenti/index.html#briefing'],['preventivo','Preventivo','../documenti/index.html#preventivo'],['scaletta','Scaletta','../documenti/index.html#scaletta'],['fornitori','Checklist fornitori','../documenti/index.html#fornitori']];
-  const lista = SCHERMO.modo === 'doc' ? DOC : SITO;
-  return `<div class="schermo-testa"><b>Schermo da condividere</b><div class="modi" role="group" aria-label="Cosa mostrare">
-      ${[['riep','Riepilogo'],['sito','Sito'],['doc','Documenti']].map(([k, t]) => `<button type="button" class="${SCHERMO.modo === k ? 'on' : ''}" data-az="modo" data-m="${k}">${t}</button>`).join('')}</div></div>
-    ${SCHERMO.modo === 'riep' ? '' : `<div class="vai">${lista.map(([k, t, u]) => `<button type="button" class="${SCHERMO.chiave === k ? 'on' : ''}" data-az="vai" data-k="${k}" data-u="${u}">${esc(t)}</button>`).join('')}</div>`}
-    <div class="schermo" id="schermo">${SCHERMO.modo === 'riep' ? riepilogo(c) : `<iframe id="ifr" title="Schermo da mostrare al cliente" src="${SCHERMO.url}"></iframe>`}</div>
-    <div class="schermo-piede"><button type="button" class="btn btn-piccolo" data-az="intero">Schermo intero</button>${SCHERMO.modo === 'riep' ? '<button type="button" class="btn btn-piccolo" data-az="aggRiep">Aggiorna il riepilogo</button>' : '<button type="button" class="btn btn-piccolo" data-az="finestra">Apri in una finestra da condividere</button>'}<span class="nota" style="margin:0;align-self:center">Su Meet condividete questa finestra o la scheda del browser.</span></div>`;
-}
-function riepilogo(c){
-  const serv = SERVIZI.filter(s => c.servizi[s]?.on);
-  const risposte = Object.entries(c.domande).filter(([, v]) => v && v.trim());
-  const domTesto = k => { const [g, i] = k.split('_'); return DOMANDE[g]?.[+i] || ''; };
-  return `<div class="riep"><h2>Ecco cosa abbiamo capito</h2><p class="sotto">${esc(nome(c))}: diteci se manca qualcosa, lo sistemiamo insieme adesso.</p>
-  <div class="riep-grid">
-    <div class="riep-box"><h4>La festa</h4><p>${esc(c.festa.tipo)}<br>${dLungo(c.festa.data)}${c.festa.flessibile ? ' (flessibile)' : ''}<br>${c.festa.ospiti ? esc(c.festa.ospiti) + ' ospiti · ' : ''}${esc(c.festa.momento)}${c.festa.zona ? '<br>' + esc(c.festa.zona) : ''}</p></div>
-    <div class="riep-box"><h4>Location</h4><p>${esc(c.festa.location)}${c.festa.locNome ? ': ' + esc(c.festa.locNome) : ''}</p></div>
-    <div class="riep-box"><h4>Il vostro stile</h4><p>${c.stile.s.length ? esc(c.stile.s.join(', ')) : 'Da scegliere insieme'}</p>${c.stile.c.length ? `<div class="pallini">${c.stile.c.map(n => `<i><s style="background:${(COLORI.find(x => x[0] === n) || [, '#ccc'])[1]}"></s>${esc(n)}</i>`).join('')}</div>` : ''}${c.stile.note ? `<p style="margin-top:6px">${esc(c.stile.note)}</p>` : ''}</div>
-    <div class="riep-box"><h4>Budget</h4><p>${c.budget.min || c.budget.max ? `${c.budget.min ? 'da ' + eur(c.budget.min) : ''} ${c.budget.max ? 'fino a ' + eur(c.budget.max) : ''}` : 'Da definire'}<br>Pacchetto: ${esc(c.budget.pacchetto)}</p></div>
-    <div class="riep-box" style="grid-column:1/-1"><h4>Di cosa ci occupiamo</h4>${serv.length ? `<ul>${serv.map(s => `<li>${esc(s)}${c.servizi[s].note ? ': ' + esc(c.servizi[s].note) : ''}</li>`).join('')}</ul>` : '<p>Da scegliere insieme</p>'}</div>
-    ${c.scalettaDes.length ? `<div class="riep-box" style="grid-column:1/-1"><h4>La vostra giornata</h4><ul>${c.scalettaDes.filter(r => r.cosa).map(r => `<li>${esc(r.ora || '')} ${esc(r.cosa)}</li>`).join('')}</ul></div>` : ''}
-    ${risposte.length ? `<div class="riep-box" style="grid-column:1/-1"><h4>Quello che ci avete raccontato</h4><ul>${risposte.map(([k, v]) => `<li><b>${esc(domTesto(k))}</b> ${esc(v)}</li>`).join('')}</ul></div>` : ''}
-  </div></div>`;
-}
-function fermaTimer(){ clearInterval(timer); timer = null; }
-function dopoRender(){
-  const imp = $('importa');
-  if (imp) imp.onchange = async () => {
-    const f = imp.files[0]; if (!f) return;
-    try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.clienti)) throw 0; DB = Object.assign({clienti:[], fornitori:[], agenda:[]}, d); salva(); DB.clienti.filter(c => c.stato === 'definitivo').forEach(syncArea); avviso('Copia ripristinata'); render(); }
-    catch { avviso('Questo file non è una copia della X-DISK'); }
-  };
-  if ($('firma')) attivaFirma();
-  aggiornaTot();
-}
-
-/* ================= 2. Bozze in approvazione ================= */
-function creaDocs(c){
-  const righe = [{voce:"Coordinamento ed event planner presente il giorno della festa", qta:1, prezzo:''}];
-  SERVIZI.filter(s => c.servizi[s]?.on).forEach(s => righe.push({voce:s + (c.servizi[s].note ? ': ' + c.servizi[s].note : ''), qta:s === 'Catering' ? (+c.festa.ospiti || 1) : 1, prezzo:''}));
-  return {preventivo:{numero:`${new Date().getFullYear()}-${String(DB.clienti.filter(x => x.docs).length + 1).padStart(3, '0')}`, righe, iva:'Da definire', validita:30, accontoPct:30, rata2:'', saldo:'', note:'', stato:'Bozza', storia:[]}, briefing:{aggiunte:'', stato:'Bozza'}};
-}
-function vBozza(c, tab){
-  ROOT = c; briciole([['#bozze', 'Bozze in approvazione'], ['', nome(c)]]);
-  const p = c.docs.preventivo;
-  const T = [['preventivo','Preventivo'],['briefing','Briefing'],['scaletta','Scaletta proposta'],['firma','Approvazione e firma'],['cliente','Dati del cliente']];
-  let corpo = '';
-  if (tab === 'preventivo') corpo = `<div class="campi" style="margin-bottom:14px">${campo('docs.preventivo.numero', 'Numero preventivo')}${campo('docs.preventivo.validita', 'Valido per giorni', {type:'number'})}</div>
-    ${righe('docs.preventivo.righe', 'Aggiungi una voce')}
-    <div class="campi" style="margin-top:14px">${campo('docs.preventivo.iva', 'IVA', {sel:['Da definire','Inclusa nei prezzi','Esclusa (+22%)','Non applicata'], r:'tot'})}${campo('docs.preventivo.accontoPct', 'Acconto alla firma %', {type:'number', r:'tot'})}${campo('docs.preventivo.rata2', 'Seconda rata entro', {type:'date'})}${campo('docs.preventivo.saldo', 'Saldo entro', {type:'date'})}${campo('docs.preventivo.note', 'Note per il cliente', {area:true, pieno:true})}</div>
-    <div class="totali" id="totali"></div>
-    <p class="nota">L'aliquota IVA va confermata con il commercialista prima di inviare.</p>`;
-  if (tab === 'briefing') corpo = `<p class="nota" style="margin:0 0 12px">Il briefing si compone da solo con gli appunti della videochiamata. Aggiungete qui quello che manca.</p>${campo('docs.briefing.aggiunte', 'Aggiunte al briefing', {area:true, rows:6, pieno:true})}<div style="margin-top:12px"><button type="button" class="btn btn-linea" data-az="doc" data-d="briefing">Vedi il briefing</button> <a class="btn btn-linea" href="#call/${c.id}">Rileggi gli appunti</a></div>`;
-  if (tab === 'scaletta') corpo = `${righe('scalettaProp', 'Aggiungi un momento')}<div style="margin-top:12px"><button type="button" class="btn btn-linea" data-az="doc" data-d="scaletta">Vedi la scaletta</button></div>`;
-  if (tab === 'firma') corpo = `<h3 class="sezione-t">Approvazione del budget</h3>${spunta('appr.budget', 'Il cliente ha approvato il budget del preventivo', 'render')}
-    ${c.appr.budget ? `<div class="campi" style="margin-top:10px">${campo('appr.dataBudget', 'Approvato il', {type:'date'})}${campo('appr.come', 'Come', {sel:['In videochiamata','Su WhatsApp','Per email','Di persona']})}</div>` : ''}
-    <h3 class="sezione-t">Firma del preventivo</h3>
-    ${c.appr.firma ? `<div class="firma-salvata"><img src="${c.appr.firma.img}" alt="Firma di ${esc(c.appr.firma.nome)}"><p class="nota">Firmato da <b>${esc(c.appr.firma.nome)}</b> il ${quando(c.appr.firma.data)}</p><button type="button" class="btn btn-piccolo" data-az="rifaiFirma">Rifai la firma</button></div>`
-      : `<div class="firma-box"><p class="nota" style="margin:0">Il cliente firma qui con il dito o con il mouse, di persona o condividendo lo schermo. La firma online dal telefono del cliente arriva quando la X-DISK sarà online.</p>
-        <canvas id="firma" aria-label="Spazio per la firma"></canvas>
-        <div class="campi"><label class="campo"><span>Nome di chi firma</span><input id="firmaNome" value="${esc(c.cliente.nome)}"></label><label class="spunta" style="align-self:end"><input type="checkbox" id="firmaOk"><span>Accetta il preventivo n. ${esc(p.numero)} e l'<a href="../privacy.html" target="_blank">informativa privacy</a></span></label></div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-linea" id="firmaPulisci">Cancella e rifai</button><button type="button" class="btn btn-verde" id="firmaSalva">Salva la firma</button></div></div>`}`;
-  if (tab === 'cliente') corpo = `<div class="campi">${campo('cliente.nome', 'Nome o nomi')}${campo('cliente.tel', 'Telefono / WhatsApp', {type:'tel'})}${campo('cliente.email', 'Email', {type:'email'})}${campo('festa.tipo', 'Tipo di festa', {sel:TIPI})}${campo('festa.data', 'Data', {type:'date'})}${campo('festa.ospiti', 'Ospiti', {type:'number'})}${campo('festa.locNome', 'Location', {pieno:true})}${campo('planner', 'Event planner', {sel:[['G','Giuliano Caratelli'],['A','Alba Galeotti']]})}</div>`;
-  const idx = STATI_DOC.indexOf(p.stato);
-  const pronto = c.appr.budget && c.appr.firma;
-  return `<div class="testa-vista"><div><h1>${esc(nome(c))}</h1><p>${esc(c.festa.tipo)} · ${dLungo(c.festa.data)}${c.festa.ospiti ? ' · ' + c.festa.ospiti + ' ospiti' : ''}</p></div><a class="btn btn-linea" href="#call/${c.id}" data-az="tornaCall">Riporta in videochiamata</a></div>
-  <div class="doppio"><div class="foglio-lavoro">
-    <nav class="tabs" aria-label="Documenti in bozza">${T.map(([k, t]) => `<a href="#bozze/${c.id}/${k}" class="${k === tab ? 'on' : ''}">${t}</a>`).join('')}</nav>${corpo}</div>
-  <aside class="lato">
-    <div class="riquadro"><h3>Bacheca del preventivo</h3><ul class="bacheca">${STATI_DOC.map((s, i) => `<li class="${i <= idx ? 'fatto' : i === idx + 1 ? 'ora' : ''}"><i>${i <= idx ? '✓' : ''}</i>${s}</li>`).join('')}</ul>
-      <div style="display:grid;gap:8px;margin-top:12px">
-        <button type="button" class="btn btn-linea" data-az="doc" data-d="preventivo">Anteprima per il cliente</button>
-        <button type="button" class="btn btn-linea" data-az="inviaWa">Invia su WhatsApp</button>
-        <button type="button" class="btn btn-linea" data-az="inviaMail">Invia per email</button>
-        ${idx < 2 ? '<button type="button" class="btn btn-piccolo" data-az="segna" data-s="Visto dal cliente">Il cliente l\'ha visto</button>' : ''}
-      </div></div>
-    <div class="riquadro"><h3>Per diventare definitivo</h3><ul class="bacheca condizioni">
-      <li class="${c.appr.budget ? 'fatto' : ''}"><i>${c.appr.budget ? '✓' : ''}</i>Budget approvato dal cliente</li>
-      <li class="${c.appr.firma ? 'fatto' : ''}"><i>${c.appr.firma ? '✓' : ''}</i>Preventivo firmato</li></ul>
-      <button type="button" class="btn btn-verde" style="width:100%;margin-top:12px" data-az="aDef" ${pronto ? '' : 'disabled'}>Trasferisci nella X-DISK definitiva</button>
-      <p class="nota">${pronto ? 'Al trasferimento si creano il PIN e l\'area clienti.' : 'Completate i due passi nella scheda «Approvazione e firma».'}</p></div>
-    <div class="riquadro"><h3>Storia</h3><ul class="storia">${(c.storia || []).slice(0, 8).map(s => `<li><time>${quando(s.t)}</time><span>${esc(s.testo)}</span></li>`).join('')}</ul></div>
-  </aside></div>`;
-}
-function totPrev(c){
-  const p = c.docs.preventivo;
-  const imp = p.righe.reduce((s, r) => s + (+r.qta || 0) * (+r.prezzo || 0), 0);
-  const iva = p.iva === 'Esclusa (+22%)' ? imp * .22 : 0;
-  const tot = imp + iva;
-  return {imp, iva, tot, acconto:tot * (+p.accontoPct || 0) / 100};
-}
-function aggiornaTot(){
-  const box = $('totali'); if (!box || !ROOT?.docs) return;
-  const p = ROOT.docs.preventivo, t = totPrev(ROOT);
-  p.righe.forEach((r, i) => { const el = $('rt-' + i); if (el) el.textContent = eur((+r.qta || 0) * (+r.prezzo || 0)); });
-  box.innerHTML = `${t.iva ? `<div><span>Imponibile</span><span>${eur(t.imp)}</span></div><div><span>IVA 22%</span><span>${eur(t.iva)}</span></div>` : ''}<div class="grande"><span>Totale</span><span>${eur(t.tot)}</span></div><div><span>Acconto alla firma (${+p.accontoPct || 0}%)</span><span>${eur(t.acconto)}</span></div>`;
-}
-
-/* Firma */
-function attivaFirma(){
-  const cv = $('firma'), ctx = cv.getContext('2d');
-  const dpr = devicePixelRatio || 1; cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; ctx.scale(dpr, dpr);
-  ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#142A4E';
-  let giu = false, segni = false;
-  const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  cv.onpointerdown = e => { giu = true; cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.moveTo(...pt(e)); };
-  cv.onpointermove = e => { if (!giu) return; ctx.lineTo(...pt(e)); ctx.stroke(); segni = true; };
-  cv.onpointerup = cv.onpointercancel = () => giu = false;
-  $('firmaPulisci').onclick = () => { ctx.clearRect(0, 0, cv.width, cv.height); segni = false; };
-  $('firmaSalva').onclick = () => {
-    const n = $('firmaNome').value.trim();
-    if (!segni) return avviso('Manca la firma');
-    if (!n) return avviso('Scrivete il nome di chi firma');
-    if (!$('firmaOk').checked) return avviso("Serve la spunta di accettazione");
-    ROOT.appr.firma = {img:cv.toDataURL('image/png'), nome:n, data:new Date().toISOString()};
-    ROOT.docs.preventivo.stato = 'Firmato'; ROOT.docs.preventivo.storia.push({t:Date.now(), s:'Firmato'});
-    storia(ROOT, 'Preventivo firmato da ' + n); salva(); render(); avviso('Firma salvata');
-  };
-}
-
-/* ================= 3. X-DISK definitivo ================= */
-function trasferisciDef(c){
-  const t = totPrev(c), p = c.docs.preventivo, oggi = oggiISO();
-  c.stato = 'definitivo'; c.pin ||= nuovoPin(); c.passo = 3; c.confermato = Date.now();
-  const gr = GRUPPO(c.festa.tipo);
-  c.checklist = [...CHECKLIST.base, ...CHECKLIST[gr]].map(x => ({t:x, ok:x.startsWith('Preventivo firmato')}));
-  c.scaletta = (c.scalettaProp || []).map(r => ({...r, chi:''}));
-  c.fornEv = SERVIZI.filter(s => c.servizi[s]?.on).map(s => ({cat:s, nome:'', stato:'Da contattare', costo:'', note:c.servizi[s].note || ''}));
-  const acc = Math.round(t.acconto * 100) / 100, resto = t.tot - acc;
-  c.pagamenti = [{voce:'Acconto', data:oggi, importo:acc, pagato:false}];
-  if (p.rata2) c.pagamenti.push({voce:'Seconda rata', data:p.rata2, importo:Math.round(resto / 2 * 100) / 100, pagato:false}, {voce:'Saldo', data:p.saldo || c.festa.data, importo:Math.round(resto / 2 * 100) / 100, pagato:false});
-  else c.pagamenti.push({voce:'Saldo', data:p.saldo || c.festa.data, importo:Math.round(resto * 100) / 100, pagato:false});
-  c.ospiti ||= []; c.staff ||= []; c.costiExtra ||= []; c.dopo ||= {voto:'', commento:'', pubblica:false, galleria:''};
-  c.agg = [{data:oggi, testo:'Preventivo firmato: benvenuti in Suprema Event! Da qui seguite ogni passo della vostra festa.'}];
-  storia(c, 'Trasferita nella X-DISK definitiva. PIN area clienti ' + c.pin);
-  salva(); syncArea(c);
-}
-function docDefinitivi(c){
-  const l = [];
-  if (c.docs) { l.push({nome:'Preventivo firmato', d:'preventivo'}, {nome:'Briefing', d:'briefing'}); }
-  if ((c.scaletta || []).length) l.push({nome:'Scaletta del giorno', d:'scaletta'});
-  (c.pagamenti || []).forEach((p, i) => p.pagato && l.push({nome:'Ricevuta ' + p.voce.toLowerCase(), d:'ricevuta', i}));
-  return l;
-}
-function eventi(){
-  const l = [];
-  for (const c of DB.clienti) {
-    const n = nome(c);
-    if (c.festa.data) l.push({d:c.festa.data, t:`${c.festa.tipo}: ${n}`, k:c.stato === 'definitivo' ? 'festa' : 'ipotesi', link:linkCli(c)});
-    if (c.stato === 'call' && c.appunti.ricontatto) l.push({d:c.appunti.ricontatto, t:`Risentire ${n}`, k:'contatto', link:linkCli(c)});
-    (c.pagamenti || []).forEach(p => p.data && !p.pagato && l.push({d:p.data, t:`${p.voce}: ${n}`, k:'pagamento', link:`#def/c/${c.id}/pagamenti`}));
-  }
-  DB.agenda.forEach(a => l.push({d:a.data, t:(a.ora ? a.ora + ' ' : '') + a.titolo, k:'appuntamento', link:'#def/calendario', id:a.id}));
-  return l;
-}
-function scadenze(){
-  const l = [], lim = piuGiorni(14), oggi = oggiISO();
-  DB.clienti.filter(c => c.stato === 'definitivo').forEach(c => (c.pagamenti || []).forEach((p, i) => { if (!p.pagato && p.data && p.data <= lim) l.push({...p, c, i, scaduto:p.data < oggi}); }));
-  return l.sort((a, b) => a.data.localeCompare(b.data));
-}
-let CAL = {y:new Date().getFullYear(), m:new Date().getMonth()};
-let FILTRO = {q:'', tipo:''};
-function vDef(tab){
-  ROOT = null;
-  const T = [['panoramica','Panoramica'],['clienti','Clienti'],['calendario','Calendario'],['documenti','Documenti'],['fornitori','Fornitori'],['statistiche','Statistiche']];
-  briciole([['#def', 'X-DISK definitivo'], ['', T.find(t => t[0] === tab)?.[1] || '']]);
-  const def = DB.clienti.filter(c => c.stato === 'definitivo');
-  let corpo = '';
-  if (tab === 'panoramica') {
-    const fut = def.filter(c => c.festa.data >= oggiISO()).sort((a, b) => a.festa.data.localeCompare(b.festa.data));
-    const tot = def.reduce((s, c) => s + (c.docs ? totPrev(c).tot : 0), 0);
-    const inc = def.reduce((s, c) => s + (c.pagamenti || []).filter(p => p.pagato).reduce((x, p) => x + (+p.importo || 0), 0), 0);
-    const sc = scadenze();
-    corpo = `<div class="kpi"><div><b>${def.length}</b><span>Feste confermate</span></div><div><b>${fut[0] ? dIt(fut[0].festa.data) : '—'}</b><span>Prossima festa${fut[0] ? ': ' + esc(nome(fut[0])) : ''}</span></div><div><b>${eur(tot)}</b><span>Valore dei preventivi firmati</span></div><div><b>${eur(inc)}</b><span>Già incassato</span></div></div>
-    <div class="colonne due">
-      <div class="riquadro"><h3>Prossime feste</h3>${fut.length ? `<ul class="lista">${fut.slice(0, 8).map(c => `<li><a href="#def/c/${c.id}">${esc(nome(c))} · ${esc(c.festa.tipo)}</a><time>${dIt(c.festa.data)}</time></li>`).join('')}</ul>` : '<p class="vuoto">Nessuna festa in arrivo.</p>'}</div>
-      <div class="riquadro"><h3>Promemoria pagamenti</h3>${sc.length ? `<ul class="lista">${sc.map(p => `<li><a href="#def/c/${p.c.id}/pagamenti">${esc(p.voce)} · ${esc(nome(p.c))} · ${eur(p.importo)}</a><time>${p.scaduto ? 'scaduto ' : ''}${dIt(p.data)}</time></li>`).join('')}</ul>` : '<p class="vuoto">Nessun pagamento nei prossimi 14 giorni.</p>'}<p class="nota">I promemoria automatici al cliente partiranno quando la X-DISK sarà online. Per ora il pulsante «Promemoria» prepara il messaggio WhatsApp.</p></div>
-    </div>`;
-  }
-  if (tab === 'clienti') {
-    const q = FILTRO.q.toLowerCase();
-    const l = DB.clienti.filter(c => (!q || [nome(c), c.cliente.tel, c.cliente.email, c.festa.locNome].join(' ').toLowerCase().includes(q)) && (!FILTRO.tipo || c.festa.tipo === FILTRO.tipo));
-    const statoT = {call:'Videochiamata', bozza:'Bozza', definitivo:'Definitivo'};
-    corpo = `<div class="cerca"><input type="search" id="cercaQ" placeholder="Cerca per nome, telefono, email, location" value="${esc(FILTRO.q)}" aria-label="Cerca clienti"><select id="cercaTipo" aria-label="Filtra per tipo"><option value="">Tutti i tipi</option>${TIPI.map(t => `<option ${FILTRO.tipo === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
-    <div class="tab-wrap"><table class="tab"><thead><tr><th>Cliente</th><th>Festa</th><th>Data</th><th>Telefono</th><th>Stanza</th><th>Fonte</th></tr></thead><tbody>${l.map(c => `<tr class="cliccabile" data-vai="${linkCli(c)}"><td><a href="${linkCli(c)}">${esc(nome(c))}</a>${c.esempio ? ' <span class="chip esempio">Esempio</span>' : ''}</td><td>${esc(c.festa.tipo)}</td><td>${dIt(c.festa.data)}</td><td>${esc(c.cliente.tel)}</td><td><span class="chip ${c.stato === 'definitivo' ? 'verde' : c.stato === 'bozza' ? 'salvia' : ''}">${statoT[c.stato]}</span></td><td>${esc(c.cliente.fonte)}</td></tr>`).join('') || '<tr><td colspan="6" class="vuoto">Nessun cliente trovato.</td></tr>'}</tbody></table></div>`;
-  }
-  if (tab === 'calendario') {
-    const {y, m} = CAL, primo = new Date(y, m, 1), vuote = (primo.getDay() + 6) % 7, giorni = new Date(y, m + 1, 0).getDate();
-    const ev = eventi(), meseP = `${y}-${String(m + 1).padStart(2, '0')}`;
-    let celle = ['Lun','Mar','Mer','Gio','Ven','Sab','Dom'].map(g => `<div class="gs">${g}</div>`).join('') + '<div class="g vuota"></div>'.repeat(vuote);
-    for (let d = 1; d <= giorni; d++) { const s = `${meseP}-${String(d).padStart(2, '0')}`; celle += `<div class="g ${s === oggiISO() ? 'oggi' : ''}"><b>${d}</b>${ev.filter(e => e.d === s).map(e => `<a class="ev ${e.k}" href="${e.link}" title="${esc(e.t)}">${esc(e.t)}</a>`).join('')}</div>`; }
-    const delMese = ev.filter(e => e.d.startsWith(meseP)).sort((a, b) => a.d.localeCompare(b.d));
-    corpo = `<div class="cal-testa"><button type="button" class="btn btn-piccolo" data-az="mese" data-d="-1" aria-label="Mese precedente">‹</button><h3>${primo.toLocaleDateString('it-IT', {month:'long', year:'numeric'})}</h3><button type="button" class="btn btn-piccolo" data-az="mese" data-d="0">Oggi</button><button type="button" class="btn btn-piccolo" data-az="mese" data-d="1" aria-label="Mese successivo">›</button></div>
-    <div class="cal">${celle}</div>
-    <div class="legenda"><span class="ev festa">Festa confermata</span><span class="ev ipotesi">Festa in trattativa</span><span class="ev pagamento">Pagamento</span><span class="ev contatto">Da risentire</span><span class="ev appuntamento">Appuntamento</span></div>
-    <div class="colonne due">
-      <div class="riquadro"><h3>In questo mese</h3>${delMese.length ? `<ul class="lista">${delMese.map(e => `<li><a href="${e.link}">${esc(e.t)}</a><span style="display:flex;gap:6px;align-items:center"><time>${dIt(e.d)}</time>${e.id ? `<button type="button" class="x-riga" data-az="togliApp" data-id="${e.id}" aria-label="Togli l'appuntamento">×</button>` : ''}</span></li>`).join('')}</ul>` : '<p class="vuoto">Niente in questo mese.</p>'}</div>
-      <form class="riquadro" id="formApp"><h3>Nuovo appuntamento</h3><div class="campi">
-        <label class="campo"><span>Giorno</span><input type="date" name="data" required value="${oggiISO()}"></label><label class="campo"><span>Ora</span><input type="time" name="ora"></label>
-        <label class="campo pieno"><span>Cosa</span><input name="titolo" required placeholder="Es. Sopralluogo in villa con Sofia e Marco"></label>
-        <label class="campo pieno"><span>Tipo</span><select name="tipo"><option>Videochiamata</option><option>Sopralluogo</option><option>Prova menù</option><option>Incontro con fornitore</option><option>Altro</option></select></label></div>
-        <button class="btn btn-blu" style="margin-top:12px">Aggiungi al calendario</button></form>
-    </div>`;
-  }
-  if (tab === 'documenti') {
-    const l = def.flatMap(c => docDefinitivi(c).map(d => ({...d, c})));
-    corpo = `<p class="nota" style="margin:0 0 12px">Solo documenti definitivi: preventivi firmati, briefing, scalette e ricevute delle feste confermate. Le bozze restano nella stanza 2.</p>
-    <div class="tab-wrap"><table class="tab"><thead><tr><th>Documento</th><th>Cliente</th><th>Festa</th><th></th></tr></thead><tbody>${l.map(d => `<tr><td>${esc(d.nome)}</td><td><a href="#def/c/${d.c.id}">${esc(nome(d.c))}</a></td><td>${esc(d.c.festa.tipo)} · ${dIt(d.c.festa.data)}</td><td><button type="button" class="btn btn-piccolo" data-az="doc" data-d="${d.d}" data-c="${d.c.id}" ${d.i != null ? `data-i="${d.i}"` : ''}>Apri</button></td></tr>`).join('') || '<tr><td colspan="4" class="vuoto">Ancora nessun documento definitivo.</td></tr>'}</tbody></table></div>`;
-  }
-  if (tab === 'fornitori') { ROOT = DB; corpo = `<p class="nota" style="margin:0 0 12px">La rubrica di tutti i fornitori, con prezzi indicativi, valutazioni e disponibilità. Nelle schede delle feste li scegliete da qui.</p>${righe('fornitori', 'Aggiungi un fornitore')}`; }
-  if (tab === 'statistiche') {
-    const barre = (o) => { const e = Object.entries(o).filter(([k]) => k).sort((a, b) => b[1] - a[1]); const max = Math.max(1, ...e.map(x => x[1])); return e.length ? `<div class="barre">${e.map(([k, v]) => `<div class="barra-s"><span>${esc(k)}</span><s style="width:${v / max * 100}%"></s><b>${v}</b></div>`).join('')}</div>` : '<p class="vuoto">Ancora pochi dati.</p>'; };
-    const conta = (l, f) => l.reduce((o, c) => { const k = f(c); o[k] = (o[k] || 0) + 1; return o; }, {});
-    const tutti = DB.clienti;
-    const conv = tutti.length ? Math.round(def.length / tutti.length * 100) : 0;
-    corpo = `<div class="kpi"><div><b>${tutti.length}</b><span>Schede totali</span></div><div><b>${tutti.filter(c => c.stato === 'call').length}</b><span>In videochiamata</span></div><div><b>${tutti.filter(c => c.stato === 'bozza').length}</b><span>In bozza</span></div><div><b>${conv}%</b><span>Diventano feste confermate</span></div></div>
-    <div class="colonne"><div class="riquadro"><h3>Feste per tipo</h3>${barre(conta(def, c => c.festa.tipo))}</div>
-    <div class="riquadro"><h3>Mesi più richiesti</h3>${barre(conta(def.filter(c => c.festa.data), c => new Date(c.festa.data + 'T00:00:00').toLocaleDateString('it-IT', {month:'long'})))}</div>
-    <div class="riquadro"><h3>Da dove arrivano i clienti</h3>${barre(conta(tutti, c => c.cliente.fonte || 'Non indicato'))}</div></div>`;
-  }
-  return `<div class="testa-vista"><div><h1>X-DISK definitivo</h1><p>Le feste approvate e firmate, e tutto quello che serve per organizzarle.</p></div></div>
-  <nav class="tabs" aria-label="Sezioni">${T.map(([k, t]) => `<a href="#def/${k}" class="${k === tab ? 'on' : ''}">${t}</a>`).join('')}</nav>${corpo}`;
-}
-function vCliente(c, tab){
-  ROOT = c; briciole([['#def', 'X-DISK definitivo'], ['#def/clienti', 'Clienti'], ['', nome(c)]]);
-  const T = [['riepilogo','Riepilogo'],['checklist','Checklist'],['scaletta','Scaletta'],['fornitori','Fornitori'],['ospiti','Ospiti e tavoli'],['pagamenti','Pagamenti'],['staff','Staff'],['documenti','Documenti'],['rendiconto','Rendiconto'],['dopo','Dopo la festa']];
-  let corpo = '';
-  if (tab === 'riepilogo') corpo = `<div class="pin-box"><div><span style="font-size:14px;opacity:.8">PIN dell'area clienti</span><br><b>${esc(c.pin)}</b></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-oro" data-az="copiaPin">Copia il messaggio con il PIN</button>${c.cliente.tel ? `<a class="btn btn-filo" href="${wa(c.cliente.tel, msgPin(c))}" target="_blank" rel="noopener">Manda su WhatsApp</a>` : ''}<a class="btn btn-filo" href="../area-clienti/index.html" target="_blank">Apri l'area clienti</a></div></div>
-    <h3 class="sezione-t" style="margin-top:22px">Aggiorna l'area del cliente</h3>
-    <div class="campi">${campo('passo', 'A che punto siamo', {sel:[['1','Briefing in corso'],['2','Preventivo in corso'],['3','Organizzazione in corso'],['4','Il grande giorno è vicino'],['5','Festa conclusa']]})}${campo('planner', 'Event planner', {sel:[['G','Giuliano Caratelli'],['A','Alba Galeotti']]})}
-    <label class="campo pieno"><span>Scrivete un aggiornamento per il cliente</span><textarea id="nuovoAgg" rows="2" placeholder="Es. Il fiorista ha confermato le peonie bianche"></textarea></label></div>
-    <div style="margin-top:10px"><button type="button" class="btn btn-blu" data-az="pubblicaAgg">Pubblica nell'area clienti</button></div>
-    ${(c.agg || []).length ? `<ul class="storia" style="margin-top:14px">${c.agg.map((a, i) => `<li><time>${dIt(a.data)}</time><span style="flex:1">${esc(a.testo)}</span><button type="button" class="x-riga" data-az="togliAgg" data-i="${i}" aria-label="Togli l'aggiornamento">×</button></li>`).join('')}</ul>` : ''}
-    <h3 class="sezione-t">Dati</h3><div class="campi">${campo('cliente.nome', 'Nome o nomi')}${campo('cliente.tel', 'Telefono / WhatsApp', {type:'tel'})}${campo('cliente.email', 'Email', {type:'email'})}${campo('festa.tipo', 'Tipo di festa', {sel:TIPI})}${campo('festa.data', 'Data', {type:'date'})}${campo('festa.ospiti', 'Ospiti', {type:'number'})}${campo('festa.locNome', 'Location', {pieno:true})}</div>
-    <h3 class="sezione-t">Storia della scheda</h3><ul class="storia">${(c.storia || []).map(s => `<li><time>${quando(s.t)}</time><span>${esc(s.testo)}</span></li>`).join('')}</ul>`;
-  if (tab === 'checklist') { const f = c.checklist.filter(x => x.ok).length; corpo = `<p class="nota" style="margin:0 0 12px">Creata da sola per ${esc(c.festa.tipo.toLowerCase())}: ${f} su ${c.checklist.length} fatte.</p><div style="display:grid;gap:10px">${c.checklist.map((x, i) => spunta(`checklist.${i}.ok`, esc(x.t), 'render')).join('')}</div>`; }
-  if (tab === 'scaletta') corpo = `${righe('scaletta', 'Aggiungi un momento')}<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn btn-linea" data-az="doc" data-d="scaletta">Vedi e stampa</button><button type="button" class="btn btn-linea" data-az="copiaScaletta">Copia la scaletta per i fornitori</button></div><p class="nota">La scaletta compare anche nell'area del cliente. Il link personale per ogni fornitore arriva quando la X-DISK sarà online.</p>`;
-  if (tab === 'fornitori') corpo = `${righe('fornEv', 'Aggiungi un fornitore')}<p class="nota">«Ordine» prepara il messaggio WhatsApp al fornitore con data, ospiti, location e scaletta. I nomi arrivano dalla <a href="#def/fornitori">rubrica fornitori</a>.</p>`;
-  if (tab === 'ospiti') {
-    const o = c.ospiti, n = k => o.filter(x => x.conf === k).length;
-    const menu = o.reduce((m, x) => (x.conf !== 'No' && (m[x.menu || 'Standard'] = (m[x.menu || 'Standard'] || 0) + 1), m), {});
-    const tav = o.filter(x => x.tavolo && x.conf !== 'No').reduce((m, x) => ((m[x.tavolo] ||= []).push(x.nome), m), {});
-    corpo = `<div class="kpi"><div><b>${o.length}</b><span>Invitati</span></div><div><b>${n('Sì')}</b><span>Confermati</span></div><div><b>${n('In attesa')}</b><span>In attesa</span></div><div><b>${n('No')}</b><span>Non vengono</span></div></div>
-    ${righe('ospiti', 'Aggiungi un ospite')}
-    <div class="colonne due-larga"><div class="riquadro"><h3>Menù e allergie</h3><ul class="lista">${Object.entries(menu).map(([k, v]) => `<li><span>${esc(k)}</span><b>${v}</b></li>`).join('') || '<li class="vuoto">—</li>'}</ul>${o.filter(x => x.allergie).length ? `<h4 style="margin:14px 0 6px">Allergie</h4><ul class="lista">${o.filter(x => x.allergie).map(x => `<li><span>${esc(x.nome)}</span><span>${esc(x.allergie)}</span></li>`).join('')}</ul>` : ''}</div>
-    <div class="riquadro"><h3>Piantina dei tavoli</h3>${Object.keys(tav).length ? `<div class="tavoli">${Object.entries(tav).sort((a, b) => a[0] - b[0]).map(([t, l]) => `<div class="tavolo"><b>Tavolo ${esc(t)}</b>${l.map(esc).join('<br>')}</div>`).join('')}</div>` : '<p class="vuoto">Assegnate un numero di tavolo agli ospiti per vedere la piantina.</p>'}</div></div>`;
-  }
-  if (tab === 'pagamenti') { const tp = c.docs ? totPrev(c).tot : 0, pag = c.pagamenti.filter(p => p.pagato).reduce((s, p) => s + (+p.importo || 0), 0); corpo = `<div class="kpi"><div><b>${eur(tp)}</b><span>Totale preventivo</span></div><div><b>${eur(pag)}</b><span>Incassato</span></div><div><b>${eur(tp - pag)}</b><span>Da incassare</span></div><div><b>${c.pagamenti.filter(p => !p.pagato && p.data && p.data < oggiISO()).length}</b><span>Scaduti</span></div></div>${righe('pagamenti', 'Aggiungi un pagamento')}<p class="nota">Spuntate «Pagato» e la ricevuta compare tra i documenti. «Promemoria» prepara un messaggio gentile per il cliente.</p>`; }
-  if (tab === 'staff') corpo = `${righe('staff', 'Aggiungi una persona')}<p class="nota">Turni dello staff per il giorno della festa. I costi finiscono nel rendiconto.</p>`;
-  if (tab === 'documenti') corpo = `<ul class="lista">${docDefinitivi(c).map(d => `<li><span>${esc(d.nome)}</span><button type="button" class="btn btn-piccolo" data-az="doc" data-d="${d.d}" ${d.i != null ? `data-i="${d.i}"` : ''}>Apri</button></li>`).join('')}</ul><p class="nota">Gli stessi documenti risultano «PDF pronto» nell'area del cliente.</p>`;
-  if (tab === 'rendiconto') {
-    const ent = c.docs ? totPrev(c).tot : 0;
-    const cf = (c.fornEv || []).reduce((s, f) => s + (+f.costo || 0), 0), cs = (c.staff || []).reduce((s, f) => s + (+f.costo || 0), 0), ce = (c.costiExtra || []).reduce((s, f) => s + (+f.importo || 0), 0);
-    const marg = ent - cf - cs - ce;
-    corpo = `<div class="kpi"><div><b>${eur(ent)}</b><span>Entrate (preventivo)</span></div><div><b>${eur(cf + cs + ce)}</b><span>Costi</span></div><div><b>${eur(marg)}</b><span>Margine</span></div><div><b>${ent ? Math.round(marg / ent * 100) : 0}%</b><span>Margine sul totale</span></div></div>
-    <div class="totali"><div><span>Fornitori</span><span>${eur(cf)}</span></div><div><span>Staff</span><span>${eur(cs)}</span></div><div><span>Altri costi</span><span>${eur(ce)}</span></div></div>
-    <h3 class="sezione-t">Altri costi</h3>${righe('costiExtra', 'Aggiungi un costo')}<p class="nota">I costi di fornitori e staff arrivano dalle loro schede. Sono numeri di gestione, non un documento fiscale.</p>`;
-  }
-  if (tab === 'dopo') corpo = `<h3 class="sezione-t">Questionario di gradimento</h3><p class="nota" style="margin:-4px 0 10px">Mandatelo qualche giorno dopo la festa.</p><button type="button" class="btn btn-linea" data-az="questionario">Prepara il messaggio su WhatsApp</button>
-    <div class="campi" style="margin-top:14px">${campo('dopo.voto', 'Voto del cliente', {sel:['','1','2','3','4','5']})}${campo('dopo.commento', 'Cosa ci hanno scritto', {area:true, pieno:true})}</div>
-    <div style="margin-top:10px">${spunta('dopo.pubblica', 'Il cliente ci autorizza a pubblicare il commento come recensione, con il nome che sceglie')}</div>
-    ${c.dopo.pubblica && c.dopo.commento ? `<div class="riquadro" style="margin-top:12px"><h3>Recensione pronta</h3><p style="font-family:var(--serif);font-size:20px;margin:0">«${esc(c.dopo.commento)}»</p>${campo('dopo.firmaRec', 'Firma della recensione', {ph:'Es. Sofia e Marco, matrimonio a Roma'})}</div>` : ''}
-    <h3 class="sezione-t">Galleria privata delle foto</h3>${campo('dopo.galleria', "Link all'album delle foto (Google Foto, Drive)", {type:'url', ph:'https://', pieno:true})}<p class="nota">Il link compare nell'area del cliente, visibile solo con il suo PIN.</p>`;
-  return `<div class="testa-vista"><div><h1>${esc(nome(c))}</h1><p>${esc(c.festa.tipo)} · ${dLungo(c.festa.data)}${c.festa.ospiti ? ' · ' + c.festa.ospiti + ' ospiti' : ''} · PIN ${esc(c.pin)}</p></div>${c.esempio ? '<span class="chip esempio">Esempio</span>' : ''}</div>
-  <nav class="tabs" aria-label="Sezioni della festa">${T.map(([k, t]) => `<a href="#def/c/${c.id}/${k}" class="${k === tab ? 'on' : ''}">${t}</a>`).join('')}</nav>
-  <div class="foglio-lavoro">${corpo}</div>`;
-}
-
-/* ================= Documenti stampabili ================= */
-const intesta = `<div class="intesta"><img src="../marchio/sigillo-su-avorio.svg" alt=""><div><b>Suprema Event</b><span>Giuliano Caratelli +39 347 442 9091 · Alba Galeotti +39 388 064 0372 · eventi@supremaofficial.com</span></div></div>`;
-const piedeDoc = `<div class="piede-doc">${LEGALE}</div>`;
-function documento(c, d, i){
-  const bozza = c.stato !== 'definitivo' ? '<span class="bozza-filigrana">Bozza</span>' : '';
-  const testaCli = `<p>${esc(nome(c))}${c.cliente.email ? ' · ' + esc(c.cliente.email) : ''}${c.cliente.tel ? ' · ' + esc(c.cliente.tel) : ''}<br>${esc(c.festa.tipo)} · ${dLungo(c.festa.data)}${c.festa.ospiti ? ' · ' + c.festa.ospiti + ' ospiti' : ''}${c.festa.locNome ? ' · ' + esc(c.festa.locNome) : ''}</p>`;
-  if (d === 'preventivo') {
-    const p = c.docs.preventivo, t = totPrev(c);
-    return `${intesta}<h2>Preventivo n. ${esc(p.numero)}${bozza}</h2>${testaCli}
-    <table><thead><tr><th>Voce</th><th class="n">Q.tà</th><th class="n">Prezzo</th><th class="n">Totale</th></tr></thead><tbody>${p.righe.map(r => `<tr><td>${esc(r.voce)}</td><td class="n">${esc(r.qta)}</td><td class="n">${r.prezzo === '' ? 'da definire' : eur(r.prezzo)}</td><td class="n">${eur((+r.qta || 0) * (+r.prezzo || 0))}</td></tr>`).join('')}</tbody></table>
-    <table style="margin-top:10px">${t.iva ? `<tr><td>Imponibile</td><td class="n">${eur(t.imp)}</td></tr><tr><td>IVA 22%</td><td class="n">${eur(t.iva)}</td></tr>` : ''}<tr><td><b>Totale${p.iva === 'Inclusa nei prezzi' ? ' IVA inclusa' : ''}</b></td><td class="n"><b>${eur(t.tot)}</b></td></tr><tr><td>Acconto alla firma (${+p.accontoPct || 0}%)</td><td class="n">${eur(t.acconto)}</td></tr>${p.rata2 ? `<tr><td>Seconda rata entro il ${dIt(p.rata2)}</td><td class="n"></td></tr>` : ''}<tr><td>Saldo entro il ${dIt(p.saldo || c.festa.data)}</td><td class="n"></td></tr></table>
-    ${p.note ? `<h3>Note</h3><p>${esc(p.note).replace(/\n/g, '<br>')}</p>` : ''}<p style="font-size:13px;color:var(--grigio)">Preventivo valido ${+p.validita || 30} giorni. In ogni pacchetto il vostro event planner è presente il giorno della festa.</p>
-    <div class="firme"><div>Per Suprema Event<br>${esc((PLANNER[c.planner] || PLANNER.G)[0])}</div><div>Per accettazione${c.appr?.firma ? `<img src="${c.appr.firma.img}" alt="Firma"><span style="font-size:12px">${esc(c.appr.firma.nome)}, ${quando(c.appr.firma.data)}</span>` : ''}</div></div>${piedeDoc}`;
-  }
-  if (d === 'briefing') {
-    const serv = SERVIZI.filter(s => c.servizi[s]?.on);
-    const risp = Object.entries(c.domande).filter(([, v]) => v && v.trim()).map(([k, v]) => { const [g, j] = k.split('_'); return `<li><b>${esc(DOMANDE[g]?.[+j] || '')}</b> ${esc(v)}</li>`; });
-    return `${intesta}<h2>Briefing${bozza}</h2>${testaCli}
-    <h3>Stile</h3><p>${esc(c.stile.s.join(', ') || 'da definire')}${c.stile.c.length ? '<br>Colori: ' + esc(c.stile.c.join(', ')) : ''}${c.stile.note ? '<br>' + esc(c.stile.note) : ''}</p>
-    <h3>Servizi</h3>${serv.length ? `<ul>${serv.map(s => `<li>${esc(s)}${c.servizi[s].note ? ': ' + esc(c.servizi[s].note) : ''}</li>`).join('')}</ul>` : '<p>Da definire</p>'}
-    <h3>Budget</h3><p>${c.budget.min ? 'da ' + eur(c.budget.min) + ' ' : ''}${c.budget.max ? 'fino a ' + eur(c.budget.max) : ''} · Pacchetto ${esc(c.budget.pacchetto)}${c.budget.note ? '<br>' + esc(c.budget.note) : ''}</p>
-    ${risp.length ? `<h3>Quello che ci hanno raccontato</h3><ul>${risp.join('')}</ul>` : ''}
-    ${c.appunti.testo ? `<h3>Appunti</h3><p>${esc(c.appunti.testo).replace(/\n/g, '<br>')}</p>` : ''}${c.docs?.briefing?.aggiunte ? `<h3>Aggiunte</h3><p>${esc(c.docs.briefing.aggiunte).replace(/\n/g, '<br>')}</p>` : ''}${piedeDoc}`;
-  }
-  if (d === 'scaletta') {
-    const l = (c.stato === 'definitivo' ? c.scaletta : c.scalettaProp) || [];
-    return `${intesta}<h2>Scaletta del giorno${bozza}</h2>${testaCli}<table><thead><tr><th>Ora</th><th>Momento</th><th>Chi</th></tr></thead><tbody>${l.map(r => `<tr><td>${esc(r.ora)}</td><td>${esc(r.cosa)}</td><td>${esc(r.chi || '')}</td></tr>`).join('') || '<tr><td colspan="3">Da definire</td></tr>'}</tbody></table>${piedeDoc}`;
-  }
-  if (d === 'ricevuta') {
-    const p = c.pagamenti[i];
-    return `${intesta}<h2>Ricevuta di pagamento</h2><p>Ricevuto da ${esc(nome(c))} l'importo di <b>${eur(p.importo)}</b> come ${esc(p.voce.toLowerCase())} per ${esc(c.festa.tipo.toLowerCase())} del ${dLungo(c.festa.data)}, preventivo n. ${esc(c.docs?.preventivo?.numero || '')}.</p><p>Data: ${dIt(p.data)}</p><p style="font-size:13px;color:var(--grigio)">Ricevuta interna di cortesia: non sostituisce la fattura.</p><div class="firme"><div>Per Suprema Event</div><div></div></div>${piedeDoc}`;
-  }
-  return '';
-}
-function apriDoc(c, d, i){ $('a4').innerHTML = documento(c, d, i); $('stampa').hidden = false; $('stampaChiudi').focus(); }
-$('stampaChiudi').onclick = () => $('stampa').hidden = true;
-$('stampaVai').onclick = () => print();
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('stampa').hidden) $('stampa').hidden = true; });
-
-/* ================= Azioni ================= */
-function segnaDoc(c, s){ const p = c.docs.preventivo; if (STATI_DOC.indexOf(s) > STATI_DOC.indexOf(p.stato)) { p.stato = s; p.storia.push({t:Date.now(), s}); storia(c, 'Preventivo: ' + s.toLowerCase()); } }
-async function copia(t){ try { await navigator.clipboard.writeText(t); avviso('Copiato'); } catch { prompt('Copiate da qui:', t); } }
-function testoScaletta(c){ return `Scaletta ${c.festa.tipo} ${nome(c)}, ${dLungo(c.festa.data)}${c.festa.locNome ? ', ' + c.festa.locNome : ''}:\n` + (c.scaletta || []).filter(r => r.cosa).map(r => `${r.ora || '--:--'}  ${r.cosa}${r.chi ? ' (' + r.chi + ')' : ''}`).join('\n'); }
-
-document.addEventListener('click', e => {
-  const tr = e.target.closest('tr[data-vai]'); if (tr && !e.target.closest('a,button')) { location.hash = tr.dataset.vai; return; }
-  const add = e.target.closest('[data-add]');
-  if (add) { const p = add.dataset.add, l = getP(ROOT, p) || []; const cols = COLS[p.split('.').at(-1)]; const r = {}; cols.forEach(c => { if (!c.calc && !c.az) r[c.k] = c.d ?? (c.sel ? c.sel[0] : c.t === 'chk' ? false : ''); }); l.push(r); setP(ROOT, p, l); salva(); if (ROOT.stato === 'definitivo') syncArea(ROOT); render(); return; }
-  const rm = e.target.closest('[data-rm]');
-  if (rm) { getP(ROOT, rm.dataset.rm).splice(+rm.dataset.i, 1); salva(); if (ROOT.stato === 'definitivo') syncArea(ROOT); render(); return; }
-  const b = e.target.closest('[data-az]'); if (!b) return;
-  const c = ROOT && ROOT.id ? ROOT : null;
-  switch (b.dataset.az) {
-    case 'nuovaCall': { e.preventDefault(); const n = nuovoCliente(); SCHERMO = {modo:'sito', url:'../index.html', chiave:'inizio'}; location.hash = `#call/${n.id}/cliente`; break; }
-    case 'timer': if (timer) { fermaTimer(); salva(); } else { timer = setInterval(() => { c.durata = (c.durata || 0) + 1; const t = $('tempo'); if (t) t.textContent = `${String(Math.floor(c.durata / 60)).padStart(2, '0')}:${String(c.durata % 60).padStart(2, '0')}`; if (c.durata % 15 === 0) salva(); }, 1000); }
-      $('timerBox').classList.toggle('va', !!timer); b.textContent = timer ? 'Pausa' : 'Avvia'; break;
-    case 'stile': case 'colore': { const k = b.dataset.az === 'stile' ? 's' : 'c', n = b.dataset.n, l = c.stile[k]; c.stile[k] = l.includes(n) ? l.filter(x => x !== n) : [...l, n]; salva(); b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); break; }
-    case 'modo': SCHERMO.modo = b.dataset.m; if (b.dataset.m === 'doc') { SCHERMO.url = '../documenti/index.html#briefing'; SCHERMO.chiave = 'briefing'; } if (b.dataset.m === 'sito') { SCHERMO.url = '../index.html'; SCHERMO.chiave = 'inizio'; } render(); break;
-    case 'vai': SCHERMO.url = b.dataset.u; SCHERMO.chiave = b.dataset.k; { const f = $('ifr'); if (f) { f.src = 'about:blank'; setTimeout(() => f.src = b.dataset.u, 30); } } document.querySelectorAll('.vai button').forEach(x => x.classList.toggle('on', x === b)); break;
-    case 'aggRiep': render(); break;
-    case 'intero': { const s = $('schermo'); (s.requestFullscreen ? s.requestFullscreen() : Promise.reject()).catch(() => avviso('Lo schermo intero non è disponibile qui: usate «Apri in una finestra».')); break; }
-    case 'finestra': { const w = open(SCHERMO.url, 'xdisk-schermo', 'width=1280,height=820'); if (!w) avviso('Il browser ha bloccato la finestra: permettete i popup per questo sito.'); break; }
-    case 'eliminaCall': conferma(b, 'Tocca di nuovo per eliminare', () => { DB.clienti = DB.clienti.filter(x => x !== c); salva(); location.hash = '#call'; avviso('Scheda eliminata'); }); break;
-    case 'aBozza': if (!c.cliente.nome.trim()) { avviso('Scrivete prima il nome del cliente'); location.hash = `#call/${c.id}/cliente`; break; }
-      conferma(b, 'Tocca di nuovo per trasferire', () => { fermaTimer(); c.stato = 'bozza'; c.docs ||= creaDocs(c); c.appr ||= {budget:false, firma:null}; c.scalettaProp ||= c.scalettaDes.map(r => ({...r})); storia(c, 'Trasferita in bozza di approvazione'); salva(); location.hash = `#bozze/${c.id}`; avviso('Trasferita nelle bozze'); }); break;
-    case 'tornaCall': e.preventDefault(); conferma(b, 'Tocca di nuovo: torna in videochiamata', () => { c.stato = 'call'; storia(c, 'Riportata in videochiamata (bozze conservate)'); salva(); location.hash = `#call/${c.id}`; }); break;
-    case 'doc': { const cc = b.dataset.c ? trova(b.dataset.c) : c; apriDoc(cc, b.dataset.d, b.dataset.i != null ? +b.dataset.i : undefined); break; }
-    case 'inviaWa': { const t = totPrev(c); open(wa(c.cliente.tel, `Ciao ${nome(c)}, come promesso vi mandiamo il preventivo n. ${c.docs.preventivo.numero} per ${c.festa.tipo.toLowerCase()} del ${dLungo(c.festa.data)}: totale ${eur(t.tot)}. Vi alleghiamo il PDF. Per qualsiasi dubbio siamo qui!`), '_blank'); segnaDoc(c, 'Inviato'); salva(); render(); break; }
-    case 'inviaMail': { const t = totPrev(c); location.href = `mailto:${encodeURIComponent(c.cliente.email || '')}?subject=${encodeURIComponent('Preventivo Suprema Event n. ' + c.docs.preventivo.numero)}&body=${encodeURIComponent(`Ciao ${nome(c)},\n\nvi mandiamo il preventivo per ${c.festa.tipo.toLowerCase()} del ${dLungo(c.festa.data)}: totale ${eur(t.tot)}. Trovate il PDF in allegato.\n\nA presto,\nSuprema Event`)}`; segnaDoc(c, 'Inviato'); salva(); setTimeout(render, 300); break; }
-    case 'segna': segnaDoc(c, b.dataset.s); salva(); render(); break;
-    case 'rifaiFirma': conferma(b, 'Tocca di nuovo per rifare', () => { c.appr.firma = null; c.docs.preventivo.stato = c.appr.budget ? 'Approvato' : 'Visto dal cliente'; storia(c, 'Firma annullata per essere rifatta'); salva(); render(); }); break;
-    case 'aDef': conferma(b, 'Tocca di nuovo: conferma la festa', () => { trasferisciDef(c); location.hash = `#def/c/${c.id}`; avviso('Festa confermata: PIN ' + c.pin); }); break;
-    case 'copiaPin': copia(msgPin(c)); break;
-    case 'pubblicaAgg': { const t = $('nuovoAgg').value.trim(); if (!t) { avviso("Scrivete l'aggiornamento"); break; } c.agg.unshift({data:oggiISO(), testo:t}); storia(c, 'Aggiornamento al cliente: ' + t); salva(); syncArea(c); render(); avviso("Pubblicato nell'area clienti"); break; }
-    case 'togliAgg': c.agg.splice(+b.dataset.i, 1); salva(); syncArea(c); render(); break;
-    case 'copiaScaletta': copia(testoScaletta(c)); break;
-    case 'ordine': { const f = c.fornEv[+b.dataset.i], r = DB.fornitori.find(x => x.nome && x.nome === f.nome);
-      const t = `Buongiorno${f.nome ? ' ' + f.nome : ''}, sono di Suprema Event. Per ${c.festa.tipo.toLowerCase()} del ${dLungo(c.festa.data)}${c.festa.ospiti ? ', ' + c.festa.ospiti + ' ospiti' : ''}${c.festa.locNome ? ', presso ' + c.festa.locNome : ''}, vi chiediamo: ${f.cat}${f.note ? ' (' + f.note + ')' : ''}.\n\n${testoScaletta(c)}\n\nCi confermate disponibilità e prezzo? Grazie!`;
-      if (r?.tel) open(wa(r.tel, t), '_blank'); else copia(t);
-      if (f.stato === 'Da contattare') { f.stato = 'Richiesto'; salva(); syncArea(c); render(); } break; }
-    case 'promemoria': { const p = c.pagamenti[+b.dataset.i]; open(wa(c.cliente.tel, `Ciao ${nome(c)}, un piccolo promemoria: ${p.voce.toLowerCase()} di ${eur(p.importo)} per la vostra festa ${p.data < oggiISO() ? 'era previsto per' : 'è previsto entro'} il ${dLungo(p.data)}. Se l'avete già fatto, ignorate pure questo messaggio. Grazie!`), '_blank'); break; }
-    case 'questionario': open(wa(c.cliente.tel, `Ciao ${nome(c)}! Speriamo che la vostra festa vi sia rimasta nel cuore. Ci aiutate con due righe?\n1. Da 1 a 5, quanto siete soddisfatti?\n2. Cosa vi è piaciuto di più?\n3. Cosa potevamo fare meglio?\n4. Possiamo pubblicare il vostro commento sul sito? Se sì, con quale nome?\nGrazie di cuore, Suprema Event`), '_blank'); storia(c, 'Questionario di gradimento inviato'); salva(); break;
-    case 'mese': { const d = +b.dataset.d; if (!d) CAL = {y:new Date().getFullYear(), m:new Date().getMonth()}; else { const x = new Date(CAL.y, CAL.m + d, 1); CAL = {y:x.getFullYear(), m:x.getMonth()}; } render(); break; }
-    case 'togliApp': DB.agenda = DB.agenda.filter(a => a.id !== b.dataset.id); salva(); render(); break;
-    case 'esporta': { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(DB, null, 1)], {type:'application/json'})); a.download = `x-disk-copia-${oggiISO()}.json`; a.click(); avviso('Copia scaricata'); break; }
-    case 'esempi': caricaEsempi(); render(); avviso('Dati di esempio caricati'); break;
-    case 'togliEsempi': conferma(b, 'Tocca di nuovo per togliere gli esempi', () => { DB.clienti = DB.clienti.filter(x => !x.esempio); DB.fornitori = DB.fornitori.filter(x => !x.esempio); salva(); render(); }); break;
-  }
-});
-document.addEventListener('submit', e => {
-  if (e.target.id !== 'formApp') return; e.preventDefault();
-  const f = new FormData(e.target); DB.agenda.push({id:uid(), data:f.get('data'), ora:f.get('ora'), titolo:`${f.get('tipo')}: ${f.get('titolo')}`}); salva(); render(); avviso('Aggiunto al calendario');
-});
-document.addEventListener('input', e => {
-  if (e.target.id === 'cercaQ') { FILTRO.q = e.target.value; const pos = e.target.selectionStart; render(); const q = $('cercaQ'); q.focus(); q.setSelectionRange(pos, pos); }
-  if (e.target.id === 'cercaTipo') { FILTRO.tipo = e.target.value; render(); }
-});
-
-/* ================= Dati di esempio ================= */
-function caricaEsempi(){
-  const base = () => { const c = nuovoCliente(); DB.clienti.shift(); c.esempio = true; return c; };
-  const a = base();
-  Object.assign(a.cliente, {nome:'Esempio · Chiara e Luca', tel:'', email:'', fonte:'Instagram', decide:'Anche la mamma di Chiara'});
-  Object.assign(a.festa, {tipo:'Matrimonio', data:piuGiorni(260), ospiti:90, zona:'Castelli Romani', location:'Hanno delle idee', locNome:'Villa con giardino', momento:'Sera'});
-  a.stile = {s:['Giardino romantico', 'Luci e stelle'], c:['Verde salvia', 'Avorio'], note:'Fiori di campo, niente di troppo formale'};
-  a.servizi = {Location:{on:true, note:''}, Catering:{on:true, note:'Menù di pesce'}, 'Fiori e allestimento':{on:true, note:''}, 'Musica e DJ':{on:true, note:'Band per la cena'}};
-  Object.assign(a.budget, {min:18000, max:25000, pacchetto:"Sigillo d'oro"});
-  a.scalettaDes = [{ora:'17:00', cosa:'Rito simbolico in giardino'}, {ora:'18:00', cosa:'Aperitivo'}, {ora:'20:00', cosa:'Cena'}, {ora:'23:00', cosa:'Torta e balli'}];
-  a.domande = {matrimonio_0:'Simbolico, all\'aperto', g_2:'Niente animazione invadente'};
-  a.appunti = {testo:'Molto attenti ai dettagli. Vogliono un matrimonio rilassato.', prossimi:'Mandare 3 proposte di location', ricontatto:piuGiorni(3)};
-  const b = base();
-  Object.assign(b.cliente, {nome:'Esempio · Marta Bianchi', fonte:'Passaparola'});
-  Object.assign(b.festa, {tipo:'Compleanno', data:piuGiorni(45), ospiti:40, zona:'Roma', location:'Già scelta', locNome:'Terrazza in centro', momento:'Sera'});
-  b.servizi = {Catering:{on:true, note:'Buffet'}, Torta:{on:true, note:''}, 'Musica e DJ':{on:true, note:''}};
-  b.scalettaDes = [{ora:'20:00', cosa:'Arrivo ospiti'}, {ora:'21:00', cosa:'Buffet'}, {ora:'23:00', cosa:'Torta'}];
-  b.stato = 'bozza'; b.docs = creaDocs(b); b.appr = {budget:false, firma:null}; b.scalettaProp = b.scalettaDes.map(r => ({...r}));
-  b.docs.preventivo.righe.forEach((r, i) => r.prezzo = [600, 35, 180, 450][i] ?? 100);
-  b.docs.preventivo.stato = 'Inviato'; storia(b, 'Trasferita in bozza di approvazione');
-  const d = base();
-  Object.assign(d.cliente, {nome:'Esempio · Sofia e Marco', fonte:'Google'});
-  Object.assign(d.festa, {tipo:'Matrimonio', data:piuGiorni(96), ospiti:120, location:'Già scelta', locNome:'Villa sui colli', momento:'Pomeriggio'});
-  d.planner = 'A';
-  d.servizi = {Location:{on:true, note:''}, Catering:{on:true, note:''}, 'Fiori e allestimento':{on:true, note:'Peonie bianche'}, 'Foto e video':{on:true, note:''}, 'Musica e DJ':{on:true, note:''}};
-  d.scalettaProp = [{ora:'16:00', cosa:'Cerimonia'}, {ora:'17:00', cosa:'Aperitivo in giardino'}, {ora:'19:30', cosa:'Cena'}, {ora:'22:00', cosa:'Torta e brindisi'}];
-  d.docs = creaDocs(d); d.docs.preventivo.righe.forEach((r, i) => r.prezzo = [2500, 3000, 70, 2200, 2800, 1500][i] ?? 500); d.docs.preventivo.rata2 = piuGiorni(30); d.docs.preventivo.stato = 'Firmato';
-  d.appr = {budget:true, dataBudget:piuGiorni(-12), come:'In videochiamata', firma:null};
-  trasferisciDef(d); d.pagamenti[0].pagato = true; d.pagamenti[0].data = piuGiorni(-11);
-  d.fornEv[0].nome = 'Villa sui colli (esempio)'; d.fornEv[0].stato = 'Confermato'; d.fornEv[0].costo = 1800;
-  d.fornEv[1].stato = 'Confermato'; d.fornEv[1].costo = 5600;
-  d.ospiti = [{nome:'Nonna Lucia', gruppo:'Famiglia sposa', conf:'Sì', tavolo:1, menu:'Standard', allergie:''}, {nome:'Paolo Verdi', gruppo:'Amici', conf:'Sì', tavolo:2, menu:'Vegetariano', allergie:'Frutta a guscio'}, {nome:'Elena Neri', gruppo:'Amici', conf:'In attesa', tavolo:2, menu:'Standard', allergie:''}];
-  d.agg.unshift({data:piuGiorni(-2), testo:'Fiorista confermato: peonie bianche e salvia.'});
-  DB.clienti.unshift(d, b, a);
-  DB.fornitori.push({esempio:true, nome:'Villa sui colli (esempio)', cat:'Location', tel:'', email:'', prezzo:'da 1.500 €', voto:'★★★★★', disp:'Sabato pomeriggio'}, {esempio:true, nome:'Fiori di campo (esempio)', cat:'Fiori e allestimento', tel:'', email:'', prezzo:'da 800 €', voto:'★★★★', disp:'Tutto l\'anno'});
-  DB.agenda.push({id:uid(), data:piuGiorni(5), ora:'11:00', titolo:'Sopralluogo: villa con Sofia e Marco (esempio)'});
-  salva(); syncArea(d);
-}
-
-render();
-}
-</script>
+<script src="js/base.js"></script>
+<script src="js/conti.js"></script>
+<script src="js/viste.js"></script>
+<script src="js/definitivo.js"></script>
+<script src="js/documenti.js"></script>
+<script src="js/azioni.js"></script>
 </body>
 </html>

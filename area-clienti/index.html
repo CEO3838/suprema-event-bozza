@@ -118,6 +118,8 @@
     <div class="box"><h2>Fornitori</h2><ul class="righe" id="forn"></ul></div>
     <div class="box"><h2>Pagamenti</h2><ul class="righe" id="pag"></ul></div>
     <div class="box"><h2>Documenti</h2><ul class="righe" id="docs"></ul></div>
+    <div class="box" id="puntiBox" hidden><h2>I vostri punti</h2><p style="margin:0"><b id="puntiN" style="font-family:var(--serif);font-size:40px;font-weight:400;color:var(--blu)">0</b> punti nel <span id="puntiAnno"></span></p><p style="margin:6px 0 0;font-size:14px;color:var(--grigio)">Un punto ogni 10 € spesi con noi nell'anno.</p></div>
+    <div class="box" id="benBox" hidden><h2>Il vostro regalo benessere</h2><p style="margin:0" id="benTesto"></p></div>
     <div class="box largo" id="galleriaBox" hidden><h2>Le foto della vostra festa</h2>
       <p style="margin:0 0 14px">Il vostro album privato è pronto. Lo vedete solo voi e chi riceve il link da voi.</p>
       <a class="btn btn-oro" id="galleriaLink" href="#" target="_blank" rel="noopener">Apri l'album</a>
@@ -190,6 +192,8 @@ function mostra(c){
   $('pag').innerHTML = pag.map(([n,s]) => `<li><span>${esc(n)}</span>${s}</li>`).join('');
   $('docs').innerHTML = (c.documenti || ["Briefing","Preventivo firmato","Scaletta del giorno","Ricevuta acconto"]).map(n => `<li><span>${esc(n)}</span><span class="stato ok">PDF pronto</span></li>`).join('');
   $('galleriaBox').hidden = !c.galleria;
+  $('puntiBox').hidden = c.punti == null; if (c.punti != null) { $('puntiN').textContent = c.punti; $('puntiAnno').textContent = new Date().getFullYear(); }
+  $('benBox').hidden = !c.benessere; if (c.benessere) $('benTesto').textContent = c.benessere;
   if (c.galleria) $('galleriaLink').href = /^https?:\/\//.test(c.galleria) ? c.galleria : '#';
   const [pn, num, vis] = PLANNER[c.planner] || PLANNER.G;
   $('plIni').textContent = pn[0]; $('plNome').textContent = pn; $('plTel').textContent = vis;
