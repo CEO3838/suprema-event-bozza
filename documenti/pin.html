@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genera PIN cliente · Suprema Event</title>
+<meta name="claude:search" content="Strumento dello staff di un'agenzia di eventi per creare il PIN personale di un cliente: nome, evento, data, ospiti ed event planner, poi un messaggio pronto da copiare con il PIN e il link all'area clienti. Elenco dei PIN creati.">
+<link rel="icon" href="../marchio/icona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--blu:#142A4E;--oro:#C9A45C;--oro-chiaro:#E6CB8B;--avorio:#F6F1E7;--perla:#D8D6D0;--inchiostro:#1A2233;--grigio:#4a5263;--smeraldo:#0F5A47;--serif:"Bodoni Moda",Didot,serif;--sans:Jost,"Avenir Next",system-ui,sans-serif}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--avorio);color:var(--inchiostro);font:16px/1.6 var(--sans)}
+  header{background:var(--blu);color:var(--avorio);padding:14px 20px;display:flex;align-items:center;gap:12px}
+  header img{width:40px} header b{font-family:var(--serif);font-weight:400;font-size:20px}
+  header a{margin-left:auto;color:var(--oro-chiaro);text-decoration:none;font-size:15px}
+  main{max-width:980px;margin:0 auto;padding:34px 20px 70px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  h1{grid-column:1/-1;font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,42px);color:var(--blu);margin:0}
+  .intro{grid-column:1/-1;margin:-8px 0 0;color:var(--grigio);max-width:62ch}
+  .box{background:#fff;border:1px solid var(--perla);border-radius:14px;padding:24px}
+  h2{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--blu);margin:0 0 14px}
+  form{display:grid;gap:14px}
+  label{display:grid;gap:6px;font-size:15px}
+  input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid #c9c2b2;border-radius:8px;background:#fff;width:100%}
+  .btn{min-height:46px;border-radius:999px;border:0;padding:0 22px;cursor:pointer;font:inherit;background:var(--blu);color:var(--avorio)}
+  .btn.oro{background:var(--oro);color:var(--blu)}
+  .pinGrande{font-family:var(--serif);font-size:54px;letter-spacing:.18em;color:var(--blu);text-align:center;margin:6px 0 14px}
+  textarea{min-height:150px;resize:vertical}
+  .riga{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .stato{min-height:22px;font-size:14px;color:var(--smeraldo)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #eee8dc}
+  th{font-weight:500;color:var(--grigio)}
+  td b{letter-spacing:.1em}
+  .tutta{grid-column:1/-1}
+  .nota{font-size:13.5px;color:var(--grigio)}
+  .vuoto{color:var(--grigio);font-style:italic}
+  @media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><img src="../marchio/sigillo-su-blu.svg" alt=""><b>Genera PIN cliente</b><a href="index.html">Area documenti</a></header>
+<main>
+  <h1>PIN personale per l'area clienti</h1>
+  <p class="intro">Create il PIN di 6 cifre per un cliente e mandategli il messaggio pronto. Con il PIN il cliente entra nell'area clienti e segue la sua festa.</p>
+
+  <section class="box">
+    <h2>Nuovo cliente</h2>
+    <form id="formNuovo">
+      <label>Nome del cliente o della coppia<input id="nNome" required placeholder="Es. Sofia e Marco"></label>
+      <label>Evento<select id="nEvento"></select></label>
+      <label>Data della festa<input type="date" id="nData" required></label>
+      <label>Ospiti<input type="number" id="nOspiti" min="1" inputmode="numeric"></label>
+      <label>Event planner<select id="nPlanner"><option value="G">Giuliano Caratelli</option><option value="A">Alba Galeotti</option></select></label>
+      <button class="btn oro" type="submit">Genera il PIN</button>
+    </form>
+  </section>
+
+  <section class="box" id="esitoBox">
+    <h2>Messaggio per il cliente</h2>
+    <div class="pinGrande" id="pinGrande">––––––</div>
+    <label>Testo da mandare<textarea id="msg" readonly></textarea></label>
+    <div class="riga"><button class="btn" id="copia" type="button" disabled>Copia il messaggio</button><a class="btn" id="apri" href="../area-clienti/index.html" style="display:inline-flex;align-items:center;text-decoration:none">Prova l'area clienti</a></div>
+    <div class="stato" id="stato" role="status"></div>
+  </section>
+
+  <section class="box tutta">
+    <h2>PIN creati</h2>
+    <div id="elenco"></div>
+    <p class="nota">Bozza: i PIN sono salvati solo su questo dispositivo e funzionano solo qui. Nella versione definitiva saranno creati e custoditi dalla X-DISK, che collegherà il cliente ai suoi dati veri.</p>
+  </section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CHIAVE = 'se_pin_clienti';
+const leggi = () => { try { return JSON.parse(localStorage.getItem(CHIAVE) || '[]'); } catch { return []; } };
+const scrivi = l => { try { localStorage.setItem(CHIAVE, JSON.stringify(l)); return true; } catch { return false; } };
+$('nEvento').innerHTML = ["Matrimonio","Compleanno","Diciottesimo","Aperitivo","Cena privata","Battesimo","Comunione o cresima","Laurea","Anniversario","Baby shower","Evento aziendale","Cena di gala","Altro"].map(t => `<option>${t}</option>`).join('');
+
+function nuovoPin(esistenti){
+  const usati = new Set([...esistenti.map(c => c.pin), '246810']);
+  let p;
+  do { const a = new Uint32Array(1); crypto.getRandomValues(a); p = String(a[0] % 900000 + 100000); }
+  while (usati.has(p) || /^(\d)\1+$/.test(p));
+  return p;
+}
+const indirizzo = new URL('../area-clienti/index.html', location.href).href;
+function messaggio(c){
+  const d = new Date(c.data + 'T00:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+  return `Ciao ${c.nome}! Da oggi potete seguire la vostra festa (${c.evento}, ${d}) nella vostra area clienti Suprema Event.\n\nIndirizzo: ${indirizzo}\nIl vostro PIN personale: ${c.pin}\n\nTenetelo per voi: è la chiave della vostra area. A presto!`;
+}
+function disegna(){
+  const l = leggi();
+  $('elenco').innerHTML = l.length ? `<table><thead><tr><th>PIN</th><th>Cliente</th><th>Evento</th><th>Data</th><th></th></tr></thead><tbody>${
+    l.map((c,i) => `<tr><td><b>${esc(c.pin)}</b></td><td>${esc(c.nome)}</td><td>${esc(c.evento)}</td><td>${esc(c.data)}</td><td><button class="btn" data-i="${i}" style="min-height:36px;padding:0 14px">Messaggio</button></td></tr>`).join('')}</tbody></table>`
+    : '<p class="vuoto">Ancora nessun PIN creato.</p>';
+}
+function mostra(c){ $('pinGrande').textContent = c.pin; $('msg').value = messaggio(c); $('copia').disabled = false; }
+$('formNuovo').addEventListener('submit', e => {
+  e.preventDefault();
+  const l = leggi();
+  const c = {pin:nuovoPin(l), nome:$('nNome').value.trim(), evento:$('nEvento').value, data:$('nData').value, ospiti:+$('nOspiti').value || null, planner:$('nPlanner').value, passo:1, creato:Date.now()};
+  if (!c.nome || !c.data) return;
+  l.unshift(c);
+  $('stato').textContent = scrivi(l) ? 'PIN creato e salvato su questo dispositivo.' : 'Questo browser non permette di salvare: copiate subito il messaggio.';
+  mostra(c); disegna(); e.target.reset();
+});
+$('elenco').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { mostra(leggi()[+b.dataset.i]); $('esitoBox').scrollIntoView({behavior:'smooth'}); } });
+$('copia').onclick = async () => {
+  try { await navigator.clipboard.writeText($('msg').value); $('stato').textContent = 'Messaggio copiato: incollatelo su WhatsApp o in una email.'; }
+  catch { $('msg').select(); $('stato').textContent = 'Selezionato: copiatelo con Copia del telefono o del computer.'; }
+};
+disegna();
+}
+</script>
+</body>
+</html>

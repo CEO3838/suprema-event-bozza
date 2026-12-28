@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Suprema Event · Voi vi godete la festa, al resto pensiamo noi</title>
-<meta name="claude:search" content="Landing di un'agenzia di eventi elegante in blu notte e oro: dall'aperitivo al matrimonio, con event planner dedicato anche il giorno dell'evento. Schede di idee per ogni festa, un primo caffè in videochiamata, storia dei fondatori, pacchetti e richiesta di preventivo.">
+<meta name="claude:search" content="Landing di un'agenzia di eventi elegante in blu notte e oro: dall'aperitivo al matrimonio, con event planner dedicato anche il giorno dell'evento. Schede di idee per ogni festa, un primo caffè in videochiamata, storia dei fondatori, galleria per tipo di evento, calcolatore di spesa, domande frequenti, area clienti con PIN e richiesta di preventivo.">
 <meta name="description" content="Agenzia di eventi dall'aperitivo al matrimonio. Un event planner dedicato vi segue dal primo incontro fino all'ultimo ospite, anche il giorno dell'evento.">
 <meta name="theme-color" content="#142A4E">
 <link rel="icon" href="marchio/icona.svg">
@@ -19,6 +19,7 @@
     --sans:Jost, "Avenir Next", system-ui, sans-serif;
     --dock:74px;
   }
+  [hidden]{display:none!important}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:76px}
   body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--inchiostro);background:var(--avorio);padding-bottom:var(--dock)}
@@ -241,6 +242,44 @@
   .fondatore span{display:block;font-size:15px;color:var(--grigio)}
   .unione img{width:110px}
   .firma-storia{text-align:center;color:var(--grigio);font-style:italic;margin:26px auto 0;max-width:34em}
+
+  .cookie{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:96px;width:min(640px,calc(100vw - 24px));display:flex;gap:16px;align-items:center;background:var(--avorio);color:var(--inchiostro);border:1px solid var(--oro);border-radius:14px;padding:14px 16px;box-shadow:0 18px 50px rgba(8,16,32,.35)}
+  .cookie p{margin:0;font-size:14.5px}
+  .cookie a{color:var(--blu)}
+  @media(max-width:560px){.cookie{flex-direction:column;align-items:stretch;text-align:center}}
+  /* ===== Galleria: filtri ===== */
+  .filtri{display:flex;flex-wrap:wrap;gap:0;margin:0 0 22px}
+  .filtri .chip[aria-pressed=true]{background:var(--blu);color:var(--avorio);border-color:var(--blu)}
+  .galleria figcaption span{display:block;font-size:12px;opacity:.75}
+  .link-clienti{color:var(--avorio);text-decoration:none;font-size:15px;margin-right:18px;border-bottom:1px solid rgba(201,164,92,.6);padding-bottom:2px}
+  /* ===== Calcolatore ===== */
+  .calcola{background:#fbf8f2;border-top:1px solid var(--perla)}
+  .calc{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:34px;align-items:start}
+  .calc-scelte{display:grid;gap:20px;background:#fff;border:1px solid var(--perla);border-radius:14px;padding:28px}
+  .calc-scelte label{display:grid;gap:8px;font-size:15px}
+  .calc-scelte select{font:inherit;font-size:16px;padding:12px;border:1px solid #c9c2b2;border-radius:8px;background:#fff}
+  .calc-scelte input[type=range]{accent-color:var(--blu);height:30px}
+  .calc-scelte fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+  .calc-scelte legend{font-size:15px;margin-bottom:8px;width:100%}
+  .calc-scelte .radio,.calc-scelte .serv{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #d9d3c6;border-radius:999px;cursor:pointer;font-size:15px;min-height:44px}
+  .calc-scelte .radio:has(input:checked),.calc-scelte .serv:has(input:checked){border-color:var(--blu);background:#eef1f6}
+  .calc-scelte input[type=radio],.calc-scelte input[type=checkbox]{accent-color:var(--blu);width:18px;height:18px}
+  .calc-esito{background:var(--blu);color:var(--avorio);border-radius:14px;padding:30px;position:sticky;top:90px}
+  .calc-esito .etichetta{font-size:14px;opacity:.8}
+  .calc-esito .cifra{font-family:var(--serif);font-size:clamp(34px,4vw,48px);color:var(--oro-chiaro);line-height:1.1;margin:6px 0}
+  .calc-esito .per{font-size:14px;opacity:.8;margin-bottom:16px}
+  .calc-esito .voci{list-style:none;padding:0;margin:0 0 22px;border-top:1px solid rgba(201,164,92,.3)}
+  .calc-esito .voci li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(246,241,231,.1);font-size:14.5px}
+  .nota-calc{font-size:13px;opacity:.75;margin:16px 0 0}
+  /* ===== Domande ===== */
+  .domande .faq{max-width:820px;margin-top:26px;border-top:1px solid var(--perla)}
+  .faq details{border-bottom:1px solid var(--perla)}
+  .faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-family:var(--serif);font-size:21px;color:var(--blu);position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:6px;top:16px;font-family:var(--sans);font-size:26px;color:var(--oro)}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{margin:0 0 20px;color:var(--grigio);max-width:62ch}
+  @media(max-width:860px){.calc{grid-template-columns:1fr}.calc-esito{position:static}}
   /* ===== Lavora con noi ===== */
   .lavora .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
   .ruoli{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
@@ -347,7 +386,7 @@
       <span class="linee" aria-hidden="true"><i></i><i></i><i></i></span><span class="parola">Menu</span>
     </button>
     <a class="logo" href="#inizio" aria-label="Torna all'inizio"><img src="marchio/sigillo-su-blu.svg" alt=""><span data-nome>Suprema Event</span></a>
-    <div class="destra"><a class="btn btn-oro" href="#percorso"><span class="lungo">Un caffè con noi, a distanza</span><span class="corto">Un caffè con noi</span></a></div>
+    <div class="destra"><a class="link-clienti lungo" href="area-clienti/index.html">Area clienti</a><a class="btn btn-oro" href="#percorso"><span class="lungo">Un caffè con noi, a distanza</span><span class="corto">Un caffè con noi</span></a></div>
   </div>
 </header>
 
@@ -373,7 +412,10 @@
     <a href="#galleria">Eventi realizzati</a>
     <a href="#pacchetti">Pacchetti</a>
     <a href="#lavora">Lavora con noi</a>
+    <a href="#calcola">Calcola la tua festa</a>
+    <a href="#domande">Domande frequenti</a>
     <a href="#racconta">Richiedi un preventivo</a>
+    <a href="area-clienti/index.html">Area clienti</a>
     <details>
       <summary>Area documenti</summary>
       <a href="documenti/index.html#primo-contatto">Scheda primo contatto</a>
@@ -489,6 +531,7 @@
         <h2>I nostri eventi</h2>
         <p class="sotto" style="margin:0">Atmosfere, tavole, brindisi e balli: uno sguardo a come vestiamo una festa.</p>
       </div>
+      <div class="filtri" id="filtri" role="group" aria-label="Filtra per tipo di evento"></div>
       <div class="muro" id="muro"></div>
       <p class="nota-prova">Foto dimostrative: saranno sostituite con le foto degli eventi realizzati.</p>
     </div>
@@ -510,6 +553,45 @@
           <ul><li>Tutto il Signature</li><li>Regia completa dell'evento</li><li>Gestione di tutti i fornitori</li><li>Prove, sopralluoghi e scaletta minuto per minuto</li></ul>
           <a class="btn btn-oro" href="#racconta">Chiedi un preventivo</a></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== Calcola la tua festa ===== -->
+  <section class="calcola" id="calcola">
+    <div class="wrap">
+      <div class="testa">
+        <h2>Calcola la tua festa</h2>
+        <p class="sotto" style="margin:0">Scegliete tipo di evento, ospiti e servizi: vedete subito una fascia di spesa indicativa. Il preventivo vero arriva dopo il briefing.</p>
+      </div>
+      <div class="calc">
+        <form class="calc-scelte" id="formCalc" onsubmit="return false">
+          <label>Che evento è?<select id="cTipo"></select></label>
+          <label>Ospiti: <b id="cOspitiV">60</b><input type="range" id="cOspiti" min="10" max="300" step="5" value="60"></label>
+          <fieldset><legend>Il vostro pacchetto</legend>
+            <label class="radio"><input type="radio" name="cPac" id="cPac1" value="essenziale"> Essenziale</label>
+            <label class="radio"><input type="radio" name="cPac" id="cPac2" value="signature" checked> Signature</label>
+            <label class="radio"><input type="radio" name="cPac" id="cPac3" value="sigillo"> Sigillo d'oro</label>
+          </fieldset>
+          <fieldset><legend>Servizi da includere</legend><div id="cServizi"></div></fieldset>
+        </form>
+        <div class="calc-esito" aria-live="polite">
+          <span class="etichetta">Fascia indicativa</span>
+          <div class="cifra" id="cTot">–</div>
+          <div class="per" id="cPer"></div>
+          <ul class="voci" id="cVoci"></ul>
+          <a class="btn btn-oro" href="#racconta">Chiedi il preventivo vero</a>
+          <p class="nota-calc">Cifre di esempio della bozza, da sostituire con i vostri listini. È una stima, non un preventivo: IVA, location e date possono cambiare il prezzo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Domande frequenti ===== -->
+  <section class="domande" id="domande">
+    <div class="wrap">
+      <h2>Domande frequenti</h2>
+      <div class="faq" id="faq"></div>
+      <p class="sotto" style="margin-top:26px">Non trovate la vostra domanda? Scriveteci su WhatsApp dalla barra in basso: risponde una persona, non un robot.</p>
     </div>
   </section>
 
@@ -546,8 +628,8 @@
       <div>
         <h4>Contatti</h4>
         <ul>
-          <li>Giuliano Caratelli · <a href="tel:+393474429091">+39 347 442 9091</a> · <a href="https://wa.me/393474429091">WhatsApp</a></li>
-          <li>Alba Galeotti · <a href="tel:+393880640372">+39 388 064 0372</a> · <a href="https://wa.me/393880640372">WhatsApp</a></li>
+          <li>Giuliano Caratelli · <a href="tel:+393474429091">+39 347 442 9091</a> · <a href="https://wa.me/393474429091?text=Ciao%2C%20vorrei%20organizzare%20una%20festa">WhatsApp</a></li>
+          <li>Alba Galeotti · <a href="tel:+393880640372">+39 388 064 0372</a> · <a href="https://wa.me/393880640372?text=Ciao%2C%20vorrei%20organizzare%20una%20festa">WhatsApp</a></li>
           <li><a href="mailto:eventi@supremaofficial.com">eventi@supremaofficial.com</a></li>
           <li><a href="https://supremaofficial.com">supremaofficial.com</a></li>
         </ul>
@@ -565,19 +647,26 @@
           <li><a href="#percorso">Un caffè con noi</a></li>
           <li><a href="#pacchetti">Pacchetti</a></li>
           <li><a href="#chi-storia">Chi siamo</a></li>
+          <li><a href="#calcola">Calcola la tua festa</a></li>
+          <li><a href="#domande">Domande frequenti</a></li>
+          <li><a href="area-clienti/index.html">Area clienti</a></li>
           <li><a href="#lavora">Lavora con noi</a></li>
         </ul>
       </div>
     </div>
     <div class="basso">
-      <span>© 2027 <span data-nome>Suprema Event</span> · un marchio Suprema · P. IVA da inserire</span>
-      <span><a href="#">Privacy</a> · <a href="#">Cookie</a></span>
+      <span>© 2027 <span data-nome>Suprema Event</span> è un marchio di Suprema Future X di Giuliano Caratelli · P. IVA 17548131006 · Via Mazzini 47, 00030 Montelanico (RM)</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="privacy.html#cookie">Cookie</a></span>
       <span>Testi e grafica realizzati con l'aiuto dell'intelligenza artificiale. Foto dimostrative da Unsplash.</span>
     </div>
   </div>
 </footer>
 
 <!-- ===== Barra scorciatoie ===== -->
+<div class="cookie" id="cookie" role="region" aria-label="Avviso cookie" hidden>
+  <p>Usiamo solo cookie tecnici, necessari al sito. Se scegliete una lingua, la traduzione usa un servizio di Google. <a href="privacy.html#cookie">Leggi l'informativa</a></p>
+  <button type="button" class="btn btn-oro" id="cookieOk">Ho capito</button>
+</div>
 <nav class="dock" aria-label="Scorciatoie">
   <button type="button" id="dockMenu" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h16"/></svg>Menu</button>
   <button type="button" class="sceltaContatto" data-modo="tel" aria-controls="chi-chiamo"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>Chiama</button>
@@ -671,8 +760,8 @@
         <h2>Raccontaci la tua festa</h2>
         <p class="sotto">Bastano due minuti. Vi richiamiamo entro un giorno lavorativo e vi presentiamo il vostro event planner.</p>
         <div class="contatti">
-          Giuliano Caratelli · <a href="tel:+393474429091">+39 347 442 9091</a> · <a href="https://wa.me/393474429091">WhatsApp</a><br>
-          Alba Galeotti · <a href="tel:+393880640372">+39 388 064 0372</a> · <a href="https://wa.me/393880640372">WhatsApp</a><br>
+          Giuliano Caratelli · <a href="tel:+393474429091">+39 347 442 9091</a> · <a href="https://wa.me/393474429091?text=Ciao%2C%20vorrei%20organizzare%20una%20festa">WhatsApp</a><br>
+          Alba Galeotti · <a href="tel:+393880640372">+39 388 064 0372</a> · <a href="https://wa.me/393880640372?text=Ciao%2C%20vorrei%20organizzare%20una%20festa">WhatsApp</a><br>
           <a href="mailto:eventi@supremaofficial.com">eventi@supremaofficial.com</a>
         </div>
       </div>
@@ -855,11 +944,71 @@ addEventListener('hashchange', () => vaiA(location.hash.slice(1)));
 
 /* ============ Galleria ============ */
 const FOTO = [
-  ["1583939003579-730e3918a45a","Matrimonio"],["1519225421980-715cb0215aed","Ricevimento"],["1519671482749-fd09be7ccebf","Aperitivo"],
-  ["1768508950719-4d76978fdf44","Cena di gala"],["1640687997745-11fd29b470a5","Festa in terrazza"],["1527529482837-4698179dc6ce","Brindisi"],
-  ["1561593367-66c79c2294e6","Tavola all'aperto"],["1700514077430-3659e38eb5e7","Evento aziendale"],["1502635385003-ee1e6a1a742d","Allestimento"]
+  ["1583939003579-730e3918a45a","Matrimonio","Matrimoni"],["1519225421980-715cb0215aed","Ricevimento","Matrimoni"],["1595407753234-0882f1e77954","Il sì","Matrimoni"],["1758705477576-8783430d55b6","Tavola degli sposi","Matrimoni"],
+  ["1522143296900-b2c450f80fa7","Rinnovo delle promesse","Matrimoni"],["1502635385003-ee1e6a1a742d","Allestimento","Matrimoni"],
+  ["1519671482749-fd09be7ccebf","Aperitivo","Aperitivi e cene"],["1776530899794-aaaa3b9dd1a1","Cocktail","Aperitivi e cene"],["1513128034602-7814ccaddd4e","Aperitivo al tramonto","Aperitivi e cene"],
+  ["1414235077428-338989a2e8c0","Cena privata","Aperitivi e cene"],["1547573854-74d2a71d0826","Tavola condivisa","Aperitivi e cene"],
+  ["1631857455684-a54a2f03665f","Compleanno","Compleanni"],["1513151233558-d860c5398176","Festa a sorpresa","Compleanni"],["1666125875644-5109656136e1","Diciottesimo","Compleanni"],["1607699570135-9792ddda7748","Brindisi di compleanno","Compleanni"],
+  ["1668200741768-7e3c03f94aab","Battesimo","Battesimi e comunioni"],["1566516171511-1c411a59c8ba","Il giorno del battesimo","Battesimi e comunioni"],["1520629716099-d147346eb224","Prima comunione","Battesimi e comunioni"],
+  ["1527529482837-4698179dc6ce","Brindisi di laurea","Lauree"],["1628336707631-68131ca720c3","Festa di laurea","Lauree"],["1527269534026-c86f4009eace","Festa di laurea","Lauree"],
+  ["1467003909585-2f8a72700288","Cena di anniversario","Anniversari"],["1569929233287-f0565228c4d4","Anniversario","Anniversari"],
+  ["1781184307914-00ea8c9b3f6f","Festa privata","Feste private"],["1640687997745-11fd29b470a5","Festa in terrazza","Feste private"],["1517263904808-5dc91e3e7044","Addio al nubilato","Feste private"],
+  ["1566737236500-c8ac43014a67","Addio al celibato","Feste private"],["1579736283361-4008b21c7ed6","Baby shower","Feste private"],["1543346242-2b8e41fb91ca","Baby shower","Feste private"],
+  ["1519751138087-5bf79df62d5b","Festa a tema","Feste a tema e Capodanno"],["1577046848358-4623c0859b8a","Luci di festa","Feste a tema e Capodanno"],["1573690706484-86f444f0b940","Capodanno","Feste a tema e Capodanno"],
+  ["1561593367-66c79c2294e6","Tavola all'aperto","Feste in giardino"],["1534710961216-75c88202f43e","Giardino in fiore","Feste in giardino"],["1558293842-c0fd3db86157","Viale per gli ospiti","Feste in giardino"],
+  ["1519167758481-83f550bb49b3","Evento aziendale","Aziende"],["1700514077430-3659e38eb5e7","Convention","Aziende"],["1540575467063-178a50c2df87","Conferenza","Aziende"],["1531058020387-3be344556be6","Serata aziendale","Aziende"],
+  ["1582213782179-e0d53f98f2ca","Team building","Aziende"],["1522071820081-009f0129c71c","Lavoro di squadra","Aziende"],["1601118964938-228a89955311","Cena di Natale aziendale","Aziende"],["1608835291093-394b0c943a75","Pranzo delle feste","Aziende"],
+  ["1603912699214-92627f304eb6","Inaugurazione","Aziende"],["1593238404535-cda7ae2fe50b","Taglio del nastro","Aziende"],
+  ["1768508950719-4d76978fdf44","Cena di gala","Gala e cerimonie"],["1648154164366-d067faecdc51","Serata di gala","Gala e cerimonie"],["1536392706976-e486e2ba97af","Tavola di gala","Gala e cerimonie"]
 ];
-$('muro').innerHTML = FOTO.map(([id,c]) => `<figure><img src="foto/${id}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const TIPI_FOTO = ["Tutti", ...new Set(FOTO.map(f => f[2]))];
+function mostraFoto(tipo){
+  $('muro').innerHTML = FOTO.filter(f => tipo === 'Tutti' || f[2] === tipo).map(([id,c,t]) => `<figure><img src="foto/${id}.jpg" alt="${c}" loading="lazy"><figcaption>${c}<span>${t}</span></figcaption></figure>`).join('');
+  $('filtri').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tipo));
+}
+$('filtri').innerHTML = TIPI_FOTO.map(t => `<button type="button" class="chip" data-t="${t}">${t}</button>`).join('');
+$('filtri').onclick = e => { const b = e.target.closest('button'); if (b) mostraFoto(b.dataset.t); };
+mostraFoto('Tutti');
+
+
+/* ============ Avviso cookie ============ */
+try { if (!localStorage.getItem('se_cookie')) $('cookie').hidden = false; } catch { $('cookie').hidden = false; }
+$('cookieOk').onclick = () => { $('cookie').hidden = true; try { localStorage.setItem('se_cookie', '1'); } catch {} };
+
+/* ============ Calcola la tua festa ============ */
+/* Cifre di esempio: sostituirle con i listini veri (poi arriveranno dalla X-DISK). */
+const PACCHETTI = { essenziale:[600,1200,"Event planner · Essenziale"], signature:[1500,2800,"Event planner · Signature"], sigillo:[3000,5500,"Event planner · Sigillo d'oro"] };
+const SERVIZI = [
+  ["catering","Catering",35,80,"ospite",1],["location","Location",15,45,"ospite",1],["fiori","Fiori e allestimento",8,25,"ospite",1],
+  ["musica","Musica o DJ",500,1800,"",0],["foto","Foto e video",800,2800,"",0],["torta","Torta e confettata",4,10,"ospite",0],
+  ["animazione","Animazione bambini",250,650,"",0],["inviti","Inviti e grafica",150,600,"",0]
+];
+$('cTipo').innerHTML = ["Matrimonio","Compleanno","Diciottesimo","Aperitivo","Cena privata","Battesimo","Comunione o cresima","Laurea","Anniversario","Evento aziendale","Cena di gala","Altro"].map(t=>`<option>${t}</option>`).join('');
+$('cServizi').innerHTML = SERVIZI.map(([k,n,,,,on]) => `<label class="serv"><input type="checkbox" id="cS-${k}" value="${k}" ${on?'checked':''}> ${n}</label>`).join('');
+const eur = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+function calcola(){
+  const o = +$('cOspiti').value; $('cOspitiV').textContent = o;
+  const pk = PACCHETTI[document.querySelector('[name=cPac]:checked').value];
+  let lo = pk[0], hi = pk[1]; const voci = [[pk[2], pk[0], pk[1]]];
+  SERVIZI.forEach(([k,n,a,b,u]) => { if ($('cS-'+k).checked){ const m = u ? o : 1; lo += a*m; hi += b*m; voci.push([n, a*m, b*m]); } });
+  $('cTot').textContent = `${eur(Math.round(lo/50)*50)} – ${eur(Math.round(hi/50)*50)}`;
+  $('cPer').textContent = `circa ${eur(Math.round(lo/o))} – ${eur(Math.round(hi/o))} a ospite · ${$('cTipo').value}`;
+  $('cVoci').innerHTML = voci.map(([n,a,b]) => `<li><span>${n}</span><span>${eur(a)} – ${eur(b)}</span></li>`).join('');
+}
+$('formCalc').addEventListener('input', calcola); calcola();
+
+/* ============ Domande frequenti ============ */
+const FAQ = [
+  ["Quanto prima dobbiamo contattarvi?","Prima è, meglio è: per un matrimonio conviene qualche mese, per un aperitivo o un compleanno bastano spesso poche settimane. Scriveteci comunque: vi diciamo subito se la data è fattibile."],
+  ["Il primo incontro è a pagamento?","No. Il caffè in videochiamata su Google Meet è gratuito e senza impegno: serve a conoscerci e a capire che festa avete in mente."],
+  ["Ci sarete anche il giorno della festa?","Sì. Il vostro event planner è presente dall'arrivo dei fornitori all'ultimo ospite: segue la scaletta e risolve gli imprevisti, così voi pensate solo a festeggiare."],
+  ["I fornitori li scegliete voi o noi?","Come preferite. Vi proponiamo fornitori con cui collaboriamo e di cui ci fidiamo, ma possiamo coordinare anche quelli che avete già scelto voi."],
+  ["Organizzate anche feste piccole?","Certo: dall'aperitivo per pochi amici al matrimonio. Il pacchetto Essenziale nasce proprio per gli eventi più semplici."],
+  ["Come funzionano preventivo e pagamenti?","Dopo il briefing ricevete un preventivo scritto e dettagliato. Acconto e saldo sono indicati lì, senza sorprese."],
+  ["Possiamo seguire i preparativi da casa?","Sì. Nell'area clienti, con il vostro PIN personale, vedete scaletta, fornitori, documenti e ogni aggiornamento della vostra festa."],
+  ["In che zone lavorate?","Diteci dove vorreste festeggiare: valutiamo insieme location e spostamenti, anche fuori città."]
+];
+$('faq').innerHTML = FAQ.map(([d,r]) => `<details><summary>${d}</summary><p>${r}</p></details>`).join('');
 
 /* ============ Menu a sinistra ============ */
 const menu = $('menu'), velo = $('velo'), apri = $('apriMenu');
@@ -882,7 +1031,7 @@ document.querySelectorAll('.sceltaContatto').forEach(b => b.onclick = () => {
   $('lingue').classList.remove('aperto');
   box.dataset.modo = modo;
   box.innerHTML = `<p>${modo === 'tel' ? 'Chi vuoi chiamare?' : 'A chi vuoi scrivere su WhatsApp?'}</p>` +
-    PERSONE.map(([n,num,vis]) => `<a href="${modo === 'tel' ? 'tel:+' + num : 'https://wa.me/' + num}">${n}<span>${vis}</span></a>`).join('');
+    PERSONE.map(([n,num,vis]) => `<a href="${modo === 'tel' ? 'tel:+' + num : 'https://wa.me/' + num + '?text=Ciao%2C%20vorrei%20organizzare%20una%20festa'}">${n}<span>${vis}</span></a>`).join('');
   box.classList.toggle('aperto', !gia);
 });
 

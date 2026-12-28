@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area clienti · Suprema Event</title>
+<meta name="claude:search" content="Area clienti di un'agenzia di eventi: si entra con un PIN personale e si vedono conto alla rovescia, avanzamento dei preparativi, aggiornamenti, scaletta, fornitori, pagamenti e documenti della propria festa. Pannello in blu notte, oro e avorio.">
+<link rel="icon" href="../marchio/icona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--blu:#142A4E;--blu-3:#0F2140;--oro:#C9A45C;--oro-chiaro:#E6CB8B;--avorio:#F6F1E7;--smeraldo:#0F5A47;--perla:#D8D6D0;--inchiostro:#1A2233;--grigio:#4a5263;--serif:"Bodoni Moda",Didot,serif;--sans:Jost,"Avenir Next",system-ui,sans-serif}
+  [hidden]{display:none!important}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--avorio);color:var(--inchiostro);font:16px/1.6 var(--sans);overflow-x:clip}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.15}
+  a{color:var(--blu)}
+  button,input{font:inherit}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none;font-size:15.5px}
+  .btn-oro{background:var(--oro);color:var(--blu-3)}
+  .btn-filo{background:none;border-color:rgba(201,164,92,.6);color:var(--avorio)}
+  :focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+
+  /* Accesso */
+  .accesso{min-height:100dvh;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,rgba(15,33,64,.86),rgba(20,42,78,.94)),url("../foto/1513128034602-7814ccaddd4e.jpg") center/cover;color:var(--avorio)}
+  .card-acc{width:min(440px,100%);text-align:center}
+  .card-acc img{width:120px;margin-bottom:18px}
+  .card-acc h1{font-size:clamp(32px,6vw,44px);margin-bottom:10px}
+  .card-acc p{opacity:.85;margin:0 0 26px}
+  .pin{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+  .pin input{width:48px;height:60px;text-align:center;font-size:26px;border-radius:10px;border:1px solid rgba(201,164,92,.6);background:rgba(246,241,231,.08);color:var(--avorio)}
+  .errore{min-height:24px;color:var(--oro-chiaro);font-size:15px}
+  .prova{margin-top:24px;font-size:14px;opacity:.8}
+  .prova b{letter-spacing:.15em;color:var(--oro-chiaro)}
+  .torna{display:inline-block;margin-top:18px;color:var(--oro-chiaro)}
+
+  /* Pannello */
+  .barra{position:sticky;top:0;z-index:5;background:var(--blu);color:var(--avorio);display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid rgba(201,164,92,.35)}
+  .barra img{width:40px}
+  .barra b{font-family:var(--serif);font-weight:400;font-size:19px}
+  .barra .dx{margin-left:auto;display:flex;gap:10px;align-items:center}
+  .esempio{font-size:12.5px;border:1px solid rgba(201,164,92,.6);color:var(--oro-chiaro);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .apertura{background:var(--blu);color:var(--avorio);padding:40px 20px 54px}
+  .wrap{max-width:1120px;margin:0 auto}
+  .apertura h1{font-size:clamp(32px,5vw,52px)}
+  .apertura .ev{opacity:.85;margin-top:6px}
+  .conto{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px}
+  .conto div{min-width:90px}
+  .conto b{display:block;font-family:var(--serif);font-weight:400;font-size:46px;color:var(--oro-chiaro);line-height:1}
+  .conto span{font-size:14px;opacity:.8}
+  .passi{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:34px;list-style:none;padding:0}
+  .passi li{position:relative;padding-top:22px;font-size:14px;opacity:.6}
+  .passi li::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:rgba(246,241,231,.18)}
+  .passi li.fatto,.passi li.ora{opacity:1}
+  .passi li.fatto::before{background:var(--oro)}
+  .passi li.ora::before{background:linear-gradient(90deg,var(--oro) 50%,rgba(246,241,231,.18) 50%)}
+  .passi li.ora b{color:var(--oro-chiaro)}
+  .passi b{display:block;font-weight:500}
+  .griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:30px 20px 60px}
+  .box{background:#fff;border:1px solid var(--perla);border-radius:14px;padding:24px}
+  .box h2{font-size:25px;color:var(--blu);margin-bottom:14px}
+  .box.largo{grid-column:1/-1}
+  .agg{list-style:none;margin:0;padding:0}
+  .agg li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 0;border-top:1px solid #eee8dc}
+  .agg li:first-child{border-top:0}
+  .agg time{font-size:13.5px;color:var(--grigio)}
+  .agg .nuovo{font-size:12px;background:var(--smeraldo);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px}
+  .righe{list-style:none;margin:0;padding:0}
+  .righe li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #eee8dc;font-size:15px}
+  .righe li:first-child{border-top:0}
+  .stato{font-size:13px;border-radius:999px;padding:2px 10px;white-space:nowrap;align-self:center}
+  .ok{background:#e3efe9;color:var(--smeraldo)}
+  .att{background:#f3ead6;color:#6d5318}
+  .scal li b{color:var(--blu);min-width:56px}
+  .scal li{justify-content:flex-start}
+  .planner{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .planner .ini{width:64px;height:64px;border-radius:50%;background:var(--blu);color:var(--oro-chiaro);display:grid;place-items:center;font-family:var(--serif);font-size:30px;border:2px solid var(--oro)}
+  .planner .btns{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .planner .btns a{background:var(--blu);color:var(--avorio)}
+  .nota{font-size:14px;color:var(--grigio);text-align:center;padding:0 20px 40px}
+  @media(max-width:760px){.griglia{grid-template-columns:1fr}.passi{grid-template-columns:1fr;gap:10px}.passi li{padding:0 0 0 18px}.passi li::before{top:0;bottom:0;left:0;right:auto;width:4px;height:auto}.passi li.ora::before{background:linear-gradient(180deg,var(--oro) 50%,rgba(246,241,231,.18) 50%)}.barra .esempio{display:none}}
+  @media(prefers-reduced-motion:no-preference){.pannello{animation:su .5s ease-out}@keyframes su{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+
+<section class="accesso" id="accesso">
+  <form class="card-acc" id="formPin" autocomplete="off">
+    <img src="../marchio/sigillo-su-blu.svg" alt="">
+    <h1>La vostra festa, passo dopo passo</h1>
+    <p>Inserite il PIN personale che vi ha dato il vostro event planner.</p>
+    <div class="pin" id="pin" role="group" aria-label="PIN di 6 cifre"></div>
+    <div class="errore" id="errore" role="alert"></div>
+    <button class="btn btn-oro" type="submit">Entra</button>
+    <div class="prova">PIN di prova per la bozza: <b>246810</b></div>
+    <a class="torna" href="../index.html">Torna al sito</a>
+  </form>
+</section>
+
+<div class="pannello" id="pannello" hidden>
+  <div class="barra">
+    <img src="../marchio/sigillo-su-blu.svg" alt=""><b>Area clienti</b>
+    <div class="dx"><span class="esempio">Dati di esempio</span><button class="btn btn-filo" id="esci" type="button">Esci</button></div>
+  </div>
+  <section class="apertura">
+    <div class="wrap">
+      <h1 id="saluto"></h1>
+      <div class="ev" id="evento"></div>
+      <div class="conto" id="conto"></div>
+      <ol class="passi" id="passi"></ol>
+    </div>
+  </section>
+  <div class="wrap griglia">
+    <div class="box largo"><h2>Ultimi aggiornamenti</h2><ul class="agg" id="agg"></ul></div>
+    <div class="box"><h2>La scaletta</h2><ul class="righe scal" id="scal"></ul></div>
+    <div class="box"><h2>Fornitori</h2><ul class="righe" id="forn"></ul></div>
+    <div class="box"><h2>Pagamenti</h2><ul class="righe" id="pag"></ul></div>
+    <div class="box"><h2>Documenti</h2><ul class="righe" id="docs"></ul></div>
+    <div class="box largo"><h2>Il vostro event planner</h2>
+      <div class="planner"><div class="ini" id="plIni"></div><div><b id="plNome"></b><br><span id="plTel"></span></div>
+        <div class="btns"><a class="btn" id="plWa" href="#">WhatsApp</a><a class="btn" id="plChiama" href="#">Chiama</a></div></div>
+    </div>
+  </div>
+  <p class="nota">Bozza dimostrativa. Quando l'area sarà collegata alla X-DISK, ogni modifica fatta dallo staff comparirà qui in tempo reale.</p>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PLANNER = {
+  G:["Giuliano Caratelli","393474429091","+39 347 442 9091"],
+  A:["Alba Galeotti","393880640372","+39 388 064 0372"]
+};
+const oggi = new Date(); oggi.setHours(0,0,0,0);
+const piuGiorni = n => { const d = new Date(oggi); d.setDate(d.getDate()+n); return d; };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const it = d => d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+
+/* Cliente di prova. I clienti veri arriveranno dalla X-DISK; quelli creati con «Genera PIN cliente» sono salvati su questo dispositivo. */
+const DEMO = {pin:"246810", nome:"Sofia e Marco", evento:"Matrimonio", data:iso(piuGiorni(96)), ospiti:120, planner:"A", passo:3};
+function clienti(){ try { return JSON.parse(localStorage.getItem('se_pin_clienti')||'[]'); } catch { return []; } }
+function trova(pin){ return pin === DEMO.pin ? DEMO : clienti().find(c => c.pin === pin); }
+
+const PASSI = [["Caffè a distanza","Conosciuti"],["Briefing","La vostra idea"],["Preventivo","Firmato"],["Organizzazione","In corso"],["Il grande giorno","Con voi"]];
+
+function mostra(c){
+  $('accesso').hidden = true; $('pannello').hidden = false;
+  $('saluto').textContent = `Bentornati, ${c.nome}`;
+  const d = new Date(c.data + 'T00:00:00');
+  $('evento').textContent = `${c.evento} · ${it(d)}${c.ospiti ? ' · ' + c.ospiti + ' ospiti' : ''}`;
+  const gg = Math.round((d - oggi) / 864e5);
+  $('conto').innerHTML = gg >= 0
+    ? `<div><b>${gg}</b><span>giorni alla festa</span></div><div><b>${Math.ceil(gg/7)}</b><span>settimane</span></div>`
+    : `<div><b>Grazie</b><span>è stata una festa bellissima</span></div>`;
+  const p = c.passo ?? 1;
+  $('passi').innerHTML = PASSI.map(([t,s],i) => `<li class="${i<p?'fatto':i===p?'ora':''}"><b>${t}</b>${i<p?s:i===p?'Ci stiamo lavorando':'Prossimamente'}</li>`).join('');
+  const AGG = [
+    [0,"La location ha confermato l'allestimento della sala.",1],
+    [-2,"Il menù di prova è fissato: vi scriviamo per scegliere il giorno.",1],
+    [-6,"Fotografo confermato. Il contratto è nei documenti."],
+    [-11,"Preventivo firmato e acconto ricevuto. Grazie!"],
+    [-19,"Briefing completato: abbiamo raccolto stile, colori e atmosfera."]
+  ];
+  $('agg').innerHTML = AGG.map(([g,t,n]) => `<li><time>${piuGiorni(g).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</time><span>${esc(t)}${n?'<span class="nuovo">nuovo</span>':''}</span></li>`).join('');
+  $('scal').innerHTML = [["15:30","Arrivo degli ospiti e benvenuto"],["16:00","Cerimonia"],["17:00","Aperitivo in giardino"],["19:30","Cena"],["22:00","Taglio della torta e brindisi"],["22:30","Musica e balli"]]
+    .map(([o,t]) => `<li><b>${o}</b><span>${t}</span></li>`).join('');
+  const ok = '<span class="stato ok">Confermato</span>', att = '<span class="stato att">In attesa</span>';
+  $('forn').innerHTML = [["Location",ok],["Catering",ok],["Fotografo",ok],["Fiori e allestimento",att],["Musica",att]].map(([n,s]) => `<li><span>${n}</span>${s}</li>`).join('');
+  $('pag').innerHTML = [["Acconto",'<span class="stato ok">Pagato</span>'],["Seconda rata",'<span class="stato att">' + it(piuGiorni(30)) + '</span>'],["Saldo",'<span class="stato att">Dopo la festa</span>']].map(([n,s]) => `<li><span>${n}</span>${s}</li>`).join('');
+  $('docs').innerHTML = [["Briefing","briefing"],["Preventivo firmato","preventivo"],["Scaletta del giorno","scaletta"],["Ricevuta acconto","ricevuta"]].map(([n]) => `<li><span>${n}</span><span class="stato ok">PDF pronto</span></li>`).join('');
+  const [pn, num, vis] = PLANNER[c.planner] || PLANNER.G;
+  $('plIni').textContent = pn[0]; $('plNome').textContent = pn; $('plTel').textContent = vis;
+  $('plWa').href = `https://wa.me/${num}?text=${encodeURIComponent('Ciao, sono ' + c.nome + ': ho una domanda sulla nostra festa')}`;
+  $('plChiama').href = 'tel:+' + num;
+  scrollTo(0,0);
+}
+
+/* Campi del PIN */
+$('pin').innerHTML = Array.from({length:6}, (_,i) => `<input id="pin${i}" inputmode="numeric" maxlength="1" aria-label="Cifra ${i+1}" pattern="[0-9]">`).join('');
+const campi = [...$('pin').querySelectorAll('input')];
+campi.forEach((c,i) => {
+  c.addEventListener('input', () => { c.value = c.value.replace(/\D/g,'').slice(-1); if (c.value && campi[i+1]) campi[i+1].focus(); });
+  c.addEventListener('keydown', e => { if (e.key === 'Backspace' && !c.value && campi[i-1]) campi[i-1].focus(); });
+  c.addEventListener('paste', e => { const t = (e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6); if (t.length > 1){ e.preventDefault(); t.split('').forEach((d,j) => campi[j] && (campi[j].value = d)); campi[Math.min(t.length,5)].focus(); } });
+});
+$('formPin').addEventListener('submit', e => {
+  e.preventDefault();
+  const pin = campi.map(c => c.value).join('');
+  if (pin.length < 6) { $('errore').textContent = 'Il PIN ha 6 cifre.'; return; }
+  const c = trova(pin);
+  if (!c) { $('errore').textContent = 'PIN non riconosciuto. Controllate il messaggio del vostro event planner.'; return; }
+  $('errore').textContent = '';
+  try { sessionStorage.setItem('se_pin', pin); } catch {}
+  mostra(c);
+});
+$('esci').onclick = () => { try { sessionStorage.removeItem('se_pin'); } catch {} campi.forEach(c => c.value=''); $('pannello').hidden = true; $('accesso').hidden = false; campi[0].focus(); };
+try { const s = sessionStorage.getItem('se_pin'); const c = s && trova(s); if (c) mostra(c); } catch {}
+}
+</script>
+</body>
+</html>
