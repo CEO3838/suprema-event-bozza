@@ -134,6 +134,22 @@
   /* Finestra scheda evento */
   dialog{border:0;padding:0;border-radius:14px;width:min(860px,94vw);max-height:90vh;background:var(--avorio);color:var(--inchiostro);box-shadow:0 30px 80px rgba(0,0,0,.4)}
   dialog::backdrop{background:rgba(8,16,32,.65)}
+  dialog.foglio{margin:0 0 0 auto;width:min(980px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;border-radius:0;overflow-y:auto;overscroll-behavior:contain;background:#fbf8f2}
+  dialog.foglio[open]{animation:entra .35s ease-out}
+  @keyframes entra{from{transform:translateX(40px);opacity:0}}
+  .foglio-testa{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:12px 18px 12px 26px;background:var(--blu);color:var(--avorio);font-family:var(--serif);font-size:20px;border-bottom:1px solid rgba(201,164,92,.4)}
+  .foglio-x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.5);background:none;color:var(--oro-chiaro);font-size:26px;cursor:pointer;line-height:1}
+  .foglio section{padding-block:48px 110px}
+  .foglio .chi{border:0}
+  .foglio .racconta{background:var(--blu);color:var(--avorio);min-height:calc(100dvh - 69px)}
+  .foglio .racconta .wrap{grid-template-columns:1fr;gap:28px}
+  .foglio .racconta .sotto{color:rgba(246,241,231,.82)}
+  .invito-chi{background:#fbf8f2;border-block:1px solid var(--perla);padding-block:44px}
+  .invito-chi .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center}
+  .invito-chi img{width:84px}
+  .invito-chi h2{font-size:clamp(26px,3vw,36px);margin:0 0 6px;color:var(--blu)}
+  .invito-chi p{margin:0;color:var(--grigio);max-width:38em}
+  @media(max-width:760px){.invito-chi .wrap{grid-template-columns:1fr;text-align:center;justify-items:center;gap:16px}}
   .dlg{display:grid;grid-template-columns:.9fr 1.1fr;max-height:90vh}
   .dlg .img{background:center/cover var(--blu);min-height:280px}
   .dlg .corpo{padding:34px 34px 30px;overflow-y:auto}
@@ -284,6 +300,7 @@
   @media (max-width:980px){
     .eventi .griglia{grid-template-columns:1fr 1fr}
     .percorso .wrap,.lavora .wrap,.racconta .wrap{grid-template-columns:1fr;gap:44px}
+    .foglio section{padding-block:30px 110px}
     .prenota{position:static}
     .tris{grid-template-columns:1fr}
     .pacco{border-right:0;border-bottom:1px solid var(--perla)}
@@ -407,72 +424,15 @@
     </div>
   </section>
 
-  <!-- ===== Chi siamo (schede) ===== -->
-  <section class="chi" id="chi">
+  <!-- ===== Invito a Chi siamo ===== -->
+  <section class="invito-chi">
     <div class="wrap">
-      <div class="chi-testa">
-        <img src="marchio/sigillo-su-avorio.svg" alt="">
-        <h2>Chi siamo</h2>
-        <p class="sotto">Prima di raccontarci la vostra festa, è giusto che sappiate chi siamo noi.</p>
+      <img src="marchio/sigillo-su-avorio.svg" alt="">
+      <div>
+        <h2>Due persone, la stessa idea di festa</h2>
+        <p>Giuliano e Alba hanno unito passione e metodo per restituirvi il vostro giorno. Conosceteci prima di raccontarci la vostra festa.</p>
       </div>
-      <div class="schede-chi" role="tablist" aria-label="Chi siamo">
-        <button role="tab" id="t-chi-storia" aria-controls="chi-storia" aria-selected="true">La nostra storia</button>
-        <button role="tab" id="t-chi-nascita" aria-controls="chi-nascita" aria-selected="false">Perché è nata <span data-nome>Suprema Event</span></button>
-        <button role="tab" id="t-chi-fondatori" aria-controls="chi-fondatori" aria-selected="false">I fondatori</button>
-        <button role="tab" id="t-chi-media" aria-controls="chi-media" aria-selected="false">Foto e video</button>
-      </div>
-
-      <div class="pannello" role="tabpanel" id="chi-storia" aria-labelledby="t-chi-storia">
-        <div class="racconto">
-          <h3>Due persone, la stessa idea di festa</h3>
-          <p class="attacco">Ci sono persone che a una festa guardano la pista. E persone che guardano tutto il resto: le luci, i tempi, il bicchiere vuoto in fondo alla sala, la nonna che cerca una sedia.</p>
-          <p>Giuliano e Alba sono di quelle che guardano tutto il resto. Quando le loro strade si sono incrociate, si sono riconosciuti subito: la stessa passione per gli eventi, lo stesso modo di lavorare. Ascoltare prima di proporre. Curare ogni dettaglio come se la festa fosse la propria. Esserci fino all'ultimo ospite.</p>
-          <p>Non è stata un'idea nata a tavolino. È nata parlando di feste: di quelle riuscite, e di quelle che potevano esserlo. Più ne parlavano, più diventava chiaro che da soli avrebbero fatto bene, ma insieme avrebbero fatto qualcosa di speciale.</p>
-          <blockquote>Due persone, una sola promessa: prendersi cura del giorno degli altri come fosse il proprio.</blockquote>
-          <button class="btn btn-verde avanti" data-vai="chi-nascita">Leggi perché è nata <span data-nome>Suprema Event</span></button>
-        </div>
-      </div>
-
-      <div class="pannello" role="tabpanel" id="chi-nascita" aria-labelledby="t-chi-nascita" hidden>
-        <div class="racconto">
-          <h3>Perché è nata <span data-nome>Suprema Event</span></h3>
-          <p class="attacco">Giuliano e Alba avevano visto entrambi la stessa cosa, troppe volte.</p>
-          <p>Persone che nel giorno più importante della loro vita passano le ore a guardare l'orologio. Una madre che al matrimonio della figlia corre in cucina a controllare il catering. Un festeggiato che rincorre il fotografo invece di abbracciare gli amici. Feste bellissime, vissute a metà.</p>
-          <p>Da lì è nata la decisione di unire le forze. Mettere insieme passione, creatività e metodo, e costruire un servizio per tutti: per l'aperitivo tra amici come per il matrimonio. Con un event planner accanto dal primo incontro fino all'ultimo ospite, anche il giorno della festa.</p>
-          <blockquote>Che ognuno possa vivere la propria festa per intero, dal primo brindisi all'ultimo abbraccio, senza la paura della scaletta.</blockquote>
-          <p>Così è nata <span data-nome>Suprema Event</span>. Non per organizzare eventi, ma per restituire alle persone il loro giorno.</p>
-        </div>
-        <div class="valori">
-          <div><h4>Passione</h4><p>Amiamo le feste ben fatte. Si vede nei dettagli che nessuno nota, perché funzionano.</p></div>
-          <div><h4>Creazione</h4><p>Ogni evento nasce su misura, dal vostro racconto. Non esiste un modello da copiare.</p></div>
-          <div><h4>Professionalità</h4><p>Percorsi di formazione completati e collaborazioni scelte con cura, per far riuscire ogni evento al meglio.</p></div>
-        </div>
-      </div>
-
-      <div class="pannello" role="tabpanel" id="chi-fondatori" aria-labelledby="t-chi-fondatori" hidden>
-        <div class="fondatori">
-          <div class="fondatore">
-            <div class="iniziale" aria-hidden="true">G</div>
-            <div><b>Giuliano Caratelli</b><span>Socio fondatore</span><span>+39 347 442 9091</span></div>
-          </div>
-          <div class="unione" aria-hidden="true"><img src="marchio/sigillo-su-avorio.svg" alt=""></div>
-          <div class="fondatore">
-            <div class="iniziale" aria-hidden="true">A</div>
-            <div><b>Alba Galeotti</b><span>Socia fondatrice</span><span>+39 388 064 0372</span></div>
-          </div>
-        </div>
-        <p class="firma-storia">Dalla loro unione è nato il Sigillo A&amp;G: le due iniziali intrecciate, come le due metà di ogni festa riuscita.</p>
-      </div>
-
-      <div class="pannello" role="tabpanel" id="chi-media" aria-labelledby="t-chi-media" hidden>
-        <div class="media">
-          <figure class="video"><div class="play" aria-hidden="true"></div><figcaption><b>Video di presentazione</b>Giuliano e Alba si raccontano</figcaption></figure>
-          <figure><div class="iniziale grande" aria-hidden="true">G</div><figcaption><b>Giuliano Caratelli</b>Foto personale</figcaption></figure>
-          <figure><div class="iniziale grande" aria-hidden="true">A</div><figcaption><b>Alba Galeotti</b>Foto personale</figcaption></figure>
-          <figure class="video"><div class="play" aria-hidden="true"></div><figcaption><b>Dietro le quinte</b>Un giorno di lavoro a una festa</figcaption></figure>
-        </div>
-        <p class="nota-prova">Spazi pronti per le vostre foto e i video di presentazione: li inseriamo appena ce li mandate.</p>
-      </div>
+      <a class="btn btn-verde" href="#chi-storia">Leggi la nostra storia</a>
     </div>
   </section>
 
@@ -572,37 +532,6 @@
   </section>
 
   <!-- ===== Richiesta preventivo ===== -->
-  <section class="racconta" id="racconta">
-    <div class="wrap">
-      <div>
-        <h2>Raccontaci la tua festa</h2>
-        <p class="sotto">Bastano due minuti. Vi richiamiamo entro un giorno lavorativo e vi presentiamo il vostro event planner.</p>
-        <div class="contatti">
-          Giuliano Caratelli · <a href="tel:+393474429091">+39 347 442 9091</a> · <a href="https://wa.me/393474429091">WhatsApp</a><br>
-          Alba Galeotti · <a href="tel:+393880640372">+39 388 064 0372</a> · <a href="https://wa.me/393880640372">WhatsApp</a><br>
-          <a href="mailto:eventi@supremaofficial.com">eventi@supremaofficial.com</a>
-        </div>
-      </div>
-      <form class="modulo" id="formPrev" novalidate>
-        <label>Che evento è?
-          <select name="tipo" id="tipoEvento" required><option value="">Scegli</option></select>
-        </label>
-        <label>Data (anche indicativa)<input type="date" name="data"></label>
-        <label>Quanti ospiti?<input type="number" name="ospiti" min="1" inputmode="numeric"></label>
-        <label>Città o zona<input name="zona" autocomplete="address-level2"></label>
-        <label class="pieno">Budget indicativo
-          <select name="budget"><option value="">Preferisco parlarne</option><option>Fino a 2.000 €</option><option>2.000 – 5.000 €</option><option>5.000 – 15.000 €</option><option>Oltre 15.000 €</option></select>
-        </label>
-        <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
-        <label>Telefono<input type="tel" name="telefono" autocomplete="tel"></label>
-        <label class="pieno">Email<input type="email" name="email" autocomplete="email" required></label>
-        <label class="pieno">Come immaginate la vostra festa?<textarea name="messaggio" placeholder="Stile, colori, atmosfera, cose che amate e cose da evitare"></textarea></label>
-        <label class="consenso pieno"><input type="checkbox" name="privacy" required> Ho letto l'informativa privacy e acconsento a essere ricontattato per questa richiesta.</label>
-        <button class="btn btn-verde" type="submit">Invia la richiesta</button>
-        <p class="esito" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
 </main>
 
 <!-- ===== Piede ===== -->
@@ -663,6 +592,111 @@
 <div id="gt" style="display:none"></div>
 
 <!-- ===== Finestra scheda evento ===== -->
+<dialog class="foglio" id="foglioChi" aria-label="Chi siamo">
+  <div class="foglio-testa"><span>Chi siamo</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div>
+  <!-- ===== Chi siamo (schede) ===== -->
+  <section class="chi" id="chi">
+    <div class="wrap">
+      <div class="chi-testa">
+        <img src="marchio/sigillo-su-avorio.svg" alt="">
+        <h2>Chi siamo</h2>
+        <p class="sotto">Prima di raccontarci la vostra festa, è giusto che sappiate chi siamo noi.</p>
+      </div>
+      <div class="schede-chi" role="tablist" aria-label="Chi siamo">
+        <button role="tab" id="t-chi-storia" aria-controls="chi-storia" aria-selected="true">La nostra storia</button>
+        <button role="tab" id="t-chi-nascita" aria-controls="chi-nascita" aria-selected="false">Perché è nata <span data-nome>Suprema Event</span></button>
+        <button role="tab" id="t-chi-fondatori" aria-controls="chi-fondatori" aria-selected="false">I fondatori</button>
+        <button role="tab" id="t-chi-media" aria-controls="chi-media" aria-selected="false">Foto e video</button>
+      </div>
+
+      <div class="pannello" role="tabpanel" id="chi-storia" aria-labelledby="t-chi-storia">
+        <div class="racconto">
+          <h3>Due persone, la stessa idea di festa</h3>
+          <p class="attacco">Ci sono persone che a una festa guardano la pista. E persone che guardano tutto il resto: le luci, i tempi, il bicchiere vuoto in fondo alla sala, la nonna che cerca una sedia.</p>
+          <p>Giuliano e Alba sono di quelle che guardano tutto il resto. Quando le loro strade si sono incrociate, si sono riconosciuti subito: la stessa passione per gli eventi, lo stesso modo di lavorare. Ascoltare prima di proporre. Curare ogni dettaglio come se la festa fosse la propria. Esserci fino all'ultimo ospite.</p>
+          <p>Non è stata un'idea nata a tavolino. È nata parlando di feste: di quelle riuscite, e di quelle che potevano esserlo. Più ne parlavano, più diventava chiaro che da soli avrebbero fatto bene, ma insieme avrebbero fatto qualcosa di speciale.</p>
+          <blockquote>Due persone, una sola promessa: prendersi cura del giorno degli altri come fosse il proprio.</blockquote>
+          <button class="btn btn-verde avanti" data-vai="chi-nascita">Leggi perché è nata <span data-nome>Suprema Event</span></button>
+        </div>
+      </div>
+
+      <div class="pannello" role="tabpanel" id="chi-nascita" aria-labelledby="t-chi-nascita" hidden>
+        <div class="racconto">
+          <h3>Perché è nata <span data-nome>Suprema Event</span></h3>
+          <p class="attacco">Giuliano e Alba avevano visto entrambi la stessa cosa, troppe volte.</p>
+          <p>Persone che nel giorno più importante della loro vita passano le ore a guardare l'orologio. Una madre che al matrimonio della figlia corre in cucina a controllare il catering. Un festeggiato che rincorre il fotografo invece di abbracciare gli amici. Feste bellissime, vissute a metà.</p>
+          <p>Da lì è nata la decisione di unire le forze. Mettere insieme passione, creatività e metodo, e costruire un servizio per tutti: per l'aperitivo tra amici come per il matrimonio. Con un event planner accanto dal primo incontro fino all'ultimo ospite, anche il giorno della festa.</p>
+          <blockquote>Che ognuno possa vivere la propria festa per intero, dal primo brindisi all'ultimo abbraccio, senza la paura della scaletta.</blockquote>
+          <p>Così è nata <span data-nome>Suprema Event</span>. Non per organizzare eventi, ma per restituire alle persone il loro giorno.</p>
+        </div>
+        <div class="valori">
+          <div><h4>Passione</h4><p>Amiamo le feste ben fatte. Si vede nei dettagli che nessuno nota, perché funzionano.</p></div>
+          <div><h4>Creazione</h4><p>Ogni evento nasce su misura, dal vostro racconto. Non esiste un modello da copiare.</p></div>
+          <div><h4>Professionalità</h4><p>Percorsi di formazione completati e collaborazioni scelte con cura, per far riuscire ogni evento al meglio.</p></div>
+        </div>
+      </div>
+
+      <div class="pannello" role="tabpanel" id="chi-fondatori" aria-labelledby="t-chi-fondatori" hidden>
+        <div class="fondatori">
+          <div class="fondatore">
+            <div class="iniziale" aria-hidden="true">G</div>
+            <div><b>Giuliano Caratelli</b><span>Socio fondatore</span><span>+39 347 442 9091</span></div>
+          </div>
+          <div class="unione" aria-hidden="true"><img src="marchio/sigillo-su-avorio.svg" alt=""></div>
+          <div class="fondatore">
+            <div class="iniziale" aria-hidden="true">A</div>
+            <div><b>Alba Galeotti</b><span>Socia fondatrice</span><span>+39 388 064 0372</span></div>
+          </div>
+        </div>
+        <p class="firma-storia">Dalla loro unione è nato il Sigillo A&amp;G: le due iniziali intrecciate, come le due metà di ogni festa riuscita.</p>
+      </div>
+
+      <div class="pannello" role="tabpanel" id="chi-media" aria-labelledby="t-chi-media" hidden>
+        <div class="media">
+          <figure class="video"><div class="play" aria-hidden="true"></div><figcaption><b>Video di presentazione</b>Giuliano e Alba si raccontano</figcaption></figure>
+          <figure><div class="iniziale grande" aria-hidden="true">G</div><figcaption><b>Giuliano Caratelli</b>Foto personale</figcaption></figure>
+          <figure><div class="iniziale grande" aria-hidden="true">A</div><figcaption><b>Alba Galeotti</b>Foto personale</figcaption></figure>
+          <figure class="video"><div class="play" aria-hidden="true"></div><figcaption><b>Dietro le quinte</b>Un giorno di lavoro a una festa</figcaption></figure>
+        </div>
+        <p class="nota-prova">Spazi pronti per le vostre foto e i video di presentazione: li inseriamo appena ce li mandate.</p>
+      </div>
+    </div>
+  </section>
+</dialog>
+<dialog class="foglio" id="foglioPrev" aria-label="Raccontaci la tua festa">
+  <div class="foglio-testa"><span>Raccontaci la tua festa</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div>
+  <section class="racconta" id="racconta">
+    <div class="wrap">
+      <div>
+        <h2>Raccontaci la tua festa</h2>
+        <p class="sotto">Bastano due minuti. Vi richiamiamo entro un giorno lavorativo e vi presentiamo il vostro event planner.</p>
+        <div class="contatti">
+          Giuliano Caratelli · <a href="tel:+393474429091">+39 347 442 9091</a> · <a href="https://wa.me/393474429091">WhatsApp</a><br>
+          Alba Galeotti · <a href="tel:+393880640372">+39 388 064 0372</a> · <a href="https://wa.me/393880640372">WhatsApp</a><br>
+          <a href="mailto:eventi@supremaofficial.com">eventi@supremaofficial.com</a>
+        </div>
+      </div>
+      <form class="modulo" id="formPrev" novalidate>
+        <label>Che evento è?
+          <select name="tipo" id="tipoEvento" required><option value="">Scegli</option></select>
+        </label>
+        <label>Data (anche indicativa)<input type="date" name="data"></label>
+        <label>Quanti ospiti?<input type="number" name="ospiti" min="1" inputmode="numeric"></label>
+        <label>Città o zona<input name="zona" autocomplete="address-level2"></label>
+        <label class="pieno">Budget indicativo
+          <select name="budget"><option value="">Preferisco parlarne</option><option>Fino a 2.000 €</option><option>2.000 – 5.000 €</option><option>5.000 – 15.000 €</option><option>Oltre 15.000 €</option></select>
+        </label>
+        <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
+        <label>Telefono<input type="tel" name="telefono" autocomplete="tel"></label>
+        <label class="pieno">Email<input type="email" name="email" autocomplete="email" required></label>
+        <label class="pieno">Come immaginate la vostra festa?<textarea name="messaggio" placeholder="Stile, colori, atmosfera, cose che amate e cose da evitare"></textarea></label>
+        <label class="consenso pieno"><input type="checkbox" name="privacy" required> Ho letto l'informativa privacy e acconsento a essere ricontattato per questa richiesta.</label>
+        <button class="btn btn-verde" type="submit">Invia la richiesta</button>
+        <p class="esito" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</dialog>
 <dialog id="dlg" aria-labelledby="dlgTitolo">
   <button class="x" id="dlgX" aria-label="Chiudi la scheda">×</button>
   <div class="dlg">
@@ -759,7 +793,7 @@ function riempi(t, foto, frase, idee, sc, cons){
   $('dlgScal').innerHTML = sc.map(([o,x])=>`<li><b>${o}</b>${x}</li>`).join('');
   $('dlgScal').previousElementSibling.hidden = !sc.length;
   $('dlgCons').innerHTML = `<b>Il consiglio dell'event planner.</b> ${cons}`;
-  $('dlgPrev').onclick = () => { dlg.close(); sel.value = t; };
+  $('dlgPrev').onclick = e => { e.preventDefault(); e.stopPropagation(); dlg.close(); sel.value = t; vaiA('racconta'); };
   dlg.showModal();
 }
 function apriScheda(i){ const e = EVENTI[i]; riempi(e.t, e.f, e.s, e.idee, e.sc, e.c); }
@@ -791,15 +825,33 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
 const schede = [...document.querySelectorAll('.schede-chi [role=tab]')];
 function apriChi(id, scorri){
   schede.forEach(t => { const si = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', si); t.tabIndex = si ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !si; });
-  if (scorri) $('chi').scrollIntoView({behavior:'smooth'});
+  if (scorri) $('foglioChi').scrollTop = 0;
 }
 schede.forEach((t,i) => {
   t.onclick = () => apriChi(t.getAttribute('aria-controls'));
   t.onkeydown = e => { const k = {ArrowRight:1, ArrowLeft:-1}[e.key]; if (k){ const n = schede[(i+k+schede.length)%schede.length]; n.focus(); n.click(); } };
 });
 document.querySelectorAll('[data-vai]').forEach(b => b.onclick = () => apriChi(b.dataset.vai, true));
-const daHash = () => { const h = location.hash.slice(1); if (h.startsWith('chi-') && $(h)) apriChi(h, true); };
-addEventListener('hashchange', daHash); daHash();
+/* ============ Fogli: Chi siamo e Raccontaci la tua festa ============ */
+function apriFoglio(id){
+  document.querySelectorAll('dialog[open]').forEach(d => d.id !== id && d.close());
+  menuAperto(false);
+  const f = $(id); if (!f.open) f.showModal(); return f;
+}
+function vaiA(h){
+  if (h === 'chi' || h.startsWith('chi-')){ const f = apriFoglio('foglioChi'); apriChi($(h) && h !== 'chi' ? h : 'chi-storia'); f.scrollTop = 0; return true; }
+  if (h === 'racconta'){ const f = apriFoglio('foglioPrev'); f.scrollTop = 0; return true; }
+  return false;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  if (vaiA(a.getAttribute('href').slice(1))) e.preventDefault();
+});
+document.querySelectorAll('.foglio').forEach(f => {
+  f.querySelector('.foglio-x').onclick = () => f.close();
+  f.addEventListener('click', e => { if (e.target === f) f.close(); });
+});
+addEventListener('hashchange', () => vaiA(location.hash.slice(1)));
 
 /* ============ Galleria ============ */
 const FOTO = [
@@ -820,6 +872,7 @@ apri.onclick = () => menuAperto(true);
 $('dockMenu').onclick = () => menuAperto(!menu.classList.contains('aperto'));
 $('chiudiMenu').onclick = velo.onclick = () => menuAperto(false);
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menuAperto(false)));
+vaiA(location.hash.slice(1));
 document.addEventListener('keydown', e => { if (e.key === 'Escape'){ menuAperto(false); $('lingue').classList.remove('aperto'); $('chi-chiamo').classList.remove('aperto'); } });
 
 /* Chiama / WhatsApp: si sceglie la persona */
