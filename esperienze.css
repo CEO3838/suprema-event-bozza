@@ -191,3 +191,21 @@
 @keyframes galleggia{from{transform:translateY(0) rotate(-.4deg)}to{transform:translateY(-5px) rotate(.4deg)}}
 @media(prefers-reduced-motion:reduce){.esp-tela .galleggia,.foto-sala .galleggia{animation:none}}
 @media(max-width:860px){.alison-bolla{bottom:calc(var(--dock) + 12px);right:12px;padding:5px;font-size:0;gap:0}.alison-bolla i{width:42px;height:42px;font-size:22px}}
+
+/* Pacchetto digitale */
+.passi-dig{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;counter-reset:p}
+.passi-dig li{background:#fff;border:1px solid var(--perla);border-radius:14px;padding:16px;counter-increment:p}
+.passi-dig li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blu);color:var(--oro-chiaro);font-family:var(--serif);margin-bottom:8px}
+.passi-dig b,.stazioni b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;color:var(--blu);line-height:1.15}
+.passi-dig span,.stazioni span{display:block;font-size:15px;color:var(--grigio);margin-top:4px}
+.stazioni{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stazioni div{background:#fff;border:1px solid var(--perla);border-left:3px solid var(--oro);border-radius:12px;padding:16px}
+
+/* Catalogo delle composizioni di palloncini */
+.catalogo-p{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.catalogo-p button{display:grid;gap:4px;text-align:left;font:inherit;background:#fff;border:1px solid var(--perla);border-radius:14px;padding:10px 12px 14px;cursor:pointer;color:var(--inchiostro)}
+.catalogo-p button[aria-pressed="true"]{border-color:var(--blu);box-shadow:0 0 0 1px var(--blu)}
+.catalogo-p svg{width:100%;height:auto;background:#fbf8f2;border-radius:8px}
+.catalogo-p b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--blu)}
+.catalogo-p span{font-size:14px;color:var(--grigio)}
+.catalogo-p em{font-style:normal;font-size:14px;color:var(--smeraldo)}

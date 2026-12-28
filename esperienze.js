@@ -12,6 +12,20 @@ const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Tavolozza: niente rosso né tonalità vicine */
 const COLORI = [['Oro','#C9A45C'],['Champagne','#E8D9B5'],['Avorio','#F6F1E7'],['Bianco','#FFFFFF'],['Argento','#BFC3C9'],['Perla','#D8D6D0'],['Salvia','#8A9A82'],['Smeraldo','#0F5A47'],['Oliva','#6B7A4B'],['Blu notte','#142A4E'],['Azzurro polvere','#9DB7CC'],['Sabbia','#D9C4A1']];
+const FORME_P = [
+  ['Arco', 'Arco organico', 'Ingresso della sala, tavolo dei festeggiati, cerimonia', 400, 650],
+  ['Ingresso', 'Portale d\'ingresso', 'Una cornice di palloncini che accoglie gli ospiti alla porta', 550, 900],
+  ['Tunnel', 'Tunnel di archi', 'Un percorso di archi uno dopo l\'altro per l\'ingresso o il corridoio', 900, 1600],
+  ['Muro', 'Muro di palloncini', 'Parete fitta dietro la torta o per le foto, anche con scritta', 600, 1100],
+  ['Scenografia', 'Scenografia per le foto', 'Fondale con ghirlanda organica e composizione a terra', 700, 1300],
+  ['Cornice', 'Cornice tonda', 'Cerchio di palloncini per il tavolo d\'onore o l\'angolo selfie', 450, 750],
+  ['Colonne', 'Colonne', 'Una coppia di colonne ai lati di un ingresso o del palco', 250, 450],
+  ['Ghirlanda', 'Ghirlanda', 'Ghirlanda morbida lungo tavoli, scale o soffitti', 300, 600],
+  ['Soffitto', 'Soffitto di palloncini', 'Palloncini sospesi con nastri, per riempire la sala dall\'alto', 500, 1000],
+  ['Centrotavola', 'Centrotavola', 'Piccole composizioni per ogni tavolo (prezzo per 10 tavoli)', 200, 400],
+  ['Numeri', 'Numeri e scritte', 'Età, iniziali o una parola giganti fatte di palloncini', 250, 500]
+];
+const FATT_P = {Piccola: .7, Media: 1, Grande: 1.4};
 const schiarisci = (hex, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) + (255 - parseInt(hex.slice(i, i + 2), 16)) * k).toString(16).padStart(2, '0')).join('');
 const campioni = (id, scelti, max) => `<div class="campioni" id="${id}" data-max="${max}">${COLORI.map(([n, c]) => `<button type="button" title="${n}" aria-label="${n}" data-c="${c}" style="background:${c}" aria-pressed="${scelti.includes(c)}"></button>`).join('')}</div>`;
 function legaCampioni(id, cb){
@@ -88,10 +102,10 @@ foglio('sala', 'La vostra sala', `<h2>Disegnate la vostra sala</h2><p class="sot
     <div class="esp-spunte"><label><input type="checkbox" id="sPista" checked> Pista da ballo</label><label><input type="checkbox" id="sOnore" checked> Tavolo d'onore</label><label><input type="checkbox" id="sDolci"> Angolo dolci</label><label><input type="checkbox" id="sDj"> Postazione DJ</label></div>
   </div><div><div class="esp-tela" id="sTela"></div><div class="esp-dati" id="sDati"></div><div class="esp-azioni">${allegaBtn('sAllega')}</div></div></div>`),
 
-foglio('palloncini', 'Allestimenti con palloncini', `<h2>Provate i palloncini</h2><p class="sotto">Scegliete forma e colori: vedete subito l'allestimento e una fascia di prezzo indicativa. Poi provatelo sulla foto della vostra sala.</p>
+foglio('palloncini', 'Allestimenti con palloncini', `<h2>Provate i palloncini</h2><p class="sotto">Archi, ingressi, muri, scenografie, soffitti e centrotavola: scegliete la composizione e i colori, vedete subito l'allestimento e una fascia di prezzo indicativa. Poi provatelo sulla foto della vostra sala.</p>
   <div class="esp-layout"><div class="esp-pannello">
-    <label>Forma${chips('pForma', ['Arco', 'Colonne', 'Ghirlanda', 'Numeri'], 'Arco')}</label>
-    <label id="pNumL" hidden>Numero o iniziali<input id="pNum" value="18" maxlength="3"></label>
+    <label>Composizione${chips('pForma', FORME_P.map(f => f[0]), 'Arco')}</label>
+    <label id="pNumL" hidden>Numero, iniziali o parola<input id="pNum" value="18" maxlength="6"></label>
     <label>Fino a tre colori${campioni('pCol', ['#C9A45C', '#F6F1E7', '#142A4E'], 3)}</label>
     <label>Misura${chips('pMis', ['Piccola', 'Media', 'Grande'], 'Media')}</label>
   </div><div><div class="esp-tela" id="pTela"></div><div class="esp-dati" id="pDati"></div>
@@ -100,7 +114,9 @@ foglio('palloncini', 'Allestimenti con palloncini', `<h2>Provate i palloncini</h
     <label class="esp-btn chiaro" style="margin-top:8px">Scatta o scegli una foto<input type="file" id="pFoto" accept="image/*" capture="environment" hidden></label>
     <div class="foto-sala" id="pSala" hidden><img id="pSalaImg" alt="La vostra sala"><div class="sovra" id="pSovra"></div></div>
     <label id="pScalaL" hidden style="display:grid;gap:4px;margin-top:10px;font-size:14.5px;color:var(--grigio)">Grandezza<input type="range" id="pScala" min="20" max="100" value="60"></label>
-    <div class="esp-azioni">${allegaBtn('pAllega')}</div></div></div>`),
+    <div class="esp-azioni">${allegaBtn('pAllega')}</div></div></div>
+  <h2 style="margin-top:46px;font-size:clamp(26px,3.6vw,36px)">Tutte le composizioni</h2><p class="sotto">Toccatene una per provarla con i vostri colori. Le illustrazioni si aggiornano con i colori che scegliete; le foto dei nostri allestimenti arriveranno con le prime feste.</p>
+  <div class="catalogo-p" id="pCat"></div>`),
 
 foglio('moodboard', 'La vostra moodboard', `<h2>Raccontate la festa, vi diamo la moodboard</h2><p class="sotto">Scrivete o dettate come la immaginate: colori, luogo, atmosfera. In un attimo ricevete palette, foto di riferimento e idee da portare al primo incontro.</p>
   <div class="esp-pannello" style="margin-bottom:16px">
@@ -162,7 +178,7 @@ foglio('mappa', 'Dove organizziamo', `<h2>Dove organizziamo</h2><p class="sotto"
   <div class="mappa-box" id="maMappa" hidden></div>
   <p class="esp-nota">Tipologie di esempio: i nomi delle location partner arrivano dopo i sopralluoghi. La mappa è di Google Maps e si carica solo se la aprite.</p>`),
 
-foglio('inviti', 'Inviti digitali', `<h2>Inviti e «salva la data»</h2><p class="sotto">Create un invito animato da mandare su WhatsApp. Gli ospiti lo aprono dal telefono, vedono il conto alla rovescia e vi rispondono con un tocco.</p>
+foglio('inviti', 'Inviti digitali', `<h2>Inviti e «salva la data»</h2><p class="sotto">Create un invito da mandare su WhatsApp. Gli ospiti ricevono una busta chiusa con il fiocco: la toccano, il nastro si scioglie, la busta si apre e l'invito esce. Poi vedono il conto alla rovescia e vi rispondono con un tocco.</p>
   ${chips('iModo', ['Invito', 'Salva la data'], 'Invito')}
   <div class="esp-layout" style="margin-top:14px"><div class="esp-pannello">
     <label>Chi festeggia<input id="iChi" placeholder="Es. Matteo"></label>
@@ -173,8 +189,9 @@ foglio('inviti', 'Inviti digitali', `<h2>Inviti e «salva la data»</h2><p class
     <label>Messaggio<input id="iMsg" maxlength="90" placeholder="Es. Festeggia con noi i miei 18 anni"></label>
     <label>Stile${chips('iStile', ['Blu e oro', 'Avorio e salvia', 'Smeraldo e oro'], 'Blu e oro')}</label>
     <label>Il vostro WhatsApp per le risposte<input type="tel" id="iTel" placeholder="Es. 333 123 4567" inputmode="tel"></label>
+    <div class="esp-spunte"><label><input type="checkbox" id="iGal" checked> Gli ospiti caricano foto e video (pacchetto digitale)</label></div>
   </div><div><div class="invito-prev" id="iPrev"></div>
-    <div class="esp-azioni"><button type="button" class="esp-btn oro" id="iCrea">Crea il link dell'invito</button></div>
+    <div class="esp-azioni"><button type="button" class="esp-btn oro" id="iCrea">Crea l'invito con la busta</button></div>
     <div id="iLink" hidden></div></div></div>
   <p class="esp-nota">L'invito vive nel link: non salviamo nomi né numeri. Il numero serve solo per ricevere le risposte su WhatsApp.</p>`),
 
@@ -183,7 +200,15 @@ foglio('diretta', 'Il giorno della festa, in diretta', `<h2>Il giorno della fest
     <div class="esp-azioni" style="justify-content:center"><button type="button" class="esp-btn" id="dvEntra">Fai entrare un ospite</button></div></div>
   <div><div class="telefono-demo"><h4>Le foto degli ospiti</h4><div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">${qrEsempio('galleria', 64)}<span class="esp-nota" style="margin:0">QR di esempio sul tavolo</span></div><div class="live-foto" id="dvFoto"></div></div>
     <div class="esp-azioni" style="justify-content:center"><button type="button" class="esp-btn" id="dvScatta">Arriva una foto</button></div></div></div>
-  <p class="esp-nota">Dimostrazione con nomi e foto di esempio. Check-in e galleria veri arrivano con il collegamento online dell'area clienti.</p>`),
+  <p class="esp-nota">Dimostrazione con nomi e foto di esempio. Check-in e galleria veri arrivano con il collegamento online dell'area clienti. <a href="#digitale">Il pacchetto digitale</a></p>`),
+
+foglio('digitale', 'Pacchetto digitale e stazioni foto', `<h2>Tutti i ricordi della festa, in un solo posto</h2><p class="sotto">Ogni ospite ha il suo QR: dall'invito o dal tavolo carica foto e video dal proprio telefono. Dopo la festa ricevete il pacchetto digitale con tutto dentro.</p>
+  <ol class="passi-dig"><li><b>Il QR di ogni ospite</b><span>Arriva con l'invito digitale e sui tavoli: niente app da scaricare.</span></li><li><b>Foto e video in diretta</b><span>Gli ospiti scattano e caricano durante la festa, voi li vedete arrivare.</span></li><li><b>Il pacchetto digitale</b><span>Dopo la festa: galleria online da condividere, tutte le foto e i video da scaricare e un video ricordo montato da noi.</span></li><li><b>Nella vostra area clienti</b><span>Tutto resta nel vostro Point, insieme ai documenti della festa.</span></li></ol>
+  <div class="esp-azioni"><a class="esp-btn oro" href="#inviti">Create l'invito con la busta</a><a class="esp-btn chiaro" id="dgProva" href="galleria.html" target="_blank" rel="noopener">Provate la galleria degli ospiti</a></div>
+  <h2 style="margin-top:44px;font-size:clamp(26px,3.6vw,36px)">Stazioni foto a noleggio</h2><p class="sotto">Le portiamo, le montiamo e le seguiamo noi per tutta la festa. Ogni scatto finisce anche nel pacchetto digitale.</p>
+  <div class="stazioni">${[['Cabina fotografica con stampa', 'Foto istantanee stampate con la cornice della festa, da portare a casa.'], ['Video a 360°', 'Una pedana girevole che crea brevi video al rallentatore, pronti per i social.'], ['Specchio selfie', 'Uno specchio interattivo che scatta, firma e stampa.'], ['Libro degli ospiti video', 'Un angolo dove ognuno lascia un messaggio video per i festeggiati.'], ['Angolo fotografico', 'Fondale, luci e accessori nei colori della festa.']].map(([t, d]) => `<div><b>${t}</b><span>${d}</span></div>`).join('')}</div>
+  <div class="esp-azioni"><button type="button" class="esp-btn" id="dgAllega">Aggiungi alla richiesta di preventivo</button></div>
+  <p class="esp-nota">Prezzi su misura, in base a ore e numero di ospiti. Nel calcolatore trovate una fascia indicativa. Il caricamento vero delle foto arriva con il collegamento online dell'area clienti: per ora la galleria è una prova.</p>`),
 
 `<dialog class="doc-stampa" id="docStampa" aria-label="Documento"><div class="barra-doc"><button type="button" class="esp-btn oro" id="docStampaVai">Stampa o salva in PDF</button><button type="button" class="esp-btn chiaro" style="color:var(--avorio);border-color:rgba(246,241,231,.5)" id="docChiudi">Chiudi</button></div><div class="foglio-a4" id="docCorpo"></div></dialog>`,
 `<button type="button" class="alison-bolla" id="alBolla" aria-label="Parla con Alison, l'assistente digitale"><i>A</i>Alison</button>`
@@ -234,31 +259,47 @@ allApri('sala', disegnaSala);
 $('sAllega').onclick = () => allega('Dalla sala virtuale', `${$('sOsp').value} ospiti, tavoli ${chipScelto('sForma').toLowerCase()}, tovaglie ${nomeColore(presi('sTov')[0]).toLowerCase()}, centrotavola ${chipScelto('sCentro').toLowerCase()}${$('sPista').checked ? ', pista da ballo' : ''}${$('sOnore').checked ? ", tavolo d'onore" : ''}${$('sDolci').checked ? ', angolo dolci' : ''}${$('sDj').checked ? ', postazione DJ' : ''}`);
 
 /* ============ 2 e 3 · Palloncini ============ */
-function svgPalloncini(forma, col, mis, num, W = 600, H = 400){
-  const r = seme(forma + col.join() + mis + num), base = {Piccola: 12, Media: 16, Grande: 20}[mis];
-  const grad = col.map((c, i) => `<radialGradient id="pg${i}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="${schiarisci(c, .55)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${schiarisci(c, -.0)}"/></radialGradient>`).join('');
+function svgPalloncini(forma, col, mis, num, W = 600, H = 400, pre = 'p'){
+  const r = seme(forma + col.join() + mis + num), base = {Piccola: 12, Media: 16, Grande: 20}[mis] * (W / 600);
+  const grad = col.map((c, i) => `<radialGradient id="${pre}g${i}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="${schiarisci(c, .55)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join('');
   let b = '', k = 0;
-  const pal = (x, y, s) => { const i = k++ % col.length; b += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(1)}" fill="url(#pg${i})" stroke="rgba(20,42,78,.12)" stroke-width=".6"/>`; };
-  const grappolo = (x, y) => { for (let j = 0; j < 4; j++) pal(x + (r() - .5) * base * 1.6, y + (r() - .5) * base * 1.6, base * (.7 + r() * .5)); };
-  if (forma === 'Arco') { const cx = W / 2, cy = H * .95, R = Math.min(W * .4, H * .8), n = Math.round(Math.PI * R / (base * 1.05)); for (let i = 0; i <= n; i++) { const a = Math.PI - i / n * Math.PI; grappolo(cx + Math.cos(a) * R, cy - Math.sin(a) * R); } }
-  else if (forma === 'Colonne') { [W * .22, W * .78].forEach(x => { b += `<rect x="${x - 26}" y="${H * .93}" width="52" height="10" rx="3" fill="#142A4E"/>`; for (let y = H * .9; y > H * .3; y -= base * 1.3) for (let j = 0; j < 4; j++) { const a = j / 4 * Math.PI * 2 + y; pal(x + Math.cos(a) * base * .9, y + Math.sin(a) * base * .4, base * .85); } pal(x, H * .3 - base * 1.6, base * 2.2); }); }
-  else if (forma === 'Ghirlanda') { for (let x = 20; x < W - 20; x += base * 1.2) { const y = H * .28 + Math.sin(x / W * Math.PI * 2) * H * .1; grappolo(x, y); if (r() > .82) { b += `<path d="M${x} ${y} q 6 40 0 80" stroke="#BFC3C9" fill="none"/>`; pal(x, y + 88, base * .8); } } }
-  else { const t = (num || '18').slice(0, 3);
-    b += `<text x="${W / 2}" y="${H * .8}" text-anchor="middle" font-family="Bodoni Moda,Didot,serif" font-size="${H * .78}" fill="url(#ppat)" stroke="${col[0]}" stroke-width="2">${esc(t)}</text>`;
-    for (let x = 60; x < W - 40; x += base * 2.4) pal(x + (r() - .5) * 10, H * .94 - r() * 10, base * .8); }
+  const pal = (x, y, s) => { const i = k++ % col.length; b += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(1)}" fill="url(#${pre}g${i})" stroke="rgba(20,42,78,.12)" stroke-width=".6"/>`; };
+  const grappolo = (x, y, f = 1) => { for (let j = 0; j < 4; j++) pal(x + (r() - .5) * base * 1.6 * f, y + (r() - .5) * base * 1.6 * f, base * f * (.7 + r() * .5)); };
+  const arco = (cx, cy, R, f = 1, da = Math.PI, a = 0) => { const n = Math.max(6, Math.round(Math.abs(da - a) * R / (base * f * 1.05))); for (let i = 0; i <= n; i++) { const t = da + (a - da) * i / n; grappolo(cx + Math.cos(t) * R, cy - Math.sin(t) * R, f); } };
+  const linea = (x1, y1, x2, y2, f = 1) => { const n = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1) / (base * f * 1.1))); for (let i = 0; i <= n; i++) grappolo(x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n, f); };
+  const pav = `<rect x="0" y="${H * .955}" width="${W}" height="${H * .045}" fill="#efe7d6"/>`;
+  if (forma === 'Arco') { b += pav; arco(W / 2, H * .95, Math.min(W * .4, H * .8)); }
+  else if (forma === 'Ingresso') { b += pav + `<rect x="${W * .3}" y="${H * .25}" width="${W * .4}" height="${H * .71}" fill="#e9e2d3"/><text x="${W / 2}" y="${H * .62}" text-anchor="middle" font-family="Jost,sans-serif" font-size="${H * .05}" fill="#4a5263">Benvenuti</text>`; linea(W * .26, H * .94, W * .26, H * .2); linea(W * .74, H * .94, W * .74, H * .2); linea(W * .26, H * .2, W * .74, H * .2); grappolo(W * .26, H * .2, 1.6); grappolo(W * .74, H * .2, 1.6); }
+  else if (forma === 'Tunnel') { b += pav; const Rm = Math.min(W * .42, H * .85); [[.5, .55], [.75, .75], [1, 1]].forEach(([R, f]) => arco(W / 2, H * .95, Rm * R, f)); }
+  else if (forma === 'Muro') { b += pav; const x0 = W * .18, x1 = W * .82, y0 = H * .1, y1 = H * .93, st = base * 1.5; for (let y = y0; y < y1; y += st * .86) for (let x = x0 + ((y - y0) / (st * .86) % 2 ? st / 2 : 0); x < x1; x += st) pal(x, y, base * .82); if (num) { const t = num.slice(0, 10), w = Math.min(W * .56, H * .09 * t.length + W * .08); b += `<rect x="${W / 2 - w / 2}" y="${H * .41}" width="${w}" height="${H * .2}" rx="${H * .1}" fill="#142A4E" stroke="#C9A45C" stroke-width="2"/><text x="${W / 2}" y="${H * .555}" text-anchor="middle" font-family="Bodoni Moda,Didot,serif" font-size="${H * .13}" fill="#E6CB8B">${esc(t)}</text>`; } }
+  else if (forma === 'Scenografia') { b += pav + `<rect x="${W * .18}" y="${H * .12}" width="${W * .64}" height="${H * .84}" rx="${W * .32}" ry="${W * .32}" fill="#e9e2d3"/><rect x="${W * .18}" y="${H * .5}" width="${W * .64}" height="${H * .46}" fill="#e9e2d3"/>`; arco(W / 2, H * .12 + W * .32, W * .32, 1.15, Math.PI * 1.08, Math.PI * .42); arco(W / 2, H * .12 + W * .32, W * .32, .7, Math.PI * .42, Math.PI * .3); for (let i = 0; i < 12; i++) grappolo(W * (.1 + r() * .16), H * (.93 - r() * .3), 1.15 - i * .03); for (let i = 0; i < 7; i++) grappolo(W * (.72 + r() * .16), H * (.93 - r() * .1), .9); }
+  else if (forma === 'Cornice') { b += pav + `<rect x="${W / 2 - 4}" y="${H * .5}" width="8" height="${H * .46}" fill="#C9A45C"/>`; arco(W / 2, H * .45, H * .36, 1, Math.PI * .85, Math.PI * -.85); arco(W / 2, H * .45, H * .36, .6, Math.PI * -.85, Math.PI * -1.15); }
+  else if (forma === 'Colonne') { b += pav; [W * .22, W * .78].forEach(x => { b += `<rect x="${x - 26}" y="${H * .93}" width="52" height="10" rx="3" fill="#142A4E"/>`; for (let y = H * .9; y > H * .3; y -= base * 1.3) for (let j = 0; j < 4; j++) { const a = j / 4 * Math.PI * 2 + y; pal(x + Math.cos(a) * base * .9, y + Math.sin(a) * base * .4, base * .85); } pal(x, H * .3 - base * 1.6, base * 2.2); }); }
+  else if (forma === 'Ghirlanda') { for (let x = 20; x < W - 20; x += base * 1.2) { const y = H * .28 + Math.sin(x / W * Math.PI * 2) * H * .1; grappolo(x, y); if (r() > .82) { b += `<path d="M${x} ${y} q 6 40 0 80" stroke="#BFC3C9" fill="none"/>`; pal(x, y + 88 * W / 600, base * .8); } } }
+  else if (forma === 'Soffitto') { b += `<rect x="0" y="0" width="${W}" height="${H * .06}" fill="#e9e2d3"/>`; for (let i = 0; i < 26; i++) { const x = W * (.05 + r() * .9), y = H * (.12 + r() * .22); b += `<path d="M${x} ${y + base} q ${(r() - .5) * 20} ${H * .2} ${(r() - .5) * 10} ${H * (.3 + r() * .25)}" stroke="#C9A45C" stroke-width="1.2" fill="none"/>`; pal(x, y, base * (1 + r() * .4)); } }
+  else if (forma === 'Centrotavola') { b += `<ellipse cx="${W / 2}" cy="${H * .84}" rx="${W * .4}" ry="${H * .08}" fill="#F6F1E7" stroke="#d6ccb6"/><rect x="${W * .1}" y="${H * .84}" width="${W * .8}" height="${H * .1}" fill="#F6F1E7"/>`; [[.3, .42], [.5, .3], [.7, .42]].forEach(([x, y]) => { b += `<path d="M${W / 2} ${H * .8} L${W * x} ${H * y}" stroke="#C9A45C" stroke-width="1.5"/>`; grappolo(W * x, H * y, 1.4); }); b += `<rect x="${W / 2 - 22}" y="${H * .74}" width="44" height="${H * .08}" rx="6" fill="#C9A45C"/>`; }
+  else { const t = (num || '18').slice(0, 6);
+    b += pav + `<text x="${W / 2}" y="${H * .8}" text-anchor="middle" font-family="Bodoni Moda,Didot,serif" font-size="${H * (t.length > 3 ? 2.1 / t.length : .78)}" fill="url(#${pre}pat)" stroke="${col[0]}" stroke-width="2">${esc(t)}</text>`;
+    for (let x = 60 * W / 600; x < W - 40; x += base * 2.4) pal(x + (r() - .5) * 10, H * .94 - r() * 10, base * .8); }
   const s = base * 2.2;
-  const pat = `<pattern id="ppat" width="${s}" height="${s}" patternUnits="userSpaceOnUse"><rect width="${s}" height="${s}" fill="${schiarisci(col[0], .7)}"/>${col.map((c, i) => `<circle cx="${(i % 2 ? .75 : .25) * s}" cy="${(i > 1 ? .75 : .3) * s}" r="${s * .26}" fill="url(#pg${i})"/>`).join('')}</pattern>`;
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Allestimento a ${forma.toLowerCase()} con palloncini"><defs>${grad}${pat}</defs><g class="galleggia">${b}</g></svg>`;
+  const pat = `<pattern id="${pre}pat" width="${s}" height="${s}" patternUnits="userSpaceOnUse"><rect width="${s}" height="${s}" fill="${schiarisci(col[0], .7)}"/>${col.map((c, i) => `<circle cx="${(i % 2 ? .75 : .25) * s}" cy="${(i > 1 ? .75 : .3) * s}" r="${s * .26}" fill="url(#${pre}g${i})"/>`).join('')}</pattern>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc((FORME_P.find(f => f[0] === forma) || [, forma])[1])} con palloncini"><defs>${grad}${pat}</defs><g class="galleggia">${b}</g></svg>`;
 }
-const PREZZI_P = {Piccola: [250, 400], Media: [400, 650], Grande: [650, 900]};
+const prezzoP = (f, m) => { const x = FORME_P.find(z => z[0] === f) || FORME_P[0]; return [Math.round(x[3] * FATT_P[m] / 10) * 10, Math.round(x[4] * FATT_P[m] / 10) * 10]; };
+function catalogoP(){
+  const col = presi('pCol').length ? presi('pCol') : ['#C9A45C'], f0 = chipScelto('pForma');
+  $('pCat').innerHTML = FORME_P.map(([f, n, d], i) => { const [a, b] = prezzoP(f, 'Media'); return `<button type="button" data-f="${f}" aria-pressed="${f === f0}">${svgPalloncini(f, col, 'Media', f === 'Muro' ? 'Auguri' : '18', 300, 200, 'c' + i)}<b>${n}</b><span>${d}</span><em>da ${euro(a)} a ${euro(b)}</em></button>`; }).join('');
+}
 function disegnaPalloncini(){
   const f = chipScelto('pForma'), col = presi('pCol'), m = chipScelto('pMis');
-  $('pNumL').hidden = f !== 'Numeri';
-  const svg = svgPalloncini(f, col.length ? col : ['#C9A45C'], m, $('pNum').value.trim());
-  $('pTela').innerHTML = svg; if (!$('pSala').hidden) $('pSovra').innerHTML = svg;
-  const [a, b] = PREZZI_P[m];
-  $('pDati').innerHTML = `<div><b>${euro(a)} – ${euro(b)}</b>indicativo, montaggio compreso</div><div><b>${col.map(nomeColore).join(', ') || 'Oro'}</b>colori</div>`;
+  $('pNumL').hidden = !['Numeri', 'Muro'].includes(f);
+  const svg = svgPalloncini(f, col.length ? col : ['#C9A45C'], m, f === 'Muro' || f === 'Numeri' ? $('pNum').value.trim() : '');
+  $('pTela').innerHTML = svg; if (!$('pSala').hidden) $('pSovra').innerHTML = svgPalloncini(f, col.length ? col : ['#C9A45C'], m, $('pNum').value.trim(), 600, 400, 's');
+  const [a, b] = prezzoP(f, m), x = FORME_P.find(z => z[0] === f);
+  $('pDati').innerHTML = `<div><b>${euro(a)} – ${euro(b)}</b>indicativo, montaggio compreso</div><div><b>${x[1]}</b>${x[2]}</div>`;
+  catalogoP();
 }
+$('pCat').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; $('pForma').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === b.dataset.f)); disegnaPalloncini(); $('f-palloncini').scrollTo({top: 0, behavior: fermo ? 'auto' : 'smooth'}); };
 legaChips('pForma', disegnaPalloncini); legaChips('pMis', disegnaPalloncini); legaCampioni('pCol', disegnaPalloncini); $('pNum').addEventListener('input', disegnaPalloncini);
 allApri('palloncini', disegnaPalloncini);
 $('pFoto').onchange = () => {
@@ -270,7 +311,7 @@ $('pScala').oninput = () => $('pSovra').style.width = $('pScala').value + '%';
   s.addEventListener('pointerdown', e => { tr = {x: e.clientX, y: e.clientY, l: s.offsetLeft, t: s.offsetTop}; s.setPointerCapture(e.pointerId); });
   s.addEventListener('pointermove', e => { if (!tr) return; const box = $('pSala').getBoundingClientRect(); s.style.left = ((tr.l + e.clientX - tr.x) / box.width * 100) + '%'; s.style.top = ((tr.t + e.clientY - tr.y) / box.height * 100) + '%'; });
   s.addEventListener('pointerup', () => tr = null); s.addEventListener('pointercancel', () => tr = null); }
-$('pAllega').onclick = () => allega('Dal simulatore di palloncini', `${chipScelto('pForma')}${chipScelto('pForma') === 'Numeri' ? ' «' + $('pNum').value + '»' : ''}, misura ${chipScelto('pMis').toLowerCase()}, colori ${presi('pCol').map(nomeColore).join(', ').toLowerCase()}`);
+$('pAllega').onclick = () => allega('Dal simulatore di palloncini', `${chipScelto('pForma')}${['Numeri', 'Muro'].includes(chipScelto('pForma')) && $('pNum').value ? ' «' + $('pNum').value + '»' : ''}, misura ${chipScelto('pMis').toLowerCase()}, colori ${presi('pCol').map(nomeColore).join(', ').toLowerCase()}`);
 
 /* ============ 4 · Moodboard ============ */
 const PAROLE = [
@@ -502,7 +543,7 @@ $('maMostra').onclick = () => { $('maMappa').hidden = false; $('maMappa').innerH
 
 /* ============ 18 e 21 · Inviti e salva la data ============ */
 const STILI_I = {'Blu e oro': ['#142A4E', '#F6F1E7', '#E6CB8B', 'sigillo-su-blu'], 'Avorio e salvia': ['#F6F1E7', '#142A4E', '#6B7A4B', 'sigillo-su-avorio'], 'Smeraldo e oro': ['#0F5A47', '#F6F1E7', '#E6CB8B', 'sigillo-su-blu']};
-const datiInvito = () => ({m: chipScelto('iModo') === 'Salva la data' ? 's' : 'i', c: $('iChi').value.trim(), t: $('iTipo').value, d: $('iData').value, o: $('iOra').value, l: $('iDove').value.trim(), x: $('iMsg').value.trim(), s: chipScelto('iStile'), w: $('iTel').value.replace(/\D/g, '')});
+const datiInvito = () => ({m: chipScelto('iModo') === 'Salva la data' ? 's' : 'i', c: $('iChi').value.trim(), t: $('iTipo').value, d: $('iData').value, o: $('iOra').value, l: $('iDove').value.trim(), x: $('iMsg').value.trim(), s: chipScelto('iStile'), w: $('iTel').value.replace(/\D/g, ''), g: $('iGal').checked ? 1 : 0});
 function invito(){
   const x = datiInvito(), [bg, fg, ac, logo] = STILI_I[x.s];
   const dt = x.d ? new Date(x.d + 'T12:00').toLocaleDateString('it-IT', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}) : 'Data da scegliere';
@@ -522,6 +563,9 @@ $('iCrea').onclick = () => {
   $('iCopia').onclick = async () => { try { await navigator.clipboard.writeText(u); $('iCopia').textContent = 'Link copiato'; } catch { prompt('Copiate il link:', u); } };
   traccia('invito', x.m);
 };
+
+$('dgAllega').onclick = () => allega('Pacchetto digitale e stazioni foto', 'Ci interessano il pacchetto digitale (foto e video degli ospiti con QR) e le stazioni foto a noleggio.');
+$('dgProva').href = 'galleria.html#' + btoa(unescape(encodeURIComponent(JSON.stringify({c: 'Giulia e Andrea', t: 'Matrimonio', d: ''})))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
 /* ============ 19 e 20 · Il giorno della festa in diretta ============ */
 const OSPITI_ES = ['Famiglia Bianchi · 4', 'Luca e Sara · 2', 'Zia Paola · 1', 'Famiglia Conti · 3', 'Marco · 1', 'Elena e Davide · 2', 'Nonni · 2', 'Famiglia Ferri · 5'];

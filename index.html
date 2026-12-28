@@ -551,7 +551,8 @@
       <a href="#tour">Tour delle location</a>
       <a href="#confronto">Confronta i pacchetti</a>
       <a href="#mappa">Dove organizziamo</a>
-      <a href="#inviti">Inviti e salva la data</a>
+      <a href="#inviti">Inviti con la busta animata</a>
+      <a href="#digitale">Pacchetto digitale e stazioni foto</a>
       <a href="#diretta">Il giorno della festa in diretta</a>
       <a href="#alison">Chiedi ad Alison</a>
     </details>
@@ -760,7 +761,8 @@
         <a href="#tour">Tour delle location</a>
         <a href="#confronto">Confronta i pacchetti</a>
         <a href="#mappa">Dove organizziamo</a>
-        <a href="#inviti">Inviti e salva la data</a>
+        <a href="#inviti">Inviti con la busta animata</a>
+        <a href="#digitale">Pacchetto digitale e stazioni foto</a>
         <a href="#diretta">Il giorno della festa in diretta</a>
         <a href="#calcola">Stima in PDF</a>
         <a href="#punti">Carta punti digitale</a>
@@ -1497,7 +1499,7 @@ const PACCHETTI = { essenziale:[600,1200,"Event planner · Essenziale"], signatu
 const SERVIZI = [
   ["catering","Catering",35,80,"ospite",1],["location","Location",15,45,"ospite",1],["fiori","Fiori e allestimento",8,25,"ospite",1],
   ["musica","Musica o DJ",500,1800,"",0],["foto","Foto e video",800,2800,"",0],["torta","Torta e confettata",4,10,"ospite",0],
-  ["animazione","Animazione bambini",250,650,"",0],["palloncini","Allestimenti con palloncini",250,900,"",0],["inviti","Inviti e grafica",150,600,"",0]
+  ["animazione","Animazione bambini",250,650,"",0],["palloncini","Allestimenti con palloncini",250,900,"",0],["inviti","Inviti e grafica",150,600,"",0],["digitale","Pacchetto digitale ospiti",150,450,"",0],["stazioni","Stazioni foto a noleggio",350,1200,"",0]
 ];
 $('cTipo').innerHTML = ["Matrimonio","Compleanno","Diciottesimo","Aperitivo","Cena privata","Battesimo","Comunione o cresima","Laurea","Anniversario","Evento aziendale","Cena di gala","Altro"].map(t=>`<option>${t}</option>`).join('');
 $('cServizi').innerHTML = SERVIZI.map(([k,n,,,,on]) => `<label class="serv"><input type="checkbox" id="cS-${k}" value="${k}" ${on?'checked':''}> ${n}</label>`).join('');
