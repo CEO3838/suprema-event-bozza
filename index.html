@@ -247,6 +247,43 @@
   .cookie p{margin:0;font-size:14.5px}
   .cookie a{color:var(--blu)}
   @media(max-width:560px){.cookie{flex-direction:column;align-items:stretch;text-align:center}}
+  /* ===== Riorganizzazione ===== */
+  .eventi-azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn-linea{border:1px solid #c9c2b2;color:var(--blu);background:none}
+  .btn-linea:hover{border-color:var(--oro)}
+  .annuncio-area{display:table;margin:0 auto 22px;max-width:100%;text-align:center;padding:9px 18px;border-radius:999px;background:rgba(15,33,64,.72);border:1px solid rgba(201,164,92,.6);color:var(--avorio);text-decoration:none;font-size:14.5px;backdrop-filter:blur(4px)}
+  .annuncio-area:hover{border-color:var(--oro-chiaro)}
+  .vetrina-area .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .area-punti{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+  .area-punti li{padding-left:22px;position:relative;line-height:1.5}
+  .area-punti li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--oro)}
+  .area-punti b{color:var(--oro-chiaro);font-weight:500}
+  .area-azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .area-nota{font-size:14px;opacity:.7;margin:14px 0 0}
+  .telefono{position:relative;justify-self:center;width:300px;border-radius:38px;border:9px solid #0c1a33;background:#fbf8f2;color:var(--blu);padding:30px 22px 24px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .telefono .t-esempio{position:absolute;top:12px;right:16px;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--perla);color:var(--blu)}
+  .t-ciao{font-family:var(--serif);font-size:24px}
+  .t-ev{font-size:14px;color:var(--grigio)}
+  .t-conto{margin:18px 0 14px;padding:14px;border-radius:14px;background:var(--blu);color:var(--avorio);font-size:14px}
+  .t-conto b{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--oro-chiaro);margin-right:6px}
+  .t-passi{display:flex;gap:6px}
+  .t-passi i{flex:1;height:6px;border-radius:3px;background:var(--perla)}
+  .t-passi i.ok{background:var(--smeraldo)}
+  .t-passi i.ora{background:var(--oro)}
+  .t-passo{font-size:13px;margin:8px 0 14px;color:var(--grigio)}
+  .t-agg{font-size:13.5px;padding:10px 0;border-top:1px solid var(--perla);line-height:1.4}
+  .t-agg span{display:block;font-size:12px;color:var(--grigio)}
+  .t-planner{margin-top:10px;padding:10px 12px;border-radius:10px;background:#eef1ec;color:var(--smeraldo);font-size:14px}
+  .organizza{background:#fbf8f2;border-top:1px solid var(--perla)}
+  .strumenti{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+  .strumenti a{display:grid;gap:6px;align-content:start;padding:20px 20px 22px;background:#fff;border:1px solid var(--perla);border-radius:12px;text-decoration:none;color:var(--blu);transition:border-color .2s}
+  .strumenti a:hover{border-color:var(--oro)}
+  .strumenti b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2}
+  .strumenti span{font-size:14.5px;color:var(--grigio)}
+  .foglio .galleria,.foglio .domande,.foglio .calcola{background:none}
+  @media(max-width:860px){.vetrina-area .wrap{grid-template-columns:1fr;gap:40px}.strumenti{grid-template-columns:1fr 1fr}}
+  @media(max-width:860px){.annuncio-area{margin-top:34px}}
+  @media(max-width:480px){.strumenti{gap:8px}.strumenti a{padding:14px 14px 16px}.strumenti b{font-size:18px}.strumenti span{font-size:13px}.annuncio-area{font-size:13px}}
   /* ===== Nuove sezioni ===== */
   .stagione{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--oro);color:var(--blu-3);padding:10px 50px 10px 16px;position:relative;text-align:center}
   .stagione a{color:inherit;text-decoration:none;font-weight:500}
@@ -464,7 +501,6 @@
   </div>
   <nav>
     <a href="#inizio">Inizio</a>
-    <a href="#motto">La nostra promessa</a>
     <details class="sub">
       <summary>Chi siamo</summary>
       <a href="#chi-storia">La nostra storia</a>
@@ -472,13 +508,9 @@
       <a href="#chi-fondatori">I fondatori</a>
       <a href="#chi-media">Foto e video</a>
     </details>
-    <a href="#eventi">Eventi e idee</a>
-    <a href="#percorso">Un caffè con noi</a>
-    <a href="#galleria">Eventi realizzati</a>
-    <a href="#pacchetti">Pacchetti</a>
-    <a href="#lavora">Lavora con noi</a>
     <details class="sub">
-      <summary>Tipi di evento</summary>
+      <summary>Cosa organizziamo</summary>
+      <a href="#eventi">Tutti gli eventi</a>
       <a href="eventi/matrimoni.html">Matrimoni</a>
       <a href="eventi/aperitivi.html">Aperitivi</a>
       <a href="eventi/compleanni.html">Compleanni</a>
@@ -486,16 +518,23 @@
       <a href="eventi/eventi-aziendali.html">Eventi aziendali</a>
       <a href="eventi/gala-e-cerimonie.html">Gala e cerimonie</a>
       <a href="aziende.html">Per le aziende</a>
+      <a href="#galleria">Foto degli eventi</a>
     </details>
-    <a href="#quiz">Che festa fa per voi?</a>
-    <a href="#stile">Il vostro stile</a>
-    <a href="#giorno">Il giorno della festa</a>
-    <a href="#location">Le location</a>
-    <a href="#calcola">Calcola la tua festa</a>
-    <a href="#regala">Regala una festa</a>
+    <a href="#area">La vostra area clienti</a>
+    <a href="#percorso">Un caffè con noi</a>
+    <a href="#pacchetti">Pacchetti</a>
+    <details class="sub">
+      <summary>Organizziamola insieme</summary>
+      <a href="#quiz">Che festa fa per voi?</a>
+      <a href="#stile">Il vostro stile</a>
+      <a href="#calcola">Calcola la tua festa</a>
+      <a href="#giorno">Il giorno della festa</a>
+      <a href="#location">Le location</a>
+      <a href="#regala">Regala una festa</a>
+    </details>
     <a href="#domande">Domande frequenti</a>
+    <a href="#lavora">Lavora con noi</a>
     <a href="#racconta">Richiedi un preventivo</a>
-    <a href="area-clienti/index.html">Area clienti</a>
     <details>
       <summary>Area documenti</summary>
       <a href="documenti/index.html#primo-contatto">Scheda primo contatto</a>
@@ -519,6 +558,7 @@
     <div class="sfondi" id="sfondi" aria-hidden="true"></div>
     <p class="ora-in-scena" id="oraInScena" aria-live="off"><span class="punto"></span><span id="scenaTesto">Il vostro event planner al lavoro</span></p>
     <div class="dentro">
+      <a class="annuncio-area" href="#area">Novità: ogni festa ha la sua area personale online, sempre aggiornata</a>
       <img class="sigillo" src="marchio/sigillo-su-blu.svg" alt="Sigillo A&amp;G di Suprema Event">
       <div class="nome" data-nome-maiusc>SUPREMA EVENT</div>
       <div class="slogan">Dall'aperitivo al matrimonio</div>
@@ -568,36 +608,45 @@
   <section class="eventi" id="eventi">
     <div class="wrap">
       <div class="testa">
-        <h2>Ogni festa ha la sua idea</h2>
-        <p class="sotto" style="margin:0">Aprite una scheda: vi mostriamo come impostiamo quell'evento, con idee, una scaletta tipo e un consiglio dell'event planner.</p>
+        <h2>Cosa organizziamo</h2>
+        <p class="sotto" style="margin:0">Toccate un evento: idee, scaletta tipo e il consiglio dell'event planner. Dalla scheda arrivate alla pagina completa con le foto.</p>
       </div>
       <div class="griglia" id="griglia"></div>
       <div class="altre">
         <h3>Altre occasioni che organizziamo</h3>
         <div id="chips"></div>
-        <p class="pagine-tipo">Pagine dedicate:
-          <a href="eventi/matrimoni.html">Matrimoni</a> · <a href="eventi/aperitivi.html">Aperitivi</a> · <a href="eventi/compleanni.html">Compleanni</a> · <a href="eventi/feste-private.html">Feste private</a> · <a href="eventi/eventi-aziendali.html">Eventi aziendali</a> · <a href="eventi/gala-e-cerimonie.html">Gala e cerimonie</a> · <a href="aziende.html">Per le aziende</a></p>
+        <div class="eventi-azioni"><a class="btn btn-verde" href="#galleria">Guarda le foto degli eventi</a><a class="btn btn-linea" href="aziende.html">Siete un'azienda?</a></div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Quiz ===== -->
-  <section class="quiz scuro" id="quiz">
+  <!-- ===== Area clienti in vetrina ===== -->
+  <section class="vetrina-area scuro" id="area">
     <div class="wrap">
-      <div class="testa"><h2>Che festa fa per voi?</h2><p class="sotto" style="margin:0">Cinque domande, un minuto. Vi suggeriamo il pacchetto e un'idea da cui partire.</p></div>
-      <div class="quiz-box" id="quizBox" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- ===== Moodboard ===== -->
-  <section class="stile" id="stile">
-    <div class="wrap">
-      <div class="testa"><h2>Il vostro stile</h2><p class="sotto" style="margin:0">Toccate le atmosfere e i colori che vi piacciono. Li portiamo al briefing, così partiamo già da voi.</p></div>
-      <div class="mood" id="mood" role="group" aria-label="Atmosfere"></div>
-      <h3 class="colori-tit">I vostri colori</h3>
-      <div class="colori" id="colori" role="group" aria-label="Colori"></div>
-      <div class="mood-esito"><span id="moodSintesi">Nessuna scelta ancora.</span>
-        <button type="button" class="btn btn-verde" id="moodInvia">Aggiungi alla richiesta</button></div>
+      <div>
+        <h2>La vostra festa, sempre sotto controllo</h2>
+        <p class="sotto">Chi ci affida un evento riceve un PIN personale e la sua area online, aggiornata dal vostro event planner a ogni passo.</p>
+        <ul class="area-punti">
+          <li><b>Il conto alla rovescia</b> e i passi già fatti</li>
+          <li><b>La scaletta</b> del giorno, sempre l'ultima versione</li>
+          <li><b>Fornitori e pagamenti</b>: chi è confermato, cosa resta</li>
+          <li><b>I documenti</b>: preventivo, briefing e ricevute in PDF</li>
+          <li><b>Il vostro event planner</b> a un tocco, su WhatsApp o al telefono</li>
+        </ul>
+        <div class="area-azioni"><a class="btn btn-oro" href="area-clienti/index.html">Entra nell'area clienti</a><a class="btn btn-filo" href="#racconta">Voglio la mia area</a></div>
+        <p class="area-nota">Per provarla subito usate il PIN dimostrativo 246810.</p>
+      </div>
+      <div class="telefono" aria-hidden="true">
+        <span class="t-esempio">Esempio</span>
+        <div class="t-ciao">Ciao, Sofia e Marco</div>
+        <div class="t-ev">Matrimonio · 120 ospiti</div>
+        <div class="t-conto"><b>96</b> giorni alla festa</div>
+        <div class="t-passi"><i class="ok"></i><i class="ok"></i><i class="ora"></i><i></i><i></i></div>
+        <div class="t-passo">Passo 3 di 5 · Fornitori e allestimento</div>
+        <div class="t-agg"><span>Oggi</span>Fiorista confermato: peonie bianche e salvia</div>
+        <div class="t-agg"><span>Ieri</span>Caricato il preventivo firmato</div>
+        <div class="t-planner">Il vostro planner: Alba</div>
+      </div>
     </div>
   </section>
 
@@ -633,41 +682,11 @@
     </div>
   </section>
 
-  <!-- ===== Il giorno della festa ===== -->
-  <section class="giorno" id="giorno">
-    <div class="wrap">
-      <div class="testa"><h2>Il giorno della festa, ora per ora</h2><p class="sotto" style="margin:0">Mentre voi vi preparate, noi siamo già lì. Ecco cosa succede dietro le quinte.</p></div>
-      <ol class="linea" id="linea"></ol>
-    </div>
-  </section>
-
-  <!-- ===== Location ===== -->
-  <section class="location" id="location">
-    <div class="wrap">
-      <div class="testa"><h2>Le location</h2><p class="sotto" style="margin:0">Vi aiutiamo a scegliere il luogo giusto per numero di ospiti, stagione e atmosfera, e lo seguiamo con il gestore.</p></div>
-      <div class="loc" id="loc"></div>
-      <p class="nota-prova">I nomi e le schede delle location partner arriveranno presto. Avete già un luogo? Lo coordiniamo noi.</p>
-    </div>
-  </section>
-
-  <!-- ===== Galleria ===== -->
-  <section class="galleria" id="galleria">
-    <div class="wrap">
-      <div class="testa">
-        <h2>I nostri eventi</h2>
-        <p class="sotto" style="margin:0">Atmosfere, tavole, brindisi e balli: uno sguardo a come vestiamo una festa.</p>
-      </div>
-      <div class="filtri" id="filtri" role="group" aria-label="Filtra per tipo di evento"></div>
-      <div class="muro" id="muro"></div>
-      <p class="nota-prova">Foto dimostrative: saranno sostituite con le foto degli eventi realizzati.</p>
-    </div>
-  </section>
-
   <!-- ===== Pacchetti ===== -->
-  <section class="pacchetti" id="pacchetti" style="padding-top:0">
+  <section class="pacchetti" id="pacchetti">
     <div class="wrap">
       <h2>Tre modi di lavorare insieme</h2>
-      <p class="sotto">In tutti e tre c'è il vostro event planner, anche il giorno della festa. Il preventivo arriva dopo il briefing, su quello che vi serve davvero.</p>
+      <p class="sotto">In tutti e tre c'è il vostro event planner, anche il giorno della festa. Il preventivo arriva dopo il briefing, su quello che vi serve davvero. Volete un'idea della spesa? <a href="#calcola">Calcola la tua festa</a>.</p>
       <div class="tris">
         <div class="pacco"><h3>Essenziale</h3><div class="per">Aperitivi e feste piccole</div>
           <ul><li>Scelta della location</li><li>Catering e bevande</li><li>Allestimento semplice</li><li>Event planner presente il giorno della festa</li></ul>
@@ -682,98 +701,21 @@
     </div>
   </section>
 
-  <!-- ===== Calcola la tua festa ===== -->
-  <section class="calcola" id="calcola">
+  <!-- ===== Organizziamola insieme ===== -->
+  <section class="organizza" id="organizza">
     <div class="wrap">
-      <div class="testa">
-        <h2>Calcola la tua festa</h2>
-        <p class="sotto" style="margin:0">Scegliete tipo di evento, ospiti e servizi: vedete subito una fascia di spesa indicativa. Il preventivo vero arriva dopo il briefing.</p>
+      <h2>Organizziamola insieme</h2>
+      <p class="sotto">Strumenti per farvi un'idea prima del primo incontro. Si aprono a lato, senza perdere il segno.</p>
+      <div class="strumenti">
+        <a href="#quiz"><b>Che festa fa per voi?</b><span>Cinque domande e un suggerimento da cui partire</span></a>
+        <a href="#stile"><b>Il vostro stile</b><span>Atmosfere e colori da portare al primo incontro</span></a>
+        <a href="#calcola"><b>Calcola la tua festa</b><span>Una fascia di spesa indicativa in pochi tocchi</span></a>
+        <a href="#giorno"><b>Il giorno della festa</b><span>Cosa facciamo dietro le quinte, ora per ora</span></a>
+        <a href="#location"><b>Le location</b><span>Ville, terrazze, sale: vi aiutiamo a scegliere</span></a>
+        <a href="#regala"><b>Regala una festa</b><span>Un buono regalo per chi amate</span></a>
+        <a href="#galleria"><b>Foto degli eventi</b><span>Atmosfere e allestimenti, divisi per tipo</span></a>
+        <a href="#domande"><b>Domande frequenti</b><span>Costi, tempi e fornitori in breve</span></a>
       </div>
-      <div class="calc">
-        <form class="calc-scelte" id="formCalc" onsubmit="return false">
-          <label>Che evento è?<select id="cTipo"></select></label>
-          <label>Ospiti: <b id="cOspitiV">60</b><input type="range" id="cOspiti" min="10" max="300" step="5" value="60"></label>
-          <fieldset><legend>Il vostro pacchetto</legend>
-            <label class="radio"><input type="radio" name="cPac" id="cPac1" value="essenziale"> Essenziale</label>
-            <label class="radio"><input type="radio" name="cPac" id="cPac2" value="signature" checked> Signature</label>
-            <label class="radio"><input type="radio" name="cPac" id="cPac3" value="sigillo"> Sigillo d'oro</label>
-          </fieldset>
-          <fieldset><legend>Servizi da includere</legend><div id="cServizi"></div></fieldset>
-        </form>
-        <div class="calc-esito" aria-live="polite">
-          <span class="etichetta">Fascia indicativa</span>
-          <div class="cifra" id="cTot">–</div>
-          <div class="per" id="cPer"></div>
-          <ul class="voci" id="cVoci"></ul>
-          <div class="calc-azioni">
-            <button type="button" class="btn btn-oro" id="calcAllega">Allega alla richiesta</button>
-            <a class="btn btn-filo" id="calcWa" href="#">Mandala su WhatsApp</a>
-          </div>
-          <p class="nota-calc">Cifre di esempio della bozza, da sostituire con i vostri listini. È una stima, non un preventivo: IVA, location e date possono cambiare il prezzo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Regala una festa ===== -->
-  <section class="regala" id="regala">
-    <div class="wrap">
-      <div class="testa"><h2>Regala una festa</h2><p class="sotto" style="margin:0">Un anniversario, un compleanno importante, una laurea: regalate una festa organizzata da noi.</p></div>
-      <div class="buono-grid">
-        <form class="buono-form" id="formBuono" onsubmit="return false">
-          <label>Da parte di<input id="bDa" placeholder="Es. Giulia e Andrea"></label>
-          <label>Per<input id="bPer" placeholder="Es. Mamma e papà"></label>
-          <label>Il regalo<select id="bTipo"><option>Pacchetto Essenziale</option><option>Pacchetto Signature</option><option>Pacchetto Sigillo d'oro</option><option>Importo a scelta</option></select></label>
-          <label id="bImpL" hidden>Importo in euro<input type="number" id="bImp" min="50" step="50" inputmode="numeric"></label>
-          <label>Il vostro messaggio<textarea id="bMsg" maxlength="160" placeholder="Per i vostri quarant'anni insieme"></textarea></label>
-          <a class="btn btn-verde" id="bWa" href="#">Richiedi il buono su WhatsApp</a>
-          <p class="nota-calc" style="color:var(--grigio)">Il buono diventa valido dopo la nostra conferma e il pagamento.</p>
-        </form>
-        <div class="buono" aria-live="polite">
-          <img src="marchio/sigillo-su-blu.svg" alt="">
-          <span class="b-tit">Buono regalo</span>
-          <div class="b-per" id="bvPer">Per chi amate</div>
-          <div class="b-tipo" id="bvTipo">Pacchetto Essenziale</div>
-          <p class="b-msg" id="bvMsg">Il vostro messaggio apparirà qui.</p>
-          <div class="b-da" id="bvDa">Da parte di…</div>
-          <div class="b-nome" data-nome>Suprema Event</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Per le aziende ===== -->
-  <section class="invito-az scuro">
-    <div class="wrap">
-      <div><h2>Per le aziende</h2><p>Cene di gala, convention, lanci di prodotto, team building e cene di Natale: un solo referente e un preventivo chiaro.</p></div>
-      <a class="btn btn-oro" href="aziende.html">Scopri gli eventi aziendali</a>
-    </div>
-  </section>
-
-  <!-- ===== Domande frequenti ===== -->
-  <section class="domande" id="domande">
-    <div class="wrap">
-      <h2>Domande frequenti</h2>
-      <div class="faq" id="faq"></div>
-      <p class="sotto" style="margin-top:26px">Non trovate la vostra domanda? Scriveteci su WhatsApp dalla barra in basso: risponde una persona, non un robot.</p>
-    </div>
-  </section>
-
-  <!-- ===== Lavora con noi ===== -->
-  <section class="lavora scuro" id="lavora">
-    <div class="wrap">
-      <div>
-        <h2>Lavora con noi</h2>
-        <p class="sotto">Cerchiamo persone precise, gentili e appassionate di feste ben fatte. Scriveteci con il vostro profilo e il ruolo che vi interessa.</p>
-        <div class="ruoli">
-          <div><b>Event planner</b><span>Segue i clienti dal briefing al giorno dell'evento.</span></div>
-          <div><b>Assistente di sala</b><span>Coordina accoglienza, tempi e fornitori sul posto.</span></div>
-          <div><b>Hostess e staff</b><span>Accoglienza ospiti, guardaroba, supporto.</span></div>
-          <div><b>Fornitori partner</b><span>Location, catering, fiori, musica, foto e video.</span></div>
-        </div>
-        <p style="margin-top:28px"><a class="btn btn-oro" href="#candidatura">Invia la tua candidatura</a></p>
-      </div>
-      <div class="foto" role="img" aria-label="Agenda di un event planner"></div>
     </div>
   </section>
 
@@ -807,13 +749,14 @@
       <div>
         <h4>Esplora</h4>
         <ul>
-          <li><a href="#eventi">Eventi e idee</a></li>
+          <li><a href="#eventi">Cosa organizziamo</a></li>
+          <li><a href="#area">Area clienti</a></li>
           <li><a href="#percorso">Un caffè con noi</a></li>
           <li><a href="#pacchetti">Pacchetti</a></li>
           <li><a href="#chi-storia">Chi siamo</a></li>
           <li><a href="#calcola">Calcola la tua festa</a></li>
           <li><a href="#domande">Domande frequenti</a></li>
-          <li><a href="area-clienti/index.html">Area clienti</a></li>
+          <li><a href="#regala">Regala una festa</a></li>
           <li><a href="#lavora">Lavora con noi</a></li>
         </ul>
       </div>
@@ -979,6 +922,152 @@
     </form>
   </div></section>
 </dialog>
+<dialog class="foglio" id="f-quiz" aria-label="Che festa fa per voi?">
+  <div class="foglio-testa"><span>Che festa fa per voi?</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div>
+  <section class="quiz scuro" id="quiz">
+    <div class="wrap">
+      <div class="testa"><h2>Che festa fa per voi?</h2><p class="sotto" style="margin:0">Cinque domande, un minuto. Vi suggeriamo il pacchetto e un'idea da cui partire.</p></div>
+      <div class="quiz-box" id="quizBox" aria-live="polite"></div>
+    </div>
+  </section>
+</dialog>
+<dialog class="foglio" id="f-stile" aria-label="Il vostro stile">
+  <div class="foglio-testa"><span>Il vostro stile</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div>
+  <section class="stile" id="stile">
+    <div class="wrap">
+      <div class="testa"><h2>Il vostro stile</h2><p class="sotto" style="margin:0">Toccate le atmosfere e i colori che vi piacciono. Li portiamo al briefing, così partiamo già da voi.</p></div>
+      <div class="mood" id="mood" role="group" aria-label="Atmosfere"></div>
+      <h3 class="colori-tit">I vostri colori</h3>
+      <div class="colori" id="colori" role="group" aria-label="Colori"></div>
+      <div class="mood-esito"><span id="moodSintesi">Nessuna scelta ancora.</span>
+        <button type="button" class="btn btn-verde" id="moodInvia">Aggiungi alla richiesta</button></div>
+    </div>
+  </section>
+</dialog>
+<dialog class="foglio" id="f-giorno" aria-label="Il giorno della festa">
+  <div class="foglio-testa"><span>Il giorno della festa</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div>
+  <section class="giorno" id="giorno">
+    <div class="wrap">
+      <div class="testa"><h2>Il giorno della festa, ora per ora</h2><p class="sotto" style="margin:0">Mentre voi vi preparate, noi siamo già lì. Ecco cosa succede dietro le quinte.</p></div>
+      <ol class="linea" id="linea"></ol>
+    </div>
+  </section>
+</dialog>
+<dialog class="foglio" id="f-location" aria-label="Le location">
+  <div class="foglio-testa"><span>Le location</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div>
+  <section class="location" id="location">
+    <div class="wrap">
+      <div class="testa"><h2>Le location</h2><p class="sotto" style="margin:0">Vi aiutiamo a scegliere il luogo giusto per numero di ospiti, stagione e atmosfera, e lo seguiamo con il gestore.</p></div>
+      <div class="loc" id="loc"></div>
+      <p class="nota-prova">I nomi e le schede delle location partner arriveranno presto. Avete già un luogo? Lo coordiniamo noi.</p>
+    </div>
+  </section>
+</dialog>
+<dialog class="foglio" id="f-galleria" aria-label="Foto degli eventi">
+  <div class="foglio-testa"><span>Foto degli eventi</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div>
+  <section class="galleria" id="galleria">
+    <div class="wrap">
+      <div class="testa">
+        <h2>I nostri eventi</h2>
+        <p class="sotto" style="margin:0">Atmosfere, tavole, brindisi e balli: uno sguardo a come vestiamo una festa.</p>
+      </div>
+      <div class="filtri" id="filtri" role="group" aria-label="Filtra per tipo di evento"></div>
+      <div class="muro" id="muro"></div>
+      <p class="nota-prova">Foto dimostrative: saranno sostituite con le foto degli eventi realizzati.</p>
+    </div>
+  </section>
+</dialog>
+<dialog class="foglio" id="f-calcola" aria-label="Calcola la tua festa">
+  <div class="foglio-testa"><span>Calcola la tua festa</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div>
+  <section class="calcola" id="calcola">
+    <div class="wrap">
+      <div class="testa">
+        <h2>Calcola la tua festa</h2>
+        <p class="sotto" style="margin:0">Scegliete tipo di evento, ospiti e servizi: vedete subito una fascia di spesa indicativa. Il preventivo vero arriva dopo il briefing.</p>
+      </div>
+      <div class="calc">
+        <form class="calc-scelte" id="formCalc" onsubmit="return false">
+          <label>Che evento è?<select id="cTipo"></select></label>
+          <label>Ospiti: <b id="cOspitiV">60</b><input type="range" id="cOspiti" min="10" max="300" step="5" value="60"></label>
+          <fieldset><legend>Il vostro pacchetto</legend>
+            <label class="radio"><input type="radio" name="cPac" id="cPac1" value="essenziale"> Essenziale</label>
+            <label class="radio"><input type="radio" name="cPac" id="cPac2" value="signature" checked> Signature</label>
+            <label class="radio"><input type="radio" name="cPac" id="cPac3" value="sigillo"> Sigillo d'oro</label>
+          </fieldset>
+          <fieldset><legend>Servizi da includere</legend><div id="cServizi"></div></fieldset>
+        </form>
+        <div class="calc-esito" aria-live="polite">
+          <span class="etichetta">Fascia indicativa</span>
+          <div class="cifra" id="cTot">–</div>
+          <div class="per" id="cPer"></div>
+          <ul class="voci" id="cVoci"></ul>
+          <div class="calc-azioni">
+            <button type="button" class="btn btn-oro" id="calcAllega">Allega alla richiesta</button>
+            <a class="btn btn-filo" id="calcWa" href="#">Mandala su WhatsApp</a>
+          </div>
+          <p class="nota-calc">Cifre di esempio della bozza, da sostituire con i vostri listini. È una stima, non un preventivo: IVA, location e date possono cambiare il prezzo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</dialog>
+<dialog class="foglio" id="f-regala" aria-label="Regala una festa">
+  <div class="foglio-testa"><span>Regala una festa</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div>
+  <section class="regala" id="regala">
+    <div class="wrap">
+      <div class="testa"><h2>Regala una festa</h2><p class="sotto" style="margin:0">Un anniversario, un compleanno importante, una laurea: regalate una festa organizzata da noi.</p></div>
+      <div class="buono-grid">
+        <form class="buono-form" id="formBuono" onsubmit="return false">
+          <label>Da parte di<input id="bDa" placeholder="Es. Giulia e Andrea"></label>
+          <label>Per<input id="bPer" placeholder="Es. Mamma e papà"></label>
+          <label>Il regalo<select id="bTipo"><option>Pacchetto Essenziale</option><option>Pacchetto Signature</option><option>Pacchetto Sigillo d'oro</option><option>Importo a scelta</option></select></label>
+          <label id="bImpL" hidden>Importo in euro<input type="number" id="bImp" min="50" step="50" inputmode="numeric"></label>
+          <label>Il vostro messaggio<textarea id="bMsg" maxlength="160" placeholder="Per i vostri quarant'anni insieme"></textarea></label>
+          <a class="btn btn-verde" id="bWa" href="#">Richiedi il buono su WhatsApp</a>
+          <p class="nota-calc" style="color:var(--grigio)">Il buono diventa valido dopo la nostra conferma e il pagamento.</p>
+        </form>
+        <div class="buono" aria-live="polite">
+          <img src="marchio/sigillo-su-blu.svg" alt="">
+          <span class="b-tit">Buono regalo</span>
+          <div class="b-per" id="bvPer">Per chi amate</div>
+          <div class="b-tipo" id="bvTipo">Pacchetto Essenziale</div>
+          <p class="b-msg" id="bvMsg">Il vostro messaggio apparirà qui.</p>
+          <div class="b-da" id="bvDa">Da parte di…</div>
+          <div class="b-nome" data-nome>Suprema Event</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</dialog>
+<dialog class="foglio" id="f-domande" aria-label="Domande frequenti">
+  <div class="foglio-testa"><span>Domande frequenti</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div>
+  <section class="domande" id="domande">
+    <div class="wrap">
+      <h2>Domande frequenti</h2>
+      <div class="faq" id="faq"></div>
+      <p class="sotto" style="margin-top:26px">Non trovate la vostra domanda? Scriveteci su WhatsApp dalla barra in basso: risponde una persona, non un robot.</p>
+    </div>
+  </section>
+</dialog>
+<dialog class="foglio" id="f-lavora" aria-label="Lavora con noi">
+  <div class="foglio-testa"><span>Lavora con noi</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div>
+  <section class="lavora scuro" id="lavora">
+    <div class="wrap">
+      <div>
+        <h2>Lavora con noi</h2>
+        <p class="sotto">Cerchiamo persone precise, gentili e appassionate di feste ben fatte. Scriveteci con il vostro profilo e il ruolo che vi interessa.</p>
+        <div class="ruoli">
+          <div><b>Event planner</b><span>Segue i clienti dal briefing al giorno dell'evento.</span></div>
+          <div><b>Assistente di sala</b><span>Coordina accoglienza, tempi e fornitori sul posto.</span></div>
+          <div><b>Hostess e staff</b><span>Accoglienza ospiti, guardaroba, supporto.</span></div>
+          <div><b>Fornitori partner</b><span>Location, catering, fiori, musica, foto e video.</span></div>
+        </div>
+        <p style="margin-top:28px"><a class="btn btn-oro" href="#candidatura">Invia la tua candidatura</a></p>
+      </div>
+      <div class="foto" role="img" aria-label="Agenda di un event planner"></div>
+    </div>
+  </section>
+</dialog>
 <dialog id="dlg" aria-labelledby="dlgTitolo">
   <button class="x" id="dlgX" aria-label="Chiudi la scheda">×</button>
   <div class="dlg">
@@ -1125,6 +1214,8 @@ function apriFoglio(id){
 function vaiA(h){
   if (h === 'chi' || h.startsWith('chi-')){ const f = apriFoglio('foglioChi'); apriChi($(h) && h !== 'chi' ? h : 'chi-storia'); f.scrollTop = 0; return true; }
   if (h === 'racconta'){ const f = apriFoglio('foglioPrev'); f.scrollTop = 0; return true; }
+  const fs = document.getElementById('f-' + h);
+  if (fs && fs.tagName === 'DIALOG'){ apriFoglio(fs.id); fs.scrollTop = 0; return true; }
   if (h === 'candidatura'){ const f = apriFoglio('foglioLavora'); f.scrollTop = 0; return true; }
   return false;
 }
