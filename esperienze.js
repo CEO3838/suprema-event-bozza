@@ -506,7 +506,7 @@ $('meVai').onclick = meteo;
     ['Regia completa e tutti i fornitori', 0, 0, 0, 0, 0, 1, 1, 1]];
   const v = x => x === 1 ? '<td class="si">Incluso</td>' : x === 0 ? '<td>—</td>' : `<td>${x}</td>`;
   $('coTab').innerHTML = `<thead><tr><th></th>${P.map(p => `<th>${p[1]}</th>`).join('')}</tr></thead><tbody>${R.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(v).join('')}</tr>`).join('')}
-  <tr><th scope="row">Prezzo base indicativo</th>${P.map(p => `<td><b>${euro(PACCHETTI[p[0]][0])} – ${euro(PACCHETTI[p[0]][1])}</b></td>`).join('')}</tr>
+  <tr><th scope="row">Prezzo del nostro lavoro (indicativo, fornitori a parte)</th>${P.map(p => `<td><b>${euro(PACCHETTI[p[0]][0])} – ${euro(PACCHETTI[p[0]][1])}</b></td>`).join('')}</tr>
   <tr><th scope="row"></th>${P.map(p => `<td><button type="button" class="esp-btn" data-pac="${p[0]}" style="margin-bottom:6px">Calcola con questo</button><br><a class="esp-btn chiaro" target="_blank" rel="noopener" href="${waLink(NUM_G, 'Ciao, vorrei informazioni sul pacchetto ' + p[1])}">Chiedi su WhatsApp</a></td>`).join('')}</tr></tbody>`;
   $('coTab').onclick = e => { const b = e.target.closest('[data-pac]'); if (!b) return; const r = document.querySelector(`[name=cPac][value=${b.dataset.pac}]`); if (r) { r.checked = true; calcola(); } vaiA('calcola'); };
 }
@@ -839,7 +839,11 @@ $('tiAllega').onclick = () => allega('Tecnologie per la festa', 'Ci interessano 
 /* Dalla pagina di un pacchetto: ?pac=nome sceglie il pacchetto nel calcolatore o lo allega al preventivo */
 { const k = new URLSearchParams(location.search).get('pac');
   if (k && PACCHETTI[k]) {
-    const r = document.querySelector(`[name=cPac][value=${k}]`); if (r) { r.checked = true; calcola(); }
+    const r = document.querySelector(`[name=cPac][value=${k}]`); if (r) r.checked = true;
+    const qs = new URLSearchParams(location.search), osp = +qs.get('osp'), serv = qs.get('serv');
+    if (osp >= 10 && osp <= 300) $('cOspiti').value = osp;
+    if (serv) SERVIZI.forEach(([s]) => { const c = $('cS-' + s); if (c) c.checked = serv.split(',').includes(s); });
+    calcola(); $('formCalc').dispatchEvent(new Event('input'));
     if (location.hash === '#racconta') setTimeout(() => allega(PACCHETTI[k][2], `Ci interessa il ${PACCHETTI[k][2].replace('Pacchetto', 'pacchetto')}.`), 0);
     traccia('pacchetto_da_pagina', k);
   } }
@@ -900,7 +904,7 @@ const descriviFesta = r => [r.tipo || 'Festa', r.ospiti ? r.ospiti + ' ospiti' :
     $('rgEsito').innerHTML = `<p class="regia-cap">${esc(descriviFesta(r))}</p>
       <p>Vi consigliamo il pacchetto <a href="pacchetti/${pk}.html"><b>${esc(NOMI_PK[pk])}</b></a>, da ${euro(da)}.</p>
       <div class="regia-azioni"><a class="btn btn-oro" href="#racconta" id="rgManda">Mandala come richiesta</a><a class="btn btn-filo" href="#sala3d">Apri la sala in 3D</a><a class="btn btn-filo" href="#palloncini">Provate i palloncini</a><a class="btn btn-filo" href="pacchetti/${pk}.html">Vedi il pacchetto</a></div>
-      <p class="regia-nota">Vista di esempio costruita dalle vostre parole, prezzo base indicativo. Il preventivo vero arriva dopo il briefing.</p>`;
+      <p class="regia-nota">Vista di esempio costruita dalle vostre parole. Il prezzo è solo il nostro lavoro: location, catering e fornitori sono a parte. Il preventivo vero arriva dopo il briefing.</p>`;
     $('rgManda').onclick = e => { e.preventDefault(); if (r.ospiti) $('formPrev').elements.ospiti.value = r.ospiti; allega('Dalla regia in 3D', `${descriviFesta(r)}. Pacchetto consigliato: ${NOMI_PK[pk]}.\n«${testo}»`, r.tipo); };
     traccia('regia', r.tipo || '');
   }
@@ -936,7 +940,7 @@ const descriviFesta = r => [r.tipo || 'Festa', r.ospiti ? r.ospiti + ' ospiti' :
     const r = AL.festa || leggiFesta(Object.values(AL.dati).join(' ')), pk = r.pac || 'signature';
     applicaFesta(r);
     setTimeout(() => {
-      bolla(`Per una festa così vi consiglio il pacchetto <a href="pacchetti/${pk}.html"><b>${esc(NOMI_PK[pk])}</b></a>, da ${euro(PACCHETTI[pk][0])} (prezzo base indicativo). L'ho già preparato nella sala in 3D e nei palloncini: guardate.`, 'a');
+      bolla(`Per una festa così vi consiglio il pacchetto <a href="pacchetti/${pk}.html"><b>${esc(NOMI_PK[pk])}</b></a>, da ${euro(PACCHETTI[pk][0])} (solo il nostro lavoro: location, catering e fornitori sono a parte). L'ho già preparato nella sala in 3D e nei palloncini: guardate.`, 'a');
       $('alRisp').insertAdjacentHTML('beforeend', `<a class="esp-btn chiaro" href="#sala3d">La sala in 3D</a><a class="esp-btn chiaro" href="#palloncini">I palloncini</a><a class="esp-btn chiaro" href="#inviti">L'invito</a><a class="esp-btn chiaro" href="pacchetti/${pk}.html">Il pacchetto</a>`);
     }, 700);
   };

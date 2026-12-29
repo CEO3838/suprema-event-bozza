@@ -1061,7 +1061,7 @@
         <form class="calc-scelte" id="formCalc" onsubmit="return false">
           <label>Che evento è?<select id="cTipo"></select></label>
           <label>Ospiti: <b id="cOspitiV">60</b><input type="range" id="cOspiti" min="10" max="300" step="5" value="60"></label>
-          <fieldset><legend>Il vostro pacchetto</legend>
+          <fieldset><legend>Il vostro pacchetto (il nostro lavoro)</legend>
             <label class="radio"><input type="radio" name="cPac" id="cPac1" value="essenziale"> Essenziale</label>
             <label class="radio"><input type="radio" name="cPac" id="cPac2" value="allestimento"> Sala e palloncini</label>
             <label class="radio"><input type="radio" name="cPac" id="cPac3" value="digitale"> Festa digitale</label>
@@ -1071,7 +1071,7 @@
             <label class="radio"><input type="radio" name="cPac" id="cPac7" value="sigillo"> Sigillo d'oro</label>
             <label class="radio"><input type="radio" name="cPac" id="cPac8" value="totale"> Suprema Totale</label>
           </fieldset>
-          <fieldset><legend>Servizi da includere</legend><div id="cServizi"></div></fieldset>
+          <fieldset><legend>Fornitori, pagati a parte</legend><div id="cServizi"></div></fieldset>
         </form>
         <div class="calc-esito" aria-live="polite">
           <span class="etichetta">Fascia indicativa</span>
@@ -1509,7 +1509,7 @@ const eur = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '
 function calcola(){
   const o = +$('cOspiti').value; $('cOspitiV').textContent = o;
   const pk = PACCHETTI[document.querySelector('[name=cPac]:checked').value];
-  let lo = pk[0], hi = pk[1]; const voci = [[pk[2], pk[0], pk[1]]];
+  let lo = pk[0], hi = pk[1]; const voci = [[pk[2] + ' · il nostro lavoro', pk[0], pk[1]]];
   SERVIZI.forEach(([k,n,a,b,u]) => { if ($('cS-'+k).checked){ const m = u ? o : 1; lo += a*m; hi += b*m; voci.push([n, a*m, b*m]); } });
   $('cTot').textContent = `${eur(Math.round(lo/50)*50)} – ${eur(Math.round(hi/50)*50)}`;
   $('cPunti').innerHTML = `Con questa festa accumulate circa <b>${Math.floor(lo/10)}–${Math.floor(hi/10)} punti</b> della <a href="#punti">Carta punti</a>`;
@@ -1529,6 +1529,7 @@ const FAQ = [
   ["Ci sarete anche il giorno della festa?","Sì. Il vostro event planner è presente dall'arrivo dei fornitori all'ultimo ospite: segue la scaletta e risolve gli imprevisti, così voi pensate solo a festeggiare."],
   ["I fornitori li scegliete voi o noi?","Come preferite. Vi proponiamo fornitori con cui collaboriamo e di cui ci fidiamo, ma possiamo coordinare anche quelli che avete già scelto voi."],
   ["Organizzate anche feste piccole?","Certo: dall'aperitivo per pochi amici al matrimonio. Il pacchetto Essenziale nasce proprio per gli eventi più semplici."],
+  ["Il prezzo del pacchetto comprende location e catering?","No. Il prezzo del pacchetto è il nostro lavoro: incontri, sopralluoghi, spostamenti, progetto, event planner il giorno della festa, tecnologia e il vostro Point. Location, catering, musica, foto e gli altri fornitori sono a parte: li scegliamo e coordiniamo noi, e nel preventivo ognuno è scritto voce per voce. Nel calcolatore vedete il totale della festa."],
   ["Come funzionano preventivo e pagamenti?","Dopo il briefing ricevete un preventivo scritto e dettagliato. Acconto e saldo sono indicati lì, senza sorprese."],
   ["Possiamo seguire i preparativi da casa?","Sì. Nell'area clienti, con il vostro PIN personale, vedete scaletta, fornitori, documenti e ogni aggiornamento della vostra festa."],
   ["Fate anche allestimenti con palloncini?","Sì: archi, colonne, ghirlande e composizioni nei colori della vostra festa. Li inseriamo nel pacchetto oppure, a richiesta, allestiamo solo la sala."],
