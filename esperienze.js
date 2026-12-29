@@ -844,6 +844,142 @@ $('tiAllega').onclick = () => allega('Tecnologie per la festa', 'Ci interessano 
     traccia('pacchetto_da_pagina', k);
   } }
 
+/* ============ Regia: la festa raccontata a parole (o a voce) si monta in 3D in apertura ============ */
+const NOMI_PK = {essenziale: 'Essenziale', allestimento: 'Sala e palloncini', digitale: 'Festa digitale', signature: 'Signature', diciotto: 'Diciottesimo Experience', business: 'Business', sigillo: "Sigillo d'oro", totale: 'Suprema Totale'};
+const PAROLE_COL = [[/\boro|dorat/, '#C9A45C'], [/champagne/, '#E8D9B5'], [/avorio|crema|panna/, '#F6F1E7'], [/bianc/, '#FFFFFF'], [/argent/, '#BFC3C9'], [/perla|grigi/, '#D8D6D0'], [/salvia|verde chiaro|\bverde\b/, '#8A9A82'], [/smeraldo|verde scuro/, '#0F5A47'], [/oliva/, '#6B7A4B'], [/\bblu\b|notte|navy/, '#142A4E'], [/azzurr|celest/, '#9DB7CC'], [/sabbia|beige|nude/, '#D9C4A1']];
+function leggiFesta(testo){
+  const t = ' ' + String(testo).toLowerCase() + ' ', r = {};
+  const tipi = [[/18|diciott/, 'Diciottesimo', 'diciotto'], [/matrimon|sposi|nozze|promesse/, 'Matrimonio', 'sigillo'], [/gala/, 'Cena di gala', 'sigillo'], [/aziend|lancio|convention|team|congress|inaugura|clienti/, 'Evento aziendale', 'business'], [/battesim/, 'Battesimo', 'signature'], [/comunion|cresim/, 'Comunione o cresima', 'signature'], [/laurea/, 'Laurea', 'signature'], [/anniversar/, 'Anniversario', 'signature'], [/aperitiv|apericena/, 'Aperitivo', 'essenziale'], [/cena/, 'Cena privata', 'essenziale'], [/compleann|\banni\b|festa/, 'Compleanno', 'signature']];
+  for (const [re, tipo, pac] of tipi) if (re.test(t)) { r.tipo = tipo; r.pac = pac; break; }
+  const n = t.match(/(\d{2,3})\s*(persone|ospiti|invitati|pers|posti)/) || [...t.matchAll(/\b(\d{2,3})\b/g)].map(m => m).find(m => +m[1] >= 10 && +m[1] !== 18);
+  if (n) r.ospiti = Math.max(10, Math.min(300, Math.round(+n[1] / 5) * 5));
+  r.colori = PAROLE_COL.filter(([re]) => re.test(t)).map(([, c]) => c).slice(0, 3);
+  r.luce = /disco|dj|farett/.test(t) ? 'Faretti' : /candel|romantic/.test(t) ? 'Candele' : /tramonto/.test(t) ? 'Tramonto' : /pranzo|giorno|mattin|giardino/.test(t) ? 'Giorno' : /sera|elegant|cald|notte|ball/.test(t) ? 'Luci calde' : r.tipo === 'Matrimonio' || r.tipo === 'Cena di gala' ? 'Candele' : 'Luci calde';
+  r.forma = /imperial|lungh/.test(t) ? 'Imperiali' : /tond/.test(t) ? 'Tondi' : null;
+  r.pista = /ball|pista|disco|dj|18|diciott|matrimon/.test(t);
+  if (/palloncin|allestiment|solo la sala/.test(t) && !/matrimon|aziend/.test(t) && !r.pac) r.pac = 'allestimento';
+  if (r.ospiti > 150 && (r.pac === 'sigillo' || r.pac === 'business')) r.pac = 'totale';
+  if (r.pac === 'signature' && r.ospiti && r.ospiti <= 40 && /semplic|piccol|intim/.test(t)) r.pac = 'essenziale';
+  r.capito = !!(r.tipo || r.ospiti || r.colori.length);
+  return r;
+}
+function applicaFesta(r){
+  if (r.ospiti) { $('sOsp').value = r.ospiti; }
+  if (r.forma) $('sForma').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === r.forma));
+  if (r.colori.length) $('pCol').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', r.colori.includes(b.dataset.c)));
+  $('sPista').checked = r.pista;
+  $('d3Luce').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === r.luce));
+  if (r.tipo && ![...sel.options].some(o => o.value === r.tipo)) sel.add(new Option(r.tipo));
+  if (r.tipo) sel.value = r.tipo;
+  try { disegnaSala(); disegnaPalloncini(); } catch {}
+}
+const descriviFesta = r => [r.tipo || 'Festa', r.ospiti ? r.ospiti + ' ospiti' : '', r.colori.length ? r.colori.map(c => nomeColore(c).toLowerCase()).join(', ') : '', 'luci: ' + r.luce.toLowerCase()].filter(Boolean).join(' · ');
+
+{ const dentro = document.querySelector('.apertura .dentro');
+  dentro.insertAdjacentHTML('beforeend', `<div class="regia" id="regia">
+    <form class="regia-in" id="rgForm"><label for="rgTesto">Raccontatela in una frase e la montiamo qui, in 3D</label>
+      <div class="regia-riga"><input id="rgTesto" autocomplete="off" placeholder="Es. 18 anni, 80 persone, oro e blu"><button type="button" class="mic" id="rgMic" aria-label="Raccontatela a voce" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn btn-oro">Montala</button></div>
+      <div class="regia-esempi"><button type="button" data-es="Matrimonio per 120 ospiti, salvia e avorio, a lume di candela">Matrimonio, salvia e avorio</button><button type="button" data-es="18 anni, 80 persone, oro e blu, si balla">Diciottesimo oro e blu</button><button type="button" data-es="Cena aziendale per 60 persone, blu e argento, tavoli imperiali">Cena aziendale</button></div>
+    </form>
+    <div class="regia-scena" id="rgScena" hidden><canvas id="rgTela" role="img" aria-label="La vostra sala in 3D"></canvas><span class="regia-gira">Trascinate per girare la sala</span></div>
+    <div class="regia-esito" id="rgEsito" aria-live="polite" hidden></div>
+  </div>`);
+  dettatura($('rgMic'), $('rgTesto'));
+  let R = null, raf = 0, toccata = false, visibile = true;
+  const giro = t => { if (!R || !visibile || fermo) { raf = 0; return; } if (!toccata) D3.yaw += .0025; disegna3d($('rgTela'), scena3d(), LUCI[R.luce], false, t); raf = requestAnimationFrame(giro); };
+  const parti = () => { if (!raf) raf = requestAnimationFrame(giro); };
+  new IntersectionObserver(es => { visibile = es[0].isIntersecting; if (visibile) parti(); }).observe($('regia'));
+  function monta(testo){
+    const r = leggiFesta(testo);
+    if (!r.capito) { $('rgEsito').hidden = false; $('rgEsito').innerHTML = '<p>Ditemi almeno che festa è, quanti ospiti o i colori: per esempio «compleanno, 50 persone, oro e bianco».</p>'; return; }
+    R = r; applicaFesta(r); toccata = false;
+    $('rgScena').hidden = false; D3.yaw = -.9; D3.pitch = .78;
+    disegna3d($('rgTela'), scena3d(), LUCI[r.luce], false, 0); parti();
+    const pk = r.pac || 'signature', [da] = PACCHETTI[pk];
+    $('rgEsito').hidden = false;
+    $('rgEsito').innerHTML = `<p class="regia-cap">${esc(descriviFesta(r))}</p>
+      <p>Vi consigliamo il pacchetto <a href="pacchetti/${pk}.html"><b>${esc(NOMI_PK[pk])}</b></a>, da ${euro(da)}.</p>
+      <div class="regia-azioni"><a class="btn btn-oro" href="#racconta" id="rgManda">Mandala come richiesta</a><a class="btn btn-filo" href="#sala3d">Apri la sala in 3D</a><a class="btn btn-filo" href="#palloncini">Provate i palloncini</a><a class="btn btn-filo" href="pacchetti/${pk}.html">Vedi il pacchetto</a></div>
+      <p class="regia-nota">Vista di esempio costruita dalle vostre parole, prezzo base indicativo. Il preventivo vero arriva dopo il briefing.</p>`;
+    $('rgManda').onclick = e => { e.preventDefault(); if (r.ospiti) $('formPrev').elements.ospiti.value = r.ospiti; allega('Dalla regia in 3D', `${descriviFesta(r)}. Pacchetto consigliato: ${NOMI_PK[pk]}.\n«${testo}»`, r.tipo); };
+    traccia('regia', r.tipo || '');
+  }
+  $('rgForm').onsubmit = e => { e.preventDefault(); monta($('rgTesto').value); };
+  $('rgForm').querySelector('.regia-esempi').onclick = e => { const b = e.target.closest('[data-es]'); if (b) { $('rgTesto').value = b.dataset.es; monta(b.dataset.es); } };
+  { let p = null; const b = $('rgScena');
+    b.addEventListener('pointerdown', e => { p = [e.clientX, e.clientY]; toccata = true; b.setPointerCapture(e.pointerId); });
+    b.addEventListener('pointermove', e => { if (!p) return; D3.yaw += (e.clientX - p[0]) * .008; D3.pitch = Math.max(.32, Math.min(1.3, D3.pitch + (e.clientY - p[1]) * .005)); p = [e.clientX, e.clientY]; if (fermo && R) disegna3d($('rgTela'), scena3d(), LUCI[R.luce], false, 0); });
+    b.addEventListener('pointerup', () => p = null); b.addEventListener('pointercancel', () => p = null); }
+  addEventListener('resize', () => { if (R) disegna3d($('rgTela'), scena3d(), LUCI[R.luce], false, 0); });
+}
+
+/* ---- Alison: capisce una frase intera, consiglia il pacchetto e apre gli strumenti ---- */
+{ const prima = alRisposta;
+  alRisposta = function(t){
+    t = String(t).trim();
+    if (AL.passo === 0 && t && !t.includes('?')) {
+      const r = leggiFesta(t);
+      if (r.ospiti || r.colori.length || t.split(/\s+/).length > 3) {
+        bolla(esc(t), 'u'); $('alIn').value = ''; $('alRisp').innerHTML = '';
+        AL.dati.tipo = r.tipo || 'Altro'; if (r.ospiti) AL.dati.ospiti = r.ospiti + ' ospiti'; AL.dati.idea = t; AL.festa = r;
+        setTimeout(() => bolla(`Ho capito: <b>${esc(descriviFesta(r))}</b>. Vi faccio solo le domande che mancano.`, 'a'), 300);
+        AL.passo = 1; setTimeout(alDomanda, 500); return;
+      }
+    }
+    return prima(t);
+  };
+  const domandaPrima = alDomanda;
+  alDomanda = function(){ while (domande[AL.passo] && AL.dati[domande[AL.passo].k] != null) AL.passo++; return domandaPrima(); };
+  const finePrima = alFine;
+  alFine = function(){
+    finePrima();
+    const r = AL.festa || leggiFesta(Object.values(AL.dati).join(' ')), pk = r.pac || 'signature';
+    applicaFesta(r);
+    setTimeout(() => {
+      bolla(`Per una festa così vi consiglio il pacchetto <a href="pacchetti/${pk}.html"><b>${esc(NOMI_PK[pk])}</b></a>, da ${euro(PACCHETTI[pk][0])} (prezzo base indicativo). L'ho già preparato nella sala in 3D e nei palloncini: guardate.`, 'a');
+      $('alRisp').insertAdjacentHTML('beforeend', `<a class="esp-btn chiaro" href="#sala3d">La sala in 3D</a><a class="esp-btn chiaro" href="#palloncini">I palloncini</a><a class="esp-btn chiaro" href="#inviti">L'invito</a><a class="esp-btn chiaro" href="pacchetti/${pk}.html">Il pacchetto</a>`);
+    }, 700);
+  };
+}
+
+/* ---- Date: bloccatela per 48 ore, la caparra arriva con un link sicuro ---- */
+$('dMesi').addEventListener('click', () => setTimeout(() => {
+  if (!dScelta || $('dBlocca')) return;
+  const dt = new Date(dScelta + 'T12:00').toLocaleDateString('it-IT', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+  $('dScelta').querySelector('.esp-azioni').insertAdjacentHTML('afterbegin', `<button type="button" class="esp-btn oro" id="dBlocca">Bloccatela per 48 ore</button>`);
+  $('dScelta').insertAdjacentHTML('beforeend', `<div class="blocca" id="dBloccaBox" hidden>
+    <p><b>Come funziona.</b> Ci scrivete su WhatsApp con un tocco. Appena vi confermiamo, la data resta vostra per 48 ore, senza impegno. Per tenerla serve la caparra: vi mandiamo noi un link di pagamento sicuro, con l'importo scritto nel preventivo. Se non vi va, dopo 48 ore la data torna libera.</p>
+    <label>Il vostro nome<input class="esp-campo" id="dNome" autocomplete="name"></label>
+    <a class="esp-btn oro" id="dBloccaWa" target="_blank" rel="noopener" href="#">Blocca su WhatsApp</a>
+  </div>`);
+  const wa = () => $('dBloccaWa').href = waLink(NUM_G, `Ciao, sono ${$('dNome').value.trim() || '…'}. Vorrei bloccare per 48 ore la data di ${dt}.`);
+  $('dNome').oninput = wa; wa();
+  $('dBlocca').onclick = () => { $('dBloccaBox').hidden = false; $('dNome').focus(); traccia('blocca_data', dScelta); };
+}, 0));
+
+/* ---- WhatsApp: chi vi risponde e quando ---- */
+const ORARI = {giorni: [1, 2, 3, 4, 5, 6], da: 9, a: 20}; // da confermare con Giuliano e Alba
+function statoRisposta(){
+  const d = new Date(), h = d.getHours() + d.getMinutes() / 60, oggi = ORARI.giorni.includes(d.getDay());
+  if (oggi && h >= ORARI.da && h < ORARI.a) return {on: true, t: 'Siamo in ufficio: vi risponde di persona Giuliano o Alba.'};
+  let k = 0; if (!(oggi && h < ORARI.da)) do k++; while (!ORARI.giorni.includes((d.getDay() + k) % 7) && k < 7);
+  const quando = k === 0 ? 'oggi' : k === 1 ? 'domani' : new Date(+d + k * 864e5).toLocaleDateString('it-IT', {weekday: 'long'});
+  return {on: false, t: `Ora siamo fuori ufficio. Scriveteci lo stesso: vi rispondiamo di persona ${quando} dalle ${ORARI.da}.`};
+}
+document.querySelectorAll('.sceltaContatto').forEach(b => b.addEventListener('click', () => {
+  const box = $('chi-chiamo'); if (!box.classList.contains('aperto') || box.querySelector('.stato-wa')) return;
+  const s = statoRisposta(); box.insertAdjacentHTML('beforeend', `<p class="stato-wa${s.on ? ' on' : ''}"><i></i>${s.t}</p>`);
+}));
+
+/* ---- Video di benvenuto: mettete il file in video/benvenuto.mp4 e cambiate VIDEO_BENVENUTO in true ---- */
+const VIDEO_BENVENUTO = false;
+if (VIDEO_BENVENUTO) Promise.resolve().then(() => {
+  document.querySelector('.apertura .azioni').insertAdjacentHTML('afterend', `<button type="button" class="benvenuto" id="bvApri"><i>▶</i>Un saluto da Giuliano e Alba</button>`);
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="foglio bv" id="bvFoglio" aria-label="Video di benvenuto"><div class="foglio-testa"><span>Un saluto da Giuliano e Alba</span><button type="button" class="foglio-x" aria-label="Chiudi">×</button></div><video src="video/benvenuto.mp4" controls playsinline preload="none"></video><p class="esp-nota">Video realizzato con l'intelligenza artificiale a partire dal volto e dalla voce veri di Giuliano e Alba.</p></dialog>`);
+  const f = $('bvFoglio'); $('bvApri').onclick = () => { f.showModal(); f.querySelector('video').play().catch(() => {}); traccia('video_benvenuto', ''); };
+  f.querySelector('.foglio-x').onclick = () => f.close(); f.addEventListener('close', () => f.querySelector('video').pause());
+}).catch(() => {});
+
 /* Il link #nome apre il foglio anche al primo caricamento */
 const h0 = location.hash.slice(1); if (h0 && $('f-' + h0)) vaiA(h0);
 })();

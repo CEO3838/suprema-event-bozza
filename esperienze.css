@@ -293,3 +293,44 @@
 .confronto th[scope="row"]{position:sticky;left:0;background:#fff;z-index:1;min-width:170px}
 .confronto th[scope="row"] a{color:var(--blu)}
 .pacchetti .recensioni-v{color:var(--blu);background:var(--avorio)}
+
+/* ===== Regia in apertura: la festa a parole, montata in 3D ===== */
+.regia{margin:30px auto 0;max-width:760px;text-align:left}
+.regia-in label{display:block;font-size:15px;color:var(--oro-chiaro,#E6CB8B);margin-bottom:8px;text-align:center}
+.regia-riga{display:flex;gap:8px;padding:6px;border:1px solid rgba(201,164,92,.55);border-radius:999px;background:rgba(15,33,64,.55);backdrop-filter:blur(6px)}
+.regia-riga input{flex:1;min-width:0;font:inherit;font-size:17px;color:var(--avorio);background:none;border:0;padding:0 16px;outline:none}
+.regia-riga input::placeholder{color:rgba(246,241,231,.55)}
+.regia-riga:focus-within{border-color:var(--oro);box-shadow:0 0 0 3px rgba(201,164,92,.25)}
+.regia-riga .mic{flex:none;background:transparent;color:var(--avorio);border-color:rgba(246,241,231,.4)}
+.regia-riga .btn{min-height:44px;padding:0 22px}
+.regia-esempi{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.regia-esempi button{font:inherit;font-size:13.5px;color:rgba(246,241,231,.8);background:none;border:1px solid rgba(246,241,231,.25);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:32px}
+.regia-esempi button:hover{border-color:var(--oro);color:var(--avorio)}
+.regia-scena{position:relative;margin-top:16px;height:min(46vh,380px);border-radius:16px;overflow:hidden;border:1px solid rgba(201,164,92,.45);cursor:grab;touch-action:none;animation:regiaApre .6s ease-out}
+.regia-scena canvas{width:100%;height:100%;display:block}
+.regia-gira{position:absolute;left:12px;bottom:10px;font-size:12.5px;color:rgba(246,241,231,.8);background:rgba(15,33,64,.6);padding:3px 10px;border-radius:999px;pointer-events:none}
+@keyframes regiaApre{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.regia-esito{margin-top:14px;padding:16px 18px;border-radius:14px;background:rgba(15,33,64,.7);border:1px solid rgba(246,241,231,.14);font-size:16px}
+.regia-esito p{margin:0 0 8px}
+.regia-esito a{color:var(--oro-chiaro,#E6CB8B)}
+.regia-cap{font-family:var(--serif);font-size:22px;color:var(--avorio)}
+.regia-azioni{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.regia-azioni .btn{min-height:42px;padding:0 18px;font-size:15px}
+.regia-azioni a.btn-oro{color:var(--blu)}
+.regia-nota{font-size:13px;opacity:.7}
+@media(max-width:600px){.regia-riga{border-radius:16px;flex-wrap:wrap}.regia-riga input{flex-basis:100%;padding:10px 12px}.regia-riga .btn{flex:1}}
+
+/* Date: blocca per 48 ore */
+.blocca{margin-top:12px;padding:14px 16px;border:1px dashed var(--oro);border-radius:12px;background:#fffdf8}
+.blocca p{margin:0 0 10px;font-size:15px}
+.blocca label{display:grid;gap:4px;margin-bottom:10px;font-size:14.5px}
+
+/* WhatsApp: chi risponde e quando */
+.stato-wa{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:10px 4px 2px;opacity:.9;max-width:300px}
+.stato-wa i{flex:none;width:9px;height:9px;border-radius:50%;background:#BFC3C9;margin-top:6px}
+.stato-wa.on i{background:#1f9e7a;box-shadow:0 0 0 3px rgba(31,158,122,.25)}
+
+/* Video di benvenuto */
+.benvenuto{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font:inherit;font-size:15px;color:var(--avorio);background:none;border:0;cursor:pointer}
+.benvenuto i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--oro);color:var(--blu);font-style:normal;font-size:13px}
+.bv video{width:100%;border-radius:12px;background:#000}
